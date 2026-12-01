@@ -30,13 +30,10 @@
     "source": "Priberam DLPO, 'kumquat': |cunquáte| (priberam_kumquat.html)"
   },
   "maillot": {
-    "spell": {
-      "pt-PT": "maiô"
-    },
     "respell": {
       "pt-PT": "màiô"
     },
-    "source": "Priberam DLPO, 'maillot': |màiô|, Ver maiô (priberam_maillot.html)"
+    "source": "Priberam DLPO, 'maillot': |màiô| (priberam_maillot.html)"
   },
   "marketing": {
     "respell": {

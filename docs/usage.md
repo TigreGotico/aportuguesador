@@ -26,7 +26,7 @@ The two outputs have different uses:
 
 ```python
 >>> from aportuguesador import spell, respell
->>> spell("maillot", "pt-PT")
+>>> spell("maillot", "pt-BR")
 'maiô'
 >>> respell("maillot", "pt-PT")
 'màiô'
@@ -34,6 +34,7 @@ The two outputs have different uses:
 True
 >>> respell("password", "pt-PT")
 'passuôrde'
+
 ```
 
 ## No value
@@ -43,4 +44,5 @@ A word without a source gives `None`. The package does not guess. A value for on
 ```python
 >>> respell("password", "pt-BR") is None
 True
+
 ```

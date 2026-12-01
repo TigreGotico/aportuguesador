@@ -13,9 +13,8 @@ Each file in `aportuguesador/data/` holds the values of one source. The key is t
 
 ```json
 "maillot": {
-  "spell": {"pt-PT": "maiô"},
   "respell": {"pt-PT": "màiô"},
-  "source": "Priberam DLPO, 'maillot': |màiô|, Ver maiô (priberam_maillot.html)"
+  "source": "Priberam DLPO, 'maillot': |màiô| (priberam_maillot.html)"
 }
 ```
 
@@ -25,10 +24,10 @@ The `spell` and `respell` objects are optional. Their keys are `pt-PT` and `pt-B
 
 | File | Source | Words | Values |
 |---|---|---|---|
-| `priberam.json` | Dicionário Priberam da Língua Portuguesa, the orthoepy between vertical bars | 11 | 11 respellings, 1 spelling |
+| `priberam.json` | Dicionário Priberam da Língua Portuguesa, the orthoepy between vertical bars | 11 | 11 respellings |
 | `aulete.json` | Dicionário Caldas Aulete digital | 1 | 1 spelling |
 
-Priberam gives no variety label for its orthoepy. The package files these values under `pt-PT`, as `tugaphone` does. The Priberam page for `maillot` refers to `maiô` («Ver maiô»). That value is the `pt-PT` spelling. Caldas Aulete is a Brazilian dictionary, and its page for `maillot` says «pal. francesa aportuguesada em maiô». That value is the `pt-BR` spelling.
+Priberam gives no variety label for its orthoepy. Priberam is a dictionary of the European norm, and it labels the Brazilian items. Thus the package files its unlabelled respellings under `pt-PT`. The Priberam page for `maillot` refers to `maiô` («Ver maiô»), but that is a cross-reference: Priberam labels the swimsuit sense of `maiô` as Brasil, and gives «fato de banho» for Portugal. Thus `maillot` has no `pt-PT` spelling. Caldas Aulete is a Brazilian dictionary, and its page for `maillot` says «pal. francesa aportuguesada em maiô». That value is the `pt-BR` spelling.
 
 ## Add an entry
 

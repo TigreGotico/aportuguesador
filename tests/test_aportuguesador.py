@@ -33,10 +33,10 @@ def test_priberam_gives_no_pt_br_respelling(word):
 
 
 def test_maillot_spell():
-    # priberam_maillot.html: «Ver maiô»; aulete_maillot.html:
-    # «pal. francesa aportuguesada em maiô».
-    assert spell("maillot", "pt-PT") == "maiô"
+    # aulete_maillot.html: «pal. francesa aportuguesada em maiô».
+    # Priberam «Ver maiô» is a cross-reference to a sense labelled Brasil.
     assert spell("maillot", "pt-BR") == "maiô"
+    assert spell("maillot", "pt-PT") is None
 
 
 def test_respelling_is_never_a_spelling():
@@ -66,3 +66,7 @@ def test_every_entry_names_a_saved_file():
     for word, entry in entries().items():
         for source in entry["source"]:
             assert re.search(r"\(\w+_[\w-]+\.html\)$", source), (word, source)
+
+
+def test_respell_text_keeps_initial_capital():
+    assert respell_text("Software e Hardware.") == "Softuére e Àrduére."

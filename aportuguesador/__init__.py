@@ -53,9 +53,20 @@ def respell(word: str, lang: str = "pt-PT") -> Optional[str]:
 
 
 def respell_text(text: str, lang: str = "pt-PT") -> str:
-    """Replace each word of *text* that has a respelling; keep the others."""
+    """Replace each word of *text* that has a respelling; keep the others.
+
+    A replacement keeps the case of the first letter of the word.
+    """
     _lang(lang)
-    return _WORD.sub(lambda m: respell(m.group(), lang) or m.group(), text)
+
+    def sub(m: re.Match) -> str:
+        word = m.group()
+        out = respell(word, lang)
+        if out is None:
+            return word
+        return out[0].upper() + out[1:] if word[0].isupper() else out
+
+    return _WORD.sub(sub, text)
 
 
 __all__ = ["LANGS", "entries", "spell", "respell", "respell_text", "__version__"]
