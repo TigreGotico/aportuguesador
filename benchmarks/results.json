@@ -1,0 +1,87 @@
+{
+ "lang": "pt-PT",
+ "gold": "gold_pt_pt.jsonl",
+ "source": "TigreGotico/infopedia-pt-ipa@e8f7acad51983577baa894b589ca564251aa0979",
+ "gold_rows": 208,
+ "respelled_rows": [
+  "airbag",
+  "exabyte",
+  "hardware",
+  "kumquat",
+  "marketing",
+  "password",
+  "software",
+  "sweater"
+ ],
+ "engines": {
+  "orthography2ipa 7.144.1a2": {
+   "A_all": {
+    "rows": 208,
+    "per": 0.3479,
+    "stressed_vowel_acc": 0.3689,
+    "stressed_vowel_rows": 206,
+    "word_exact": 0.1875
+   },
+   "A_respelled": {
+    "rows": 8,
+    "per": 0.4423,
+    "stressed_vowel_acc": 0.125,
+    "stressed_vowel_rows": 8,
+    "word_exact": 0.0
+   },
+   "B_respelled": {
+    "rows": 8,
+    "per": 0.3462,
+    "stressed_vowel_acc": 0.875,
+    "stressed_vowel_rows": 8,
+    "word_exact": 0.0
+   }
+  },
+  "espeak-ng 1.52.0 pt": {
+   "A_all": {
+    "rows": 208,
+    "per": 0.4765,
+    "stressed_vowel_acc": 0.3301,
+    "stressed_vowel_rows": 206,
+    "word_exact": 0.0673
+   },
+   "A_respelled": {
+    "rows": 8,
+    "per": 0.4038,
+    "stressed_vowel_acc": 0.25,
+    "stressed_vowel_rows": 8,
+    "word_exact": 0.0
+   },
+   "B_respelled": {
+    "rows": 8,
+    "per": 0.5769,
+    "stressed_vowel_acc": 0.75,
+    "stressed_vowel_rows": 8,
+    "word_exact": 0.0
+   }
+  },
+  "epitran 1.35.3 por-Latn": {
+   "A_all": {
+    "rows": 208,
+    "per": 0.4808,
+    "stressed_vowel_acc": 0.068,
+    "stressed_vowel_rows": 206,
+    "word_exact": 0.0577
+   },
+   "A_respelled": {
+    "rows": 8,
+    "per": 0.4808,
+    "stressed_vowel_acc": 0.0,
+    "stressed_vowel_rows": 8,
+    "word_exact": 0.0
+   },
+   "B_respelled": {
+    "rows": 8,
+    "per": 0.5577,
+    "stressed_vowel_acc": 0.0,
+    "stressed_vowel_rows": 8,
+    "word_exact": 0.0
+   }
+  }
+ }
+}
