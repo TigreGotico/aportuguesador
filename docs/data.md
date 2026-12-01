@@ -35,14 +35,16 @@ All fields except `source` are optional. `entries()` merges the files in the ord
 
 | File | Source | Words | Values |
 |---|---|---|---|
-| `portal.json` | ILTEC, Portal da Língua Portuguesa, «Dicionário de Estrangeirismos» (pt-PT) | 1323 | 338 spellings, 494 equivalents |
+| `portal.json` | ILTEC, Portal da Língua Portuguesa, «Dicionário de Estrangeirismos» (pt-PT) | 1323 | 338 spellings, 580 equivalents for 494 words |
 | `adapted.json` | Senado Federal, Manual de Comunicação da Secom, «Estrangeirismo»; Ciberdúvidas da Língua Portuguesa answers | 26 | 40 attested pairs |
 | `aulete.json` | Dicionário Caldas Aulete digital | 1 | 1 spelling |
 | `priberam.json` | Dicionário Priberam da Língua Portuguesa, the orthoepy between vertical bars | 308 | 308 respellings |
 
 ### Portal da Língua Portuguesa
 
-The «Dicionário de Estrangeirismos» is a list of foreign words in pt-PT texts. Its ficha técnica says «Organização Sílvia Barbosa Maarten Janssen» and «© ILTEC, 2007-2011». Its terms give «livre acesso» (free access). That is not an open licence. Thus `portal.json` keeps only the facts for each word: the adaptation, the equivalent, the origin language and the domain. It copies no text of the pages. The 1381 rows of the list give 1323 keys, because homographs share one key. The Portal adaptations go under `pt-PT`, and the equivalents also.
+The «Dicionário de Estrangeirismos» is a list of foreign words in pt-PT texts. Its ficha técnica says «Organização Sílvia Barbosa Maarten Janssen» and «© ILTEC, 2007-2011». Its terms give «livre acesso» (free access). That is not an open licence. Thus `portal.json` keeps only the facts for each word: the adaptation, the equivalent, the origin language and the domain. It copies no text of the pages. The 1381 rows of the list give 1323 keys, because homographs share one key. The Portal adaptations go under `pt-PT`, and the equivalents also. An equivalent cell with `;` or `,` gives one list item for each part, for example `download` gives `descarregar` and `baixar`.
+
+`scripts/priberam_orthoepy.py` extracts a Priberam respelling from a saved page. When a page has several entries for the word, it takes the entry with «Origem: palavra inglesa» (or another foreign language). For example, «mister 1» |tér| is the native noun and «mister 2» |místèr| is the loan.
 
 ### Senado Federal and Ciberdúvidas
 
@@ -50,7 +52,7 @@ Each item of `source` in `adapted.json` names the article and its author, the no
 
 ### Priberam and Caldas Aulete
 
-Priberam gives no variety label for its orthoepy. Priberam is a dictionary of the European norm, and it labels the Brazilian items. Thus the package files its unlabelled respellings under `pt-PT`. Caldas Aulete is a Brazilian dictionary, and its page for `maillot` says «pal. francesa aportuguesada em maiô». That value is the `pt-BR` spelling. The Portal gives `maiô` as the adaptation of `maillot`, so `maiô` is also the `pt-PT` spelling.
+Priberam gives no variety label for its orthoepy. Priberam is a dictionary of the European norm, and it labels the Brazilian items. Thus the package files its unlabelled respellings under `pt-PT`. Caldas Aulete is a Brazilian dictionary, and its page for `maillot` says «pal. francesa aportuguesada em maiô». That value is the `pt-BR` spelling. For `pt-PT`, the two sources do not agree. The Portal gives `maiô` as the adaptation of `maillot`, so the package gives `maiô` as the `pt-PT` spelling. Priberam labels the swimsuit sense of `maiô` «[Brasil]», with «Equivalente no português de Portugal: fato de banho».
 
 ## Add an entry
 

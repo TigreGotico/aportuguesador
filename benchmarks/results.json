@@ -189,8 +189,8 @@
    },
    "B_respelled": {
     "rows": 166,
-    "per": 0.313,
-    "stressed_vowel_acc": 0.8182,
+    "per": 0.3108,
+    "stressed_vowel_acc": 0.8121,
     "stressed_vowel_rows": 165,
     "word_exact": 0.1084
    }
@@ -212,8 +212,8 @@
    },
    "B_respelled": {
     "rows": 166,
-    "per": 0.4809,
-    "stressed_vowel_acc": 0.703,
+    "per": 0.4787,
+    "stressed_vowel_acc": 0.697,
     "stressed_vowel_rows": 165,
     "word_exact": 0.0361
    }
@@ -235,7 +235,7 @@
    },
    "B_respelled": {
     "rows": 166,
-    "per": 0.4755,
+    "per": 0.4722,
     "stressed_vowel_acc": 0.0061,
     "stressed_vowel_rows": 165,
     "word_exact": 0.012

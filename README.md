@@ -10,7 +10,7 @@ Each value comes from a saved source page:
 
 | Source | Words | Values |
 |---|---|---|
-| ILTEC Portal da Língua Portuguesa, «Dicionário de Estrangeirismos» | 1323 | 338 spellings, 494 equivalents |
+| ILTEC Portal da Língua Portuguesa, «Dicionário de Estrangeirismos» | 1323 | 338 spellings, 580 equivalents |
 | Senado Federal and Ciberdúvidas | 26 | 40 attested pairs |
 | Caldas Aulete | 1 | 1 spelling |
 | Priberam | 308 | 308 respellings |

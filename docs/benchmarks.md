@@ -51,7 +51,13 @@ Some gold rows give two variants separated by a comma, for example router `ˈrut
 
 Arm B exists only for words that have a pt-PT respelling: 166 of the 208 rows of the gold set.
 
-On these 166 rows, the respelling increases the stressed-vowel score of every engine that marks stress (orthography2ipa 0.351 to 0.818, espeak-ng 0.333 to 0.703). It decreases word exact, because a respelling often gives a different vowel quality or an extra final vowel. Epitran has no stress marks for most words. The table gives arm A on all rows, and arms A and B on the rows with a respelling.
+On these 166 rows, the respelling increases the stressed-vowel score of every engine that marks stress (orthography2ipa 0.351 to 0.812, espeak-ng 0.333 to 0.697). Epitran has no stress marks for most words.
+
+Word exact decreases in arm B. For orthography2ipa 7.144.1a2, arm B loses 24 exact rows and gains 11. These causes apply:
+
+- Priberam writes a final `-e` that Infopédia does not give: bit is |bíte| → `ˈbitɨ`, and the gold is `ˈbit`. This is the only difference in 19 of the 24 lost rows.
+- orthography2ipa 7.144.1a2 drops a vowel with a grave accent and gives no warning: backup is |bècâp| → `bˈkɐp`. 45 of the 166 respellings have a grave vowel. Of the lost rows, kilobit and mister have one.
+- The respelling gives a different vowel: chat |chéte| → `ˈʃɛtɨ` and flat |fléte| → `ˈflɛtɨ`, where the gold has [a]. cockpit |coquepite| → `kukɨˈpitɨ` adds a vowel.
 
 ## Results
 
@@ -60,11 +66,11 @@ On these 166 rows, the respelling increases the stressed-vowel score of every en
 | :--- | :--- | ---: | ---: | ---: | ---: |
 | orthography2ipa 7.144.1a2 | A, all rows | 208 | 0.348 | 0.369 | 0.188 |
 | orthography2ipa 7.144.1a2 | A, rows with B | 166 | 0.349 | 0.351 | 0.187 |
-| orthography2ipa 7.144.1a2 | B, rows with B | 166 | 0.313 | 0.818 | 0.108 |
+| orthography2ipa 7.144.1a2 | B, rows with B | 166 | 0.311 | 0.812 | 0.108 |
 | espeak-ng 1.52.0 pt | A, all rows | 208 | 0.476 | 0.330 | 0.067 |
 | espeak-ng 1.52.0 pt | A, rows with B | 166 | 0.475 | 0.333 | 0.078 |
-| espeak-ng 1.52.0 pt | B, rows with B | 166 | 0.481 | 0.703 | 0.036 |
+| espeak-ng 1.52.0 pt | B, rows with B | 166 | 0.479 | 0.697 | 0.036 |
 | epitran 1.35.3 por-Latn | A, all rows | 208 | 0.481 | 0.068 | 0.058 |
 | epitran 1.35.3 por-Latn | A, rows with B | 166 | 0.484 | 0.085 | 0.066 |
-| epitran 1.35.3 por-Latn | B, rows with B | 166 | 0.475 | 0.006 | 0.012 |
+| epitran 1.35.3 por-Latn | B, rows with B | 166 | 0.472 | 0.006 | 0.012 |
 <!-- results:end -->

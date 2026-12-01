@@ -1,6 +1,7 @@
 """Each expected value is quoted from the saved source page named beside it."""
 import json
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -37,6 +38,7 @@ def test_priberam_gives_no_pt_br_respelling(word):
 
 def test_maillot_spell():
     # aulete_maillot.html: «pal. francesa aportuguesada em maiô».
+    # Priberam «Ver maiô» is a cross-reference to a sense labelled Brasil.
     # portal-estrangeirismos-m.html: maillot, «Adaptação» maiô (a pt-PT source).
     assert spell("maillot", "pt-BR") == "maiô"
     assert spell("maillot", "pt-PT") == "maiô"
@@ -131,3 +133,32 @@ def test_portal_keeps_origin_and_domain():
     portal = json.loads((DATA / "portal.json").read_text(encoding="utf-8"))
     assert portal["airbag"]["origin"] == ["inglês"]
     assert portal["airbag"]["domain"] == ["automóvel"]
+
+
+def test_equivalent_cells_are_split():
+    # portal-estrangeirismos-d.html: download, «Equivalente» «descarregar; baixar».
+    # portal-estrangeirismos-e.html: editing, «Equivalente» «edição, editoração».
+    portal = json.loads((DATA / "portal.json").read_text(encoding="utf-8"))
+    assert portal["download"]["equivalent"]["pt-PT"] == ["descarregar", "baixar"]
+    assert equivalent("download", "pt-PT") == "descarregar"
+    assert portal["editing"]["equivalent"]["pt-PT"] == ["edição", "editoração"]
+    assert equivalent("editing", "pt-PT") == "edição"
+
+
+def test_mister_uses_the_loan_entry():
+    # priberam_mister.html: «mister 1» |tér| is the native noun; «mister 2»
+    # |místèr| has «Origem: palavra inglesa».
+    assert respell("mister", "pt-PT") == "místèr"
+
+
+# Shape of priberam_mister.html after the tags are removed.
+MISTER_PAGE = ("mister 1 mister 1 |tér| |tér| ( mis·ter ) nome masculino 1. Cargo. "
+               "mister 2 mister 2 |místèr| nome masculino Ver míster . Origem: palavra inglesa. ")
+
+
+def test_extractor_takes_the_loan_entry():
+    sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
+    from priberam_orthoepy import orthoepy
+    assert orthoepy(MISTER_PAGE, "mister") == "místèr"
+    assert orthoepy("software software |softuére| nome masculino", "software") == "softuére"
+    assert orthoepy("no entry here", "software") is None
