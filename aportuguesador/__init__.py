@@ -10,7 +10,7 @@ import functools
 import json
 import re
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 
 from aportuguesador.version import __version__
 
@@ -19,16 +19,28 @@ _DATA = Path(__file__).parent / "data"
 _WORD = re.compile(r"[^\W\d_]+")
 
 
+# Merge order. When sources give different forms, the first source's form comes first.
+SOURCES = ("portal", "adapted", "aulete", "priberam")
+
+
 @functools.lru_cache(maxsize=None)
 def entries() -> Dict[str, dict]:
-    """All entries, merged over the data files. Each file is one source."""
+    """All entries, merged over the data files in :data:`SOURCES` order.
+
+    ``spell`` and ``equivalent`` map a lang to a list of forms. ``respell``
+    maps a lang to one form.
+    """
     merged: Dict[str, dict] = {}
-    for path in sorted(_DATA.glob("*.json")):
-        for word, entry in json.loads(path.read_text(encoding="utf-8")).items():
-            out = merged.setdefault(word, {"spell": {}, "respell": {}, "source": []})
-            out["spell"].update(entry.get("spell", {}))
+    for name in SOURCES:
+        data = json.loads((_DATA / f"{name}.json").read_text(encoding="utf-8"))
+        for word, entry in data.items():
+            out = merged.setdefault(word, {"spell": {}, "equivalent": {}, "respell": {}, "source": []})
+            for field in ("spell", "equivalent"):
+                for lang, forms in entry.get(field, {}).items():
+                    have = out[field].setdefault(lang, [])
+                    have.extend(f for f in forms if f not in have)
             out["respell"].update(entry.get("respell", {}))
-            out["source"].append(entry["source"])
+            out["source"].extend(entry["source"])
     return merged
 
 
@@ -39,9 +51,24 @@ def _lang(lang: str) -> str:
     raise ValueError(f"unsupported lang {lang!r}; use one of {LANGS}")
 
 
+def spellings(word: str, lang: str = "pt-PT") -> List[str]:
+    """Every attested adapted spelling of *word* in *lang*, in source order."""
+    return entries().get(word.casefold(), {}).get("spell", {}).get(_lang(lang), [])
+
+
 def spell(word: str, lang: str = "pt-PT") -> Optional[str]:
-    """The attested adapted spelling of *word* in *lang*, or ``None``."""
-    return entries().get(word.casefold(), {}).get("spell", {}).get(_lang(lang))
+    """The first attested adapted spelling of *word* in *lang*, or ``None``."""
+    forms = spellings(word, lang)
+    return forms[0] if forms else None
+
+
+def equivalent(word: str, lang: str = "pt-PT") -> Optional[str]:
+    """A Portuguese word or phrase to use in place of *word*, or ``None``.
+
+    An equivalent is a different word, not an adaptation of *word*.
+    """
+    forms = entries().get(word.casefold(), {}).get("equivalent", {}).get(_lang(lang), [])
+    return forms[0] if forms else None
 
 
 def respell(word: str, lang: str = "pt-PT") -> Optional[str]:
@@ -69,4 +96,4 @@ def respell_text(text: str, lang: str = "pt-PT") -> str:
     return _WORD.sub(sub, text)
 
 
-__all__ = ["LANGS", "entries", "spell", "respell", "respell_text", "__version__"]
+__all__ = ["LANGS", "SOURCES", "entries", "spell", "spellings", "equivalent", "respell", "respell_text", "__version__"]

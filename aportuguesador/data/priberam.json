@@ -1,68 +1,2466 @@
 {
+  "ace": {
+    "respell": {
+      "pt-PT": "êisse"
+    },
+    "source": [
+      "Priberam DLPO, 'ace': |êisse| (priberam_ace.html)"
+    ]
+  },
   "airbag": {
     "respell": {
       "pt-PT": "erbegue"
     },
-    "source": "Priberam DLPO, 'airbag': |erbegue| (priberam_airbag.html)"
+    "source": [
+      "Priberam DLPO, 'airbag': |erbegue| (priberam_airbag.html)"
+    ]
+  },
+  "ale": {
+    "respell": {
+      "pt-PT": "eile"
+    },
+    "source": [
+      "Priberam DLPO, 'ale': |eile| (priberam_ale.html)"
+    ]
+  },
+  "antidumping": {
+    "respell": {
+      "pt-PT": "ãtidãping"
+    },
+    "source": [
+      "Priberam DLPO, 'antidumping': |ãtidãping| (priberam_antidumping.html)"
+    ]
+  },
+  "apartheid": {
+    "respell": {
+      "pt-PT": "àpàrtáide"
+    },
+    "source": [
+      "Priberam DLPO, 'apartheid': |àpàrtáide| (priberam_apartheid.html)"
+    ]
+  },
+  "app": {
+    "respell": {
+      "pt-PT": "épe"
+    },
+    "source": [
+      "Priberam DLPO, 'app': |épe| (priberam_app.html)"
+    ]
+  },
+  "backup": {
+    "respell": {
+      "pt-PT": "bècâp"
+    },
+    "source": [
+      "Priberam DLPO, 'backup': |bècâp| (priberam_backup.html)"
+    ]
+  },
+  "bacon": {
+    "respell": {
+      "pt-PT": "béicòn"
+    },
+    "source": [
+      "Priberam DLPO, 'bacon': |béicòn| (priberam_bacon.html)"
+    ]
+  },
+  "badminton": {
+    "respell": {
+      "pt-PT": "bèdmíntòn"
+    },
+    "source": [
+      "Priberam DLPO, 'badminton': |bèdmíntòn| (priberam_badminton.html)"
+    ]
+  },
+  "bagel": {
+    "respell": {
+      "pt-PT": "béiguel"
+    },
+    "source": [
+      "Priberam DLPO, 'bagel': |béiguel| (priberam_bagel.html)"
+    ]
+  },
+  "barman": {
+    "respell": {
+      "pt-PT": "bárman"
+    },
+    "source": [
+      "Priberam DLPO, 'barman': |bárman| (priberam_barman.html)"
+    ]
+  },
+  "baseball": {
+    "respell": {
+      "pt-PT": "beiseból"
+    },
+    "source": [
+      "Priberam DLPO, 'baseball': |beiseból| (priberam_baseball.html)"
+    ]
+  },
+  "beatnik": {
+    "respell": {
+      "pt-PT": "bítnique"
+    },
+    "source": [
+      "Priberam DLPO, 'beatnik': |bítnique| (priberam_beatnik.html)"
+    ]
+  },
+  "bit": {
+    "respell": {
+      "pt-PT": "bíte"
+    },
+    "source": [
+      "Priberam DLPO, 'bit': |bíte| (priberam_bit.html)"
+    ]
+  },
+  "bitcoin": {
+    "respell": {
+      "pt-PT": "bitecóine"
+    },
+    "source": [
+      "Priberam DLPO, 'bitcoin': |bitecóine| (priberam_bitcoin.html)"
+    ]
+  },
+  "blackout": {
+    "respell": {
+      "pt-PT": "blècáute"
+    },
+    "source": [
+      "Priberam DLPO, 'blackout': |blècáute| (priberam_blackout.html)"
+    ]
+  },
+  "blitz": {
+    "respell": {
+      "pt-PT": "blitse"
+    },
+    "source": [
+      "Priberam DLPO, 'blitz': |blitse| (priberam_blitz.html)"
+    ]
+  },
+  "blockbuster": {
+    "respell": {
+      "pt-PT": "blòquebâstèr"
+    },
+    "source": [
+      "Priberam DLPO, 'blockbuster': |blòquebâstèr| (priberam_blockbuster.html)"
+    ]
+  },
+  "blog": {
+    "respell": {
+      "pt-PT": "blógue"
+    },
+    "source": [
+      "Priberam DLPO, 'blog': |blógue| (priberam_blog.html)"
+    ]
+  },
+  "blogger": {
+    "respell": {
+      "pt-PT": "blóguèr"
+    },
+    "source": [
+      "Priberam DLPO, 'blogger': |blóguèr| (priberam_blogger.html)"
+    ]
+  },
+  "blues": {
+    "respell": {
+      "pt-PT": "blus"
+    },
+    "source": [
+      "Priberam DLPO, 'blues': |blus| (priberam_blues.html)"
+    ]
+  },
+  "bluetooth": {
+    "respell": {
+      "pt-PT": "blutúte"
+    },
+    "source": [
+      "Priberam DLPO, 'bluetooth': |blutúte| (priberam_bluetooth.html)"
+    ]
+  },
+  "bluff": {
+    "respell": {
+      "pt-PT": "blâf"
+    },
+    "source": [
+      "Priberam DLPO, 'bluff': |blâf| (priberam_bluff.html)"
+    ]
+  },
+  "blush": {
+    "respell": {
+      "pt-PT": "blâche"
+    },
+    "source": [
+      "Priberam DLPO, 'blush': |blâche| (priberam_blush.html)"
+    ]
+  },
+  "bodybuilding": {
+    "respell": {
+      "pt-PT": "bòdibílding"
+    },
+    "source": [
+      "Priberam DLPO, 'bodybuilding': |bòdibílding| (priberam_bodybuilding.html)"
+    ]
+  },
+  "boom": {
+    "respell": {
+      "pt-PT": "búme"
+    },
+    "source": [
+      "Priberam DLPO, 'boom': |búme| (priberam_boom.html)"
+    ]
+  },
+  "borderline": {
+    "respell": {
+      "pt-PT": "bòrdèrláine"
+    },
+    "source": [
+      "Priberam DLPO, 'borderline': |bòrdèrláine| (priberam_borderline.html)"
+    ]
+  },
+  "bot": {
+    "respell": {
+      "pt-PT": "bóte"
+    },
+    "source": [
+      "Priberam DLPO, 'bot': |bóte| (priberam_bot.html)"
+    ]
+  },
+  "bowling": {
+    "respell": {
+      "pt-PT": "bóling"
+    },
+    "source": [
+      "Priberam DLPO, 'bowling': |bóling| (priberam_bowling.html)"
+    ]
+  },
+  "box": {
+    "respell": {
+      "pt-PT": "bócse"
+    },
+    "source": [
+      "Priberam DLPO, 'box': |bócse| (priberam_box.html)"
+    ]
+  },
+  "boy": {
+    "respell": {
+      "pt-PT": "bói"
+    },
+    "source": [
+      "Priberam DLPO, 'boy': |bói| (priberam_boy.html)"
+    ]
+  },
+  "brandy": {
+    "respell": {
+      "pt-PT": "brândi"
+    },
+    "source": [
+      "Priberam DLPO, 'brandy': |brândi| (priberam_brandy.html)"
+    ]
+  },
+  "bridge": {
+    "respell": {
+      "pt-PT": "brídje"
+    },
+    "source": [
+      "Priberam DLPO, 'bridge': |brídje| (priberam_bridge.html)"
+    ]
+  },
+  "brownie": {
+    "respell": {
+      "pt-PT": "bráuni"
+    },
+    "source": [
+      "Priberam DLPO, 'brownie': |bráuni| (priberam_brownie.html)"
+    ]
+  },
+  "browser": {
+    "respell": {
+      "pt-PT": "bráuzèr"
+    },
+    "source": [
+      "Priberam DLPO, 'browser': |bráuzèr| (priberam_browser.html)"
+    ]
+  },
+  "brunch": {
+    "respell": {
+      "pt-PT": "brântche"
+    },
+    "source": [
+      "Priberam DLPO, 'brunch': |brântche| (priberam_brunch.html)"
+    ]
+  },
+  "bug": {
+    "respell": {
+      "pt-PT": "bâgue"
+    },
+    "source": [
+      "Priberam DLPO, 'bug': |bâgue| (priberam_bug.html)"
+    ]
+  },
+  "buggy": {
+    "respell": {
+      "pt-PT": "bâguì"
+    },
+    "source": [
+      "Priberam DLPO, 'buggy': |bâguì| (priberam_buggy.html)"
+    ]
+  },
+  "bullying": {
+    "respell": {
+      "pt-PT": "búling"
+    },
+    "source": [
+      "Priberam DLPO, 'bullying': |búling| (priberam_bullying.html)"
+    ]
+  },
+  "bunker": {
+    "respell": {
+      "pt-PT": "bânquèr"
+    },
+    "source": [
+      "Priberam DLPO, 'bunker': |bânquèr| (priberam_bunker.html)"
+    ]
+  },
+  "bypass": {
+    "respell": {
+      "pt-PT": "baipésse"
+    },
+    "source": [
+      "Priberam DLPO, 'bypass': |baipésse| (priberam_bypass.html)"
+    ]
+  },
+  "byte": {
+    "respell": {
+      "pt-PT": "báite"
+    },
+    "source": [
+      "Priberam DLPO, 'byte': |báite| (priberam_byte.html)"
+    ]
+  },
+  "cameraman": {
+    "respell": {
+      "pt-PT": "cameraméne"
+    },
+    "source": [
+      "Priberam DLPO, 'cameraman': |cameraméne| (priberam_cameraman.html)"
+    ]
+  },
+  "cartoon": {
+    "respell": {
+      "pt-PT": "càrtúne"
+    },
+    "source": [
+      "Priberam DLPO, 'cartoon': |càrtúne| (priberam_cartoon.html)"
+    ]
+  },
+  "chat": {
+    "respell": {
+      "pt-PT": "chéte"
+    },
+    "source": [
+      "Priberam DLPO, 'chat': |chéte| (priberam_chat.html)"
+    ]
+  },
+  "chatbot": {
+    "respell": {
+      "pt-PT": "chètebóte"
+    },
+    "source": [
+      "Priberam DLPO, 'chatbot': |chètebóte| (priberam_chatbot.html)"
+    ]
+  },
+  "cheesecake": {
+    "respell": {
+      "pt-PT": "chisequêique"
+    },
+    "source": [
+      "Priberam DLPO, 'cheesecake': |chisequêique| (priberam_cheesecake.html)"
+    ]
+  },
+  "chip": {
+    "respell": {
+      "pt-PT": "chipe"
+    },
+    "source": [
+      "Priberam DLPO, 'chip': |chipe| (priberam_chip.html)"
+    ]
+  },
+  "close": {
+    "respell": {
+      "pt-PT": "clâuze"
+    },
+    "source": [
+      "Priberam DLPO, 'close': |clâuze| (priberam_close.html)"
+    ]
+  },
+  "closet": {
+    "respell": {
+      "pt-PT": "clózet"
+    },
+    "source": [
+      "Priberam DLPO, 'closet': |clózet| (priberam_closet.html)"
+    ]
+  },
+  "cluster": {
+    "respell": {
+      "pt-PT": "clâstèr"
+    },
+    "source": [
+      "Priberam DLPO, 'cluster': |clâstèr| (priberam_cluster.html)"
+    ]
+  },
+  "cockpit": {
+    "respell": {
+      "pt-PT": "coquepite"
+    },
+    "source": [
+      "Priberam DLPO, 'cockpit': |coquepite| (priberam_cockpit.html)"
+    ]
+  },
+  "commodity": {
+    "respell": {
+      "pt-PT": "còmóditi"
+    },
+    "source": [
+      "Priberam DLPO, 'commodity': |còmóditi| (priberam_commodity.html)"
+    ]
+  },
+  "compliance": {
+    "respell": {
+      "pt-PT": "compláiance"
+    },
+    "source": [
+      "Priberam DLPO, 'compliance': |compláiance| (priberam_compliance.html)"
+    ]
+  },
+  "cookie": {
+    "respell": {
+      "pt-PT": "cúquì"
+    },
+    "source": [
+      "Priberam DLPO, 'cookie': |cúquì| (priberam_cookie.html)"
+    ]
+  },
+  "copyright": {
+    "respell": {
+      "pt-PT": "copirraite"
+    },
+    "source": [
+      "Priberam DLPO, 'copyright': |copirraite| (priberam_copyright.html)"
+    ]
+  },
+  "cosplay": {
+    "respell": {
+      "pt-PT": "còsplêi"
+    },
+    "source": [
+      "Priberam DLPO, 'cosplay': |còsplêi| (priberam_cosplay.html)"
+    ]
+  },
+  "cosplayer": {
+    "respell": {
+      "pt-PT": "còsplêièr"
+    },
+    "source": [
+      "Priberam DLPO, 'cosplayer': |còsplêièr| (priberam_cosplayer.html)"
+    ]
+  },
+  "country": {
+    "respell": {
+      "pt-PT": "cântri"
+    },
+    "source": [
+      "Priberam DLPO, 'country': |cântri| (priberam_country.html)"
+    ]
+  },
+  "cowboy": {
+    "respell": {
+      "pt-PT": "caubói"
+    },
+    "source": [
+      "Priberam DLPO, 'cowboy': |caubói| (priberam_cowboy.html)"
+    ]
+  },
+  "crack": {
+    "respell": {
+      "pt-PT": "cráque"
+    },
+    "source": [
+      "Priberam DLPO, 'crack': |cráque| (priberam_crack.html)"
+    ]
+  },
+  "crash": {
+    "respell": {
+      "pt-PT": "crache"
+    },
+    "source": [
+      "Priberam DLPO, 'crash': |crache| (priberam_crash.html)"
+    ]
+  },
+  "crawl": {
+    "respell": {
+      "pt-PT": "crol"
+    },
+    "source": [
+      "Priberam DLPO, 'crawl': |crol| (priberam_crawl.html)"
+    ]
+  },
+  "crowdfunding": {
+    "respell": {
+      "pt-PT": "craudefãding"
+    },
+    "source": [
+      "Priberam DLPO, 'crowdfunding': |craudefãding| (priberam_crowdfunding.html)"
+    ]
+  },
+  "curling": {
+    "respell": {
+      "pt-PT": "cârling"
+    },
+    "source": [
+      "Priberam DLPO, 'curling': |cârling| (priberam_curling.html)"
+    ]
+  },
+  "design": {
+    "respell": {
+      "pt-PT": "dezáine"
+    },
+    "source": [
+      "Priberam DLPO, 'design': |dezáine| (priberam_design.html)"
+    ]
+  },
+  "designer": {
+    "respell": {
+      "pt-PT": "dezáinèr"
+    },
+    "source": [
+      "Priberam DLPO, 'designer': |dezáinèr| (priberam_designer.html)"
+    ]
+  },
+  "desktop": {
+    "respell": {
+      "pt-PT": "dèsquetóp"
+    },
+    "source": [
+      "Priberam DLPO, 'desktop': |dèsquetóp| (priberam_desktop.html)"
+    ]
+  },
+  "diesel": {
+    "respell": {
+      "pt-PT": "dísel"
+    },
+    "source": [
+      "Priberam DLPO, 'diesel': |dísel| (priberam_diesel.html)"
+    ]
+  },
+  "display": {
+    "respell": {
+      "pt-PT": "displêi"
+    },
+    "source": [
+      "Priberam DLPO, 'display': |displêi| (priberam_display.html)"
+    ]
+  },
+  "donut": {
+    "respell": {
+      "pt-PT": "dónute"
+    },
+    "source": [
+      "Priberam DLPO, 'donut': |dónute| (priberam_donut.html)"
+    ]
+  },
+  "doping": {
+    "respell": {
+      "pt-PT": "dóping"
+    },
+    "source": [
+      "Priberam DLPO, 'doping': |dóping| (priberam_doping.html)"
+    ]
+  },
+  "download": {
+    "respell": {
+      "pt-PT": "daunelôude"
+    },
+    "source": [
+      "Priberam DLPO, 'download': |daunelôude| (priberam_download.html)"
+    ]
+  },
+  "drink": {
+    "respell": {
+      "pt-PT": "drínque"
+    },
+    "source": [
+      "Priberam DLPO, 'drink': |drínque| (priberam_drink.html)"
+    ]
+  },
+  "drive": {
+    "respell": {
+      "pt-PT": "dráive"
+    },
+    "source": [
+      "Priberam DLPO, 'drive': |dráive| (priberam_drive.html)"
+    ]
+  },
+  "driver": {
+    "respell": {
+      "pt-PT": "dráivèr"
+    },
+    "source": [
+      "Priberam DLPO, 'driver': |dráivèr| (priberam_driver.html)"
+    ]
+  },
+  "dumping": {
+    "respell": {
+      "pt-PT": "dãping"
+    },
+    "source": [
+      "Priberam DLPO, 'dumping': |dãping| (priberam_dumping.html)"
+    ]
+  },
+  "ecstasy": {
+    "respell": {
+      "pt-PT": "écstâzi"
+    },
+    "source": [
+      "Priberam DLPO, 'ecstasy': |écstâzi| (priberam_ecstasy.html)"
+    ]
+  },
+  "emoticon": {
+    "respell": {
+      "pt-PT": "imóticòn"
+    },
+    "source": [
+      "Priberam DLPO, 'emoticon': |imóticòn| (priberam_emoticon.html)"
+    ]
+  },
+  "establishment": {
+    "respell": {
+      "pt-PT": "estâblichemãte"
+    },
+    "source": [
+      "Priberam DLPO, 'establishment': |estâblichemãte| (priberam_establishment.html)"
+    ]
   },
   "exabyte": {
     "respell": {
       "pt-PT": "ècsabáite"
     },
-    "source": "Priberam DLPO, 'exabyte': |ècsabáite| (priberam_exabyte.html)"
+    "source": [
+      "Priberam DLPO, 'exabyte': |ècsabáite| (priberam_exabyte.html)"
+    ]
+  },
+  "expert": {
+    "respell": {
+      "pt-PT": "écsperte"
+    },
+    "source": [
+      "Priberam DLPO, 'expert': |écsperte| (priberam_expert.html)"
+    ]
+  },
+  "factoring": {
+    "respell": {
+      "pt-PT": "factóring"
+    },
+    "source": [
+      "Priberam DLPO, 'factoring': |factóring| (priberam_factoring.html)"
+    ]
+  },
+  "fashion": {
+    "respell": {
+      "pt-PT": "fêchên"
+    },
+    "source": [
+      "Priberam DLPO, 'fashion': |fêchên| (priberam_fashion.html)"
+    ]
+  },
+  "feedback": {
+    "respell": {
+      "pt-PT": "fidebéque"
+    },
+    "source": [
+      "Priberam DLPO, 'feedback': |fidebéque| (priberam_feedback.html)"
+    ]
+  },
+  "ferry": {
+    "respell": {
+      "pt-PT": "férri"
+    },
+    "source": [
+      "Priberam DLPO, 'ferry': |férri| (priberam_ferry.html)"
+    ]
+  },
+  "ferryboat": {
+    "respell": {
+      "pt-PT": "ferribote"
+    },
+    "source": [
+      "Priberam DLPO, 'ferryboat': |ferribote| (priberam_ferryboat.html)"
+    ]
+  },
+  "firewall": {
+    "respell": {
+      "pt-PT": "fàiareuól"
+    },
+    "source": [
+      "Priberam DLPO, 'firewall': |fàiareuól| (priberam_firewall.html)"
+    ]
+  },
+  "fitness": {
+    "respell": {
+      "pt-PT": "fítnesse"
+    },
+    "source": [
+      "Priberam DLPO, 'fitness': |fítnesse| (priberam_fitness.html)"
+    ]
+  },
+  "flashback": {
+    "respell": {
+      "pt-PT": "flèchebéque"
+    },
+    "source": [
+      "Priberam DLPO, 'flashback': |flèchebéque| (priberam_flashback.html)"
+    ]
+  },
+  "flat": {
+    "respell": {
+      "pt-PT": "fléte"
+    },
+    "source": [
+      "Priberam DLPO, 'flat': |fléte| (priberam_flat.html)"
+    ]
+  },
+  "franchise": {
+    "respell": {
+      "pt-PT": "franchaize"
+    },
+    "source": [
+      "Priberam DLPO, 'franchise': |franchaize| (priberam_franchise.html)"
+    ]
+  },
+  "franchising": {
+    "respell": {
+      "pt-PT": "francháizing"
+    },
+    "source": [
+      "Priberam DLPO, 'franchising': |francháizing| (priberam_franchising.html)"
+    ]
+  },
+  "freelance": {
+    "respell": {
+      "pt-PT": "frilãsse"
+    },
+    "source": [
+      "Priberam DLPO, 'freelance': |frilãsse| (priberam_freelance.html)"
+    ]
+  },
+  "freelancer": {
+    "respell": {
+      "pt-PT": "frilãssèr"
+    },
+    "source": [
+      "Priberam DLPO, 'freelancer': |frilãssèr| (priberam_freelancer.html)"
+    ]
+  },
+  "freezer": {
+    "respell": {
+      "pt-PT": "frízèr"
+    },
+    "source": [
+      "Priberam DLPO, 'freezer': |frízèr| (priberam_freezer.html)"
+    ]
+  },
+  "funk": {
+    "respell": {
+      "pt-PT": "fãque"
+    },
+    "source": [
+      "Priberam DLPO, 'funk': |fãque| (priberam_funk.html)"
+    ]
+  },
+  "gag": {
+    "respell": {
+      "pt-PT": "guégue"
+    },
+    "source": [
+      "Priberam DLPO, 'gag': |guégue| (priberam_gag.html)"
+    ]
+  },
+  "gamer": {
+    "respell": {
+      "pt-PT": "guêimèr"
+    },
+    "source": [
+      "Priberam DLPO, 'gamer': |guêimèr| (priberam_gamer.html)"
+    ]
+  },
+  "gay": {
+    "respell": {
+      "pt-PT": "guei"
+    },
+    "source": [
+      "Priberam DLPO, 'gay': |guei| (priberam_gay.html)"
+    ]
+  },
+  "geek": {
+    "respell": {
+      "pt-PT": "guíque"
+    },
+    "source": [
+      "Priberam DLPO, 'geek': |guíque| (priberam_geek.html)"
+    ]
+  },
+  "gentleman": {
+    "respell": {
+      "pt-PT": "gêntlemén"
+    },
+    "source": [
+      "Priberam DLPO, 'gentleman': |gêntlemén| (priberam_gentleman.html)"
+    ]
+  },
+  "gigabit": {
+    "respell": {
+      "pt-PT": "gigabíte"
+    },
+    "source": [
+      "Priberam DLPO, 'gigabit': |gigabíte| (priberam_gigabit.html)"
+    ]
+  },
+  "gigabyte": {
+    "respell": {
+      "pt-PT": "gigabáite"
+    },
+    "source": [
+      "Priberam DLPO, 'gigabyte': |gigabáite| (priberam_gigabyte.html)"
+    ]
+  },
+  "glamour": {
+    "respell": {
+      "pt-PT": "glémâr"
+    },
+    "source": [
+      "Priberam DLPO, 'glamour': |glémâr| (priberam_glamour.html)"
+    ]
   },
   "glucagon": {
     "respell": {
       "pt-PT": "glucagóne"
     },
-    "source": "Priberam DLPO, 'glucagon': |glucagóne| (priberam_glucagon.html)"
+    "source": [
+      "Priberam DLPO, 'glucagon': |glucagóne| (priberam_glucagon.html)"
+    ]
+  },
+  "goy": {
+    "respell": {
+      "pt-PT": "gói"
+    },
+    "source": [
+      "Priberam DLPO, 'goy': |gói| (priberam_goy.html)"
+    ]
+  },
+  "hacker": {
+    "respell": {
+      "pt-PT": "équèr"
+    },
+    "source": [
+      "Priberam DLPO, 'hacker': |équèr| (priberam_hacker.html)"
+    ]
+  },
+  "hall": {
+    "respell": {
+      "pt-PT": "óle"
+    },
+    "source": [
+      "Priberam DLPO, 'hall': |óle| (priberam_hall.html)"
+    ]
+  },
+  "halloween": {
+    "respell": {
+      "pt-PT": "àlôuíne"
+    },
+    "source": [
+      "Priberam DLPO, 'halloween': |àlôuíne| (priberam_halloween.html)"
+    ]
+  },
+  "hamburger": {
+    "respell": {
+      "pt-PT": "âmburguèr"
+    },
+    "source": [
+      "Priberam DLPO, 'hamburger': |âmburguèr| (priberam_hamburger.html)"
+    ]
+  },
+  "handicap": {
+    "respell": {
+      "pt-PT": "êndicap"
+    },
+    "source": [
+      "Priberam DLPO, 'handicap': |êndicap| (priberam_handicap.html)"
+    ]
   },
   "hardware": {
     "respell": {
       "pt-PT": "àrduére"
     },
-    "source": "Priberam DLPO, 'hardware': |àrduére| (priberam_hardware.html)"
+    "source": [
+      "Priberam DLPO, 'hardware': |àrduére| (priberam_hardware.html)"
+    ]
+  },
+  "hashtag": {
+    "respell": {
+      "pt-PT": "èchetégue"
+    },
+    "source": [
+      "Priberam DLPO, 'hashtag': |èchetégue| (priberam_hashtag.html)"
+    ]
+  },
+  "highlander": {
+    "respell": {
+      "pt-PT": "áilânder"
+    },
+    "source": [
+      "Priberam DLPO, 'highlander': |áilânder| (priberam_highlander.html)"
+    ]
+  },
+  "hippie": {
+    "respell": {
+      "pt-PT": "ípi"
+    },
+    "source": [
+      "Priberam DLPO, 'hippie': |ípi| (priberam_hippie.html)"
+    ]
+  },
+  "hipster": {
+    "respell": {
+      "pt-PT": "ípstèr"
+    },
+    "source": [
+      "Priberam DLPO, 'hipster': |ípstèr| (priberam_hipster.html)"
+    ]
+  },
+  "hit": {
+    "respell": {
+      "pt-PT": "íte"
+    },
+    "source": [
+      "Priberam DLPO, 'hit': |íte| (priberam_hit.html)"
+    ]
+  },
+  "hobby": {
+    "respell": {
+      "pt-PT": "óbi"
+    },
+    "source": [
+      "Priberam DLPO, 'hobby': |óbi| (priberam_hobby.html)"
+    ]
+  },
+  "hooligan": {
+    "respell": {
+      "pt-PT": "úligan"
+    },
+    "source": [
+      "Priberam DLPO, 'hooligan': |úligan| (priberam_hooligan.html)"
+    ]
+  },
+  "host": {
+    "respell": {
+      "pt-PT": "ôuste"
+    },
+    "source": [
+      "Priberam DLPO, 'host': |ôuste| (priberam_host.html)"
+    ]
+  },
+  "hostel": {
+    "respell": {
+      "pt-PT": "óstel"
+    },
+    "source": [
+      "Priberam DLPO, 'hostel': |óstel| (priberam_hostel.html)"
+    ]
+  },
+  "husky": {
+    "respell": {
+      "pt-PT": "âskì"
+    },
+    "source": [
+      "Priberam DLPO, 'husky': |âskì| (priberam_husky.html)"
+    ]
+  },
+  "hype": {
+    "respell": {
+      "pt-PT": "áipe"
+    },
+    "source": [
+      "Priberam DLPO, 'hype': |áipe| (priberam_hype.html)"
+    ]
+  },
+  "iceberg": {
+    "respell": {
+      "pt-PT": "aicebérgue"
+    },
+    "source": [
+      "Priberam DLPO, 'iceberg': |aicebérgue| (priberam_iceberg.html)"
+    ]
+  },
+  "impeachment": {
+    "respell": {
+      "pt-PT": "impítchmãt"
+    },
+    "source": [
+      "Priberam DLPO, 'impeachment': |impítchmãt| (priberam_impeachment.html)"
+    ]
+  },
+  "in": {
+    "respell": {
+      "pt-PT": "íne"
+    },
+    "source": [
+      "Priberam DLPO, 'in': |íne| (priberam_in.html)"
+    ]
+  },
+  "incel": {
+    "respell": {
+      "pt-PT": "ínssèl"
+    },
+    "source": [
+      "Priberam DLPO, 'incel': |ínssèl| (priberam_incel.html)"
+    ]
+  },
+  "indie": {
+    "respell": {
+      "pt-PT": "índi"
+    },
+    "source": [
+      "Priberam DLPO, 'indie': |índi| (priberam_indie.html)"
+    ]
+  },
+  "influencer": {
+    "respell": {
+      "pt-PT": "influêncèr"
+    },
+    "source": [
+      "Priberam DLPO, 'influencer': |influêncèr| (priberam_influencer.html)"
+    ]
+  },
+  "input": {
+    "respell": {
+      "pt-PT": "inpute"
+    },
+    "source": [
+      "Priberam DLPO, 'input': |inpute| (priberam_input.html)"
+    ]
+  },
+  "internet": {
+    "respell": {
+      "pt-PT": "intèrnét"
+    },
+    "source": [
+      "Priberam DLPO, 'internet': |intèrnét| (priberam_internet.html)"
+    ]
+  },
+  "jazz": {
+    "respell": {
+      "pt-PT": "jáze"
+    },
+    "source": [
+      "Priberam DLPO, 'jazz': |jáze| (priberam_jazz.html)"
+    ]
+  },
+  "jeans": {
+    "respell": {
+      "pt-PT": "djínes"
+    },
+    "source": [
+      "Priberam DLPO, 'jeans': |djínes| (priberam_jeans.html)"
+    ]
+  },
+  "jingle": {
+    "respell": {
+      "pt-PT": "djinguel"
+    },
+    "source": [
+      "Priberam DLPO, 'jingle': |djinguel| (priberam_jingle.html)"
+    ]
+  },
+  "jogging": {
+    "respell": {
+      "pt-PT": "jóguing"
+    },
+    "source": [
+      "Priberam DLPO, 'jogging': |jóguing| (priberam_jogging.html)"
+    ]
+  },
+  "kart": {
+    "respell": {
+      "pt-PT": "cárte"
+    },
+    "source": [
+      "Priberam DLPO, 'kart': |cárte| (priberam_kart.html)"
+    ]
+  },
+  "ketchup": {
+    "respell": {
+      "pt-PT": "quètchâpe"
+    },
+    "source": [
+      "Priberam DLPO, 'ketchup': |quètchâpe| (priberam_ketchup.html)"
+    ]
+  },
+  "kickboxing": {
+    "respell": {
+      "pt-PT": "quiquebócsing"
+    },
+    "source": [
+      "Priberam DLPO, 'kickboxing': |quiquebócsing| (priberam_kickboxing.html)"
+    ]
+  },
+  "kilobit": {
+    "respell": {
+      "pt-PT": "quilòbíte"
+    },
+    "source": [
+      "Priberam DLPO, 'kilobit': |quilòbíte| (priberam_kilobit.html)"
+    ]
+  },
+  "kilobyte": {
+    "respell": {
+      "pt-PT": "quilòbáite"
+    },
+    "source": [
+      "Priberam DLPO, 'kilobyte': |quilòbáite| (priberam_kilobyte.html)"
+    ]
+  },
+  "kilt": {
+    "respell": {
+      "pt-PT": "quilte"
+    },
+    "source": [
+      "Priberam DLPO, 'kilt': |quilte| (priberam_kilt.html)"
+    ]
+  },
+  "kit": {
+    "respell": {
+      "pt-PT": "quíte"
+    },
+    "source": [
+      "Priberam DLPO, 'kit': |quíte| (priberam_kit.html)"
+    ]
+  },
+  "klaxon": {
+    "respell": {
+      "pt-PT": "clácson"
+    },
+    "source": [
+      "Priberam DLPO, 'klaxon': |clácson| (priberam_klaxon.html)"
+    ]
+  },
+  "knockout": {
+    "respell": {
+      "pt-PT": "nòcáute"
+    },
+    "source": [
+      "Priberam DLPO, 'knockout': |nòcáute| (priberam_knockout.html)"
+    ]
   },
   "kumquat": {
     "respell": {
       "pt-PT": "cunquáte"
     },
-    "source": "Priberam DLPO, 'kumquat': |cunquáte| (priberam_kumquat.html)"
+    "source": [
+      "Priberam DLPO, 'kumquat': |cunquáte| (priberam_kumquat.html)"
+    ]
+  },
+  "laptop": {
+    "respell": {
+      "pt-PT": "leptópe"
+    },
+    "source": [
+      "Priberam DLPO, 'laptop': |leptópe| (priberam_laptop.html)"
+    ]
+  },
+  "laser": {
+    "respell": {
+      "pt-PT": "lâizèr"
+    },
+    "source": [
+      "Priberam DLPO, 'laser': |lâizèr| (priberam_laser.html)"
+    ]
+  },
+  "layout": {
+    "respell": {
+      "pt-PT": "leiáute"
+    },
+    "source": [
+      "Priberam DLPO, 'layout': |leiáute| (priberam_layout.html)"
+    ]
+  },
+  "leggings": {
+    "respell": {
+      "pt-PT": "léguingz"
+    },
+    "source": [
+      "Priberam DLPO, 'leggings': |léguingz| (priberam_leggings.html)"
+    ]
+  },
+  "lek": {
+    "respell": {
+      "pt-PT": "léque"
+    },
+    "source": [
+      "Priberam DLPO, 'lek': |léque| (priberam_lek.html)"
+    ]
+  },
+  "light": {
+    "respell": {
+      "pt-PT": "láite"
+    },
+    "source": [
+      "Priberam DLPO, 'light': |láite| (priberam_light.html)"
+    ]
+  },
+  "link": {
+    "respell": {
+      "pt-PT": "linque"
+    },
+    "source": [
+      "Priberam DLPO, 'link': |linque| (priberam_link.html)"
+    ]
+  },
+  "live": {
+    "respell": {
+      "pt-PT": "laive"
+    },
+    "source": [
+      "Priberam DLPO, 'live': |laive| (priberam_live.html)"
+    ]
+  },
+  "lobby": {
+    "respell": {
+      "pt-PT": "lóbi"
+    },
+    "source": [
+      "Priberam DLPO, 'lobby': |lóbi| (priberam_lobby.html)"
+    ]
+  },
+  "login": {
+    "respell": {
+      "pt-PT": "lòguíne"
+    },
+    "source": [
+      "Priberam DLPO, 'login': |lòguíne| (priberam_login.html)"
+    ]
+  },
+  "look": {
+    "respell": {
+      "pt-PT": "lúque"
+    },
+    "source": [
+      "Priberam DLPO, 'look': |lúque| (priberam_look.html)"
+    ]
+  },
+  "loop": {
+    "respell": {
+      "pt-PT": "lúp"
+    },
+    "source": [
+      "Priberam DLPO, 'loop': |lúp| (priberam_loop.html)"
+    ]
   },
   "maillot": {
     "respell": {
       "pt-PT": "màiô"
     },
-    "source": "Priberam DLPO, 'maillot': |màiô| (priberam_maillot.html)"
+    "source": [
+      "Priberam DLPO, 'maillot': |màiô| (priberam_maillot.html)"
+    ]
+  },
+  "malware": {
+    "respell": {
+      "pt-PT": "maluére"
+    },
+    "source": [
+      "Priberam DLPO, 'malware': |maluére| (priberam_malware.html)"
+    ]
   },
   "marketing": {
     "respell": {
       "pt-PT": "márqueting"
     },
-    "source": "Priberam DLPO, 'marketing': |márqueting| (priberam_marketing.html)"
+    "source": [
+      "Priberam DLPO, 'marketing': |márqueting| (priberam_marketing.html)"
+    ]
+  },
+  "marshmallow": {
+    "respell": {
+      "pt-PT": "màrchemélau"
+    },
+    "source": [
+      "Priberam DLPO, 'marshmallow': |màrchemélau| (priberam_marshmallow.html)"
+    ]
+  },
+  "meeting": {
+    "respell": {
+      "pt-PT": "míting"
+    },
+    "source": [
+      "Priberam DLPO, 'meeting': |míting| (priberam_meeting.html)"
+    ]
+  },
+  "megabit": {
+    "respell": {
+      "pt-PT": "megabite"
+    },
+    "source": [
+      "Priberam DLPO, 'megabit': |megabite| (priberam_megabit.html)"
+    ]
+  },
+  "megabyte": {
+    "respell": {
+      "pt-PT": "mègabáite"
+    },
+    "source": [
+      "Priberam DLPO, 'megabyte': |mègabáite| (priberam_megabyte.html)"
+    ]
+  },
+  "megapixel": {
+    "respell": {
+      "pt-PT": "megapícsel"
+    },
+    "source": [
+      "Priberam DLPO, 'megapixel': |megapícsel| (priberam_megapixel.html)"
+    ]
+  },
+  "merchandising": {
+    "respell": {
+      "pt-PT": "merchãdáizing"
+    },
+    "source": [
+      "Priberam DLPO, 'merchandising': |merchãdáizing| (priberam_merchandising.html)"
+    ]
+  },
+  "microchip": {
+    "respell": {
+      "pt-PT": "máicrotchipe"
+    },
+    "source": [
+      "Priberam DLPO, 'microchip': |máicrotchipe| (priberam_microchip.html)"
+    ]
+  },
+  "milkshake": {
+    "respell": {
+      "pt-PT": "milquechéique"
+    },
+    "source": [
+      "Priberam DLPO, 'milkshake': |milquechéique| (priberam_milkshake.html)"
+    ]
+  },
+  "mister": {
+    "respell": {
+      "pt-PT": "místèr"
+    },
+    "source": [
+      "Priberam DLPO, 'mister': |místèr| (priberam_mister.html)"
+    ]
+  },
+  "modem": {
+    "respell": {
+      "pt-PT": "módèm"
+    },
+    "source": [
+      "Priberam DLPO, 'modem': |módèm| (priberam_modem.html)"
+    ]
+  },
+  "mouse": {
+    "respell": {
+      "pt-PT": "máuze"
+    },
+    "source": [
+      "Priberam DLPO, 'mouse': |máuze| (priberam_mouse.html)"
+    ]
+  },
+  "muffin": {
+    "respell": {
+      "pt-PT": "mâfin"
+    },
+    "source": [
+      "Priberam DLPO, 'muffin': |mâfin| (priberam_muffin.html)"
+    ]
+  },
+  "neocon": {
+    "respell": {
+      "pt-PT": "neòcóne"
+    },
+    "source": [
+      "Priberam DLPO, 'neocon': |neòcóne| (priberam_neocon.html)"
+    ]
+  },
+  "nerd": {
+    "respell": {
+      "pt-PT": "nârde"
+    },
+    "source": [
+      "Priberam DLPO, 'nerd': |nârde| (priberam_nerd.html)"
+    ]
+  },
+  "newsletter": {
+    "respell": {
+      "pt-PT": "niusléter"
+    },
+    "source": [
+      "Priberam DLPO, 'newsletter': |niusléter| (priberam_newsletter.html)"
+    ]
+  },
+  "notebook": {
+    "respell": {
+      "pt-PT": "noutebúque"
+    },
+    "source": [
+      "Priberam DLPO, 'notebook': |noutebúque| (priberam_notebook.html)"
+    ]
+  },
+  "nylon": {
+    "respell": {
+      "pt-PT": "náilon"
+    },
+    "source": [
+      "Priberam DLPO, 'nylon': |náilon| (priberam_nylon.html)"
+    ]
+  },
+  "offset": {
+    "respell": {
+      "pt-PT": "ófset"
+    },
+    "source": [
+      "Priberam DLPO, 'offset': |ófset| (priberam_offset.html)"
+    ]
+  },
+  "outlet": {
+    "respell": {
+      "pt-PT": "auteléte"
+    },
+    "source": [
+      "Priberam DLPO, 'outlet': |auteléte| (priberam_outlet.html)"
+    ]
+  },
+  "outsourcing": {
+    "respell": {
+      "pt-PT": "autessórcing"
+    },
+    "source": [
+      "Priberam DLPO, 'outsourcing': |autessórcing| (priberam_outsourcing.html)"
+    ]
+  },
+  "paper": {
+    "respell": {
+      "pt-PT": "pâipèr"
+    },
+    "source": [
+      "Priberam DLPO, 'paper': |pâipèr| (priberam_paper.html)"
+    ]
   },
   "password": {
     "respell": {
       "pt-PT": "passuôrde"
     },
-    "source": "Priberam DLPO, 'password': |passuôrde| (priberam_password.html)"
+    "source": [
+      "Priberam DLPO, 'password': |passuôrde| (priberam_password.html)"
+    ]
+  },
+  "pedigree": {
+    "respell": {
+      "pt-PT": "pèdigrí"
+    },
+    "source": [
+      "Priberam DLPO, 'pedigree': |pèdigrí| (priberam_pedigree.html)"
+    ]
+  },
+  "performance": {
+    "respell": {
+      "pt-PT": "perfórmãce"
+    },
+    "source": [
+      "Priberam DLPO, 'performance': |perfórmãce| (priberam_performance.html)"
+    ]
+  },
+  "pet": {
+    "respell": {
+      "pt-PT": "péte"
+    },
+    "source": [
+      "Priberam DLPO, 'pet': |péte| (priberam_pet.html)"
+    ]
+  },
+  "petabyte": {
+    "respell": {
+      "pt-PT": "pètabáite"
+    },
+    "source": [
+      "Priberam DLPO, 'petabyte': |pètabáite| (priberam_petabyte.html)"
+    ]
+  },
+  "phishing": {
+    "respell": {
+      "pt-PT": "fíching"
+    },
+    "source": [
+      "Priberam DLPO, 'phishing': |fíching| (priberam_phishing.html)"
+    ]
+  },
+  "pickup": {
+    "respell": {
+      "pt-PT": "picâp"
+    },
+    "source": [
+      "Priberam DLPO, 'pickup': |picâp| (priberam_pickup.html)"
+    ]
+  },
+  "piercing": {
+    "respell": {
+      "pt-PT": "pírcing"
+    },
+    "source": [
+      "Priberam DLPO, 'piercing': |pírcing| (priberam_piercing.html)"
+    ]
+  },
+  "pipe": {
+    "respell": {
+      "pt-PT": "paipe"
+    },
+    "source": [
+      "Priberam DLPO, 'pipe': |paipe| (priberam_pipe.html)"
+    ]
+  },
+  "pipeline": {
+    "respell": {
+      "pt-PT": "paipeláine"
+    },
+    "source": [
+      "Priberam DLPO, 'pipeline': |paipeláine| (priberam_pipeline.html)"
+    ]
+  },
+  "playboy": {
+    "respell": {
+      "pt-PT": "pleibói"
+    },
+    "source": [
+      "Priberam DLPO, 'playboy': |pleibói| (priberam_playboy.html)"
+    ]
+  },
+  "playground": {
+    "respell": {
+      "pt-PT": "pleigráunde"
+    },
+    "source": [
+      "Priberam DLPO, 'playground': |pleigráunde| (priberam_playground.html)"
+    ]
+  },
+  "podcast": {
+    "respell": {
+      "pt-PT": "pòdecáste"
+    },
+    "source": [
+      "Priberam DLPO, 'podcast': |pòdecáste| (priberam_podcast.html)"
+    ]
+  },
+  "pointer": {
+    "respell": {
+      "pt-PT": "póintèr"
+    },
+    "source": [
+      "Priberam DLPO, 'pointer': |póintèr| (priberam_pointer.html)"
+    ]
+  },
+  "poodle": {
+    "respell": {
+      "pt-PT": "púdâl"
+    },
+    "source": [
+      "Priberam DLPO, 'poodle': |púdâl| (priberam_poodle.html)"
+    ]
+  },
+  "pop": {
+    "respell": {
+      "pt-PT": "pópe"
+    },
+    "source": [
+      "Priberam DLPO, 'pop': |pópe| (priberam_pop.html)"
+    ]
+  },
+  "poser": {
+    "respell": {
+      "pt-PT": "pôsèr"
+    },
+    "source": [
+      "Priberam DLPO, 'poser': |pôsèr| (priberam_poser.html)"
+    ]
+  },
+  "post": {
+    "respell": {
+      "pt-PT": "póste"
+    },
+    "source": [
+      "Priberam DLPO, 'post': |póste| (priberam_post.html)"
+    ]
   },
   "poster": {
     "respell": {
       "pt-PT": "pósstèr"
     },
-    "source": "Priberam DLPO, 'poster': |pósstèr| (priberam_poster.html)"
+    "source": [
+      "Priberam DLPO, 'poster': |pósstèr| (priberam_poster.html)"
+    ]
+  },
+  "proxy": {
+    "respell": {
+      "pt-PT": "prócsi"
+    },
+    "source": [
+      "Priberam DLPO, 'proxy': |prócsi| (priberam_proxy.html)"
+    ]
+  },
+  "pug": {
+    "respell": {
+      "pt-PT": "pâgue"
+    },
+    "source": [
+      "Priberam DLPO, 'pug': |pâgue| (priberam_pug.html)"
+    ]
+  },
+  "punk": {
+    "respell": {
+      "pt-PT": "pânque"
+    },
+    "source": [
+      "Priberam DLPO, 'punk': |pânque| (priberam_punk.html)"
+    ]
+  },
+  "puzzle": {
+    "respell": {
+      "pt-PT": "pâzel"
+    },
+    "source": [
+      "Priberam DLPO, 'puzzle': |pâzel| (priberam_puzzle.html)"
+    ]
+  },
+  "quark": {
+    "respell": {
+      "pt-PT": "quárque"
+    },
+    "source": [
+      "Priberam DLPO, 'quark': |quárque| (priberam_quark.html)"
+    ]
+  },
+  "queer": {
+    "respell": {
+      "pt-PT": "qüíèr"
+    },
+    "source": [
+      "Priberam DLPO, 'queer': |qüíèr| (priberam_queer.html)"
+    ]
+  },
+  "quiz": {
+    "respell": {
+      "pt-PT": "quíze"
+    },
+    "source": [
+      "Priberam DLPO, 'quiz': |quíze| (priberam_quiz.html)"
+    ]
+  },
+  "ranking": {
+    "respell": {
+      "pt-PT": "rânquing"
+    },
+    "source": [
+      "Priberam DLPO, 'ranking': |rânquing| (priberam_ranking.html)"
+    ]
+  },
+  "rap": {
+    "respell": {
+      "pt-PT": "répe"
+    },
+    "source": [
+      "Priberam DLPO, 'rap': |répe| (priberam_rap.html)"
+    ]
+  },
+  "rating": {
+    "respell": {
+      "pt-PT": "reiting"
+    },
+    "source": [
+      "Priberam DLPO, 'rating': |reiting| (priberam_rating.html)"
+    ]
+  },
+  "rave": {
+    "respell": {
+      "pt-PT": "reive"
+    },
+    "source": [
+      "Priberam DLPO, 'rave': |reive| (priberam_rave.html)"
+    ]
+  },
+  "reggae": {
+    "respell": {
+      "pt-PT": "réguei"
+    },
+    "source": [
+      "Priberam DLPO, 'reggae': |réguei| (priberam_reggae.html)"
+    ]
+  },
+  "remake": {
+    "respell": {
+      "pt-PT": "rimêique"
+    },
+    "source": [
+      "Priberam DLPO, 'remake': |rimêique| (priberam_remake.html)"
+    ]
+  },
+  "resort": {
+    "respell": {
+      "pt-PT": "rissórte"
+    },
+    "source": [
+      "Priberam DLPO, 'resort': |rissórte| (priberam_resort.html)"
+    ]
+  },
+  "rock": {
+    "respell": {
+      "pt-PT": "róque"
+    },
+    "source": [
+      "Priberam DLPO, 'rock': |róque| (priberam_rock.html)"
+    ]
+  },
+  "round": {
+    "respell": {
+      "pt-PT": "ráunde"
+    },
+    "source": [
+      "Priberam DLPO, 'round': |ráunde| (priberam_round.html)"
+    ]
+  },
+  "router": {
+    "respell": {
+      "pt-PT": "rútèr"
+    },
+    "source": [
+      "Priberam DLPO, 'router': |rútèr| (priberam_router.html)"
+    ]
+  },
+  "royalty": {
+    "respell": {
+      "pt-PT": "róialti"
+    },
+    "source": [
+      "Priberam DLPO, 'royalty': |róialti| (priberam_royalty.html)"
+    ]
+  },
+  "rugby": {
+    "respell": {
+      "pt-PT": "râguebi"
+    },
+    "source": [
+      "Priberam DLPO, 'rugby': |râguebi| (priberam_rugby.html)"
+    ]
+  },
+  "scanner": {
+    "respell": {
+      "pt-PT": "scânèr"
+    },
+    "source": [
+      "Priberam DLPO, 'scanner': |scânèr| (priberam_scanner.html)"
+    ]
+  },
+  "script": {
+    "respell": {
+      "pt-PT": "scrípte"
+    },
+    "source": [
+      "Priberam DLPO, 'script': |scrípte| (priberam_script.html)"
+    ]
+  },
+  "selfie": {
+    "respell": {
+      "pt-PT": "sélfi"
+    },
+    "source": [
+      "Priberam DLPO, 'selfie': |sélfi| (priberam_selfie.html)"
+    ]
+  },
+  "set": {
+    "respell": {
+      "pt-PT": "séte"
+    },
+    "source": [
+      "Priberam DLPO, 'set': |séte| (priberam_set.html)"
+    ]
+  },
+  "sexy": {
+    "respell": {
+      "pt-PT": "sécsi"
+    },
+    "source": [
+      "Priberam DLPO, 'sexy': |sécsi| (priberam_sexy.html)"
+    ]
+  },
+  "shampoo": {
+    "respell": {
+      "pt-PT": "champô"
+    },
+    "source": [
+      "Priberam DLPO, 'shampoo': |champô| (priberam_shampoo.html)"
+    ]
+  },
+  "short": {
+    "respell": {
+      "pt-PT": "chórte"
+    },
+    "source": [
+      "Priberam DLPO, 'short': |chórte| (priberam_short.html)"
+    ]
+  },
+  "shot": {
+    "respell": {
+      "pt-PT": "chóte"
+    },
+    "source": [
+      "Priberam DLPO, 'shot': |chóte| (priberam_shot.html)"
+    ]
+  },
+  "show": {
+    "respell": {
+      "pt-PT": "chou"
+    },
+    "source": [
+      "Priberam DLPO, 'show': |chou| (priberam_show.html)"
+    ]
+  },
+  "single": {
+    "respell": {
+      "pt-PT": "síngâl"
+    },
+    "source": [
+      "Priberam DLPO, 'single': |síngâl| (priberam_single.html)"
+    ]
+  },
+  "sir": {
+    "respell": {
+      "pt-PT": "sâr"
+    },
+    "source": [
+      "Priberam DLPO, 'sir': |sâr| (priberam_sir.html)"
+    ]
+  },
+  "site": {
+    "respell": {
+      "pt-PT": "saite"
+    },
+    "source": [
+      "Priberam DLPO, 'site': |saite| (priberam_site.html)"
+    ]
+  },
+  "skate": {
+    "respell": {
+      "pt-PT": "squeite"
+    },
+    "source": [
+      "Priberam DLPO, 'skate': |squeite| (priberam_skate.html)"
+    ]
+  },
+  "sketch": {
+    "respell": {
+      "pt-PT": "squétche"
+    },
+    "source": [
+      "Priberam DLPO, 'sketch': |squétche| (priberam_sketch.html)"
+    ]
+  },
+  "skin": {
+    "respell": {
+      "pt-PT": "squíne"
+    },
+    "source": [
+      "Priberam DLPO, 'skin': |squíne| (priberam_skin.html)"
+    ]
+  },
+  "skinhead": {
+    "respell": {
+      "pt-PT": "squinéde"
+    },
+    "source": [
+      "Priberam DLPO, 'skinhead': |squinéde| (priberam_skinhead.html)"
+    ]
+  },
+  "slide": {
+    "respell": {
+      "pt-PT": "sláide"
+    },
+    "source": [
+      "Priberam DLPO, 'slide': |sláide| (priberam_slide.html)"
+    ]
+  },
+  "slogan": {
+    "respell": {
+      "pt-PT": "slôgan"
+    },
+    "source": [
+      "Priberam DLPO, 'slogan': |slôgan| (priberam_slogan.html)"
+    ]
+  },
+  "smartphone": {
+    "respell": {
+      "pt-PT": "smartfóne"
+    },
+    "source": [
+      "Priberam DLPO, 'smartphone': |smartfóne| (priberam_smartphone.html)"
+    ]
+  },
+  "smartwatch": {
+    "respell": {
+      "pt-PT": "smartuótche"
+    },
+    "source": [
+      "Priberam DLPO, 'smartwatch': |smartuótche| (priberam_smartwatch.html)"
+    ]
+  },
+  "smiley": {
+    "respell": {
+      "pt-PT": "smáili"
+    },
+    "source": [
+      "Priberam DLPO, 'smiley': |smáili| (priberam_smiley.html)"
+    ]
+  },
+  "sniper": {
+    "respell": {
+      "pt-PT": "snáipèr"
+    },
+    "source": [
+      "Priberam DLPO, 'sniper': |snáipèr| (priberam_sniper.html)"
+    ]
+  },
+  "snorkel": {
+    "respell": {
+      "pt-PT": "snórquel"
+    },
+    "source": [
+      "Priberam DLPO, 'snorkel': |snórquel| (priberam_snorkel.html)"
+    ]
+  },
+  "snowboard": {
+    "respell": {
+      "pt-PT": "snouborde"
+    },
+    "source": [
+      "Priberam DLPO, 'snowboard': |snouborde| (priberam_snowboard.html)"
+    ]
+  },
+  "socialite": {
+    "respell": {
+      "pt-PT": "socialáite"
+    },
+    "source": [
+      "Priberam DLPO, 'socialite': |socialáite| (priberam_socialite.html)"
+    ]
   },
   "software": {
     "respell": {
       "pt-PT": "softuére"
     },
-    "source": "Priberam DLPO, 'software': |softuére| (priberam_software.html)"
+    "source": [
+      "Priberam DLPO, 'software': |softuére| (priberam_software.html)"
+    ]
+  },
+  "spa": {
+    "respell": {
+      "pt-PT": "sepá"
+    },
+    "source": [
+      "Priberam DLPO, 'spa': |sepá| (priberam_spa.html)"
+    ]
+  },
+  "spam": {
+    "respell": {
+      "pt-PT": "spâme"
+    },
+    "source": [
+      "Priberam DLPO, 'spam': |spâme| (priberam_spam.html)"
+    ]
+  },
+  "spin": {
+    "respell": {
+      "pt-PT": "spíne"
+    },
+    "source": [
+      "Priberam DLPO, 'spin': |spíne| (priberam_spin.html)"
+    ]
+  },
+  "spoiler": {
+    "respell": {
+      "pt-PT": "spóilèr"
+    },
+    "source": [
+      "Priberam DLPO, 'spoiler': |spóilèr| (priberam_spoiler.html)"
+    ]
+  },
+  "spray": {
+    "respell": {
+      "pt-PT": "sprei"
+    },
+    "source": [
+      "Priberam DLPO, 'spray': |sprei| (priberam_spray.html)"
+    ]
+  },
+  "spread": {
+    "respell": {
+      "pt-PT": "spréde"
+    },
+    "source": [
+      "Priberam DLPO, 'spread': |spréde| (priberam_spread.html)"
+    ]
+  },
+  "sprint": {
+    "respell": {
+      "pt-PT": "sprínte"
+    },
+    "source": [
+      "Priberam DLPO, 'sprint': |sprínte| (priberam_sprint.html)"
+    ]
+  },
+  "sprinter": {
+    "respell": {
+      "pt-PT": "spríntèr"
+    },
+    "source": [
+      "Priberam DLPO, 'sprinter': |spríntèr| (priberam_sprinter.html)"
+    ]
+  },
+  "squash": {
+    "respell": {
+      "pt-PT": "squáche"
+    },
+    "source": [
+      "Priberam DLPO, 'squash': |squáche| (priberam_squash.html)"
+    ]
+  },
+  "staff": {
+    "respell": {
+      "pt-PT": "stáfe"
+    },
+    "source": [
+      "Priberam DLPO, 'staff': |stáfe| (priberam_staff.html)"
+    ]
+  },
+  "stand": {
+    "respell": {
+      "pt-PT": "stânde"
+    },
+    "source": [
+      "Priberam DLPO, 'stand': |stânde| (priberam_stand.html)"
+    ]
+  },
+  "stop": {
+    "respell": {
+      "pt-PT": "stópe"
+    },
+    "source": [
+      "Priberam DLPO, 'stop': |stópe| (priberam_stop.html)"
+    ]
+  },
+  "streaming": {
+    "respell": {
+      "pt-PT": "stríming"
+    },
+    "source": [
+      "Priberam DLPO, 'streaming': |stríming| (priberam_streaming.html)"
+    ]
+  },
+  "strip": {
+    "respell": {
+      "pt-PT": "strípe"
+    },
+    "source": [
+      "Priberam DLPO, 'strip': |strípe| (priberam_strip.html)"
+    ]
+  },
+  "striptease": {
+    "respell": {
+      "pt-PT": "stripetíze"
+    },
+    "source": [
+      "Priberam DLPO, 'striptease': |stripetíze| (priberam_striptease.html)"
+    ]
+  },
+  "sundae": {
+    "respell": {
+      "pt-PT": "sândèi"
+    },
+    "source": [
+      "Priberam DLPO, 'sundae': |sândèi| (priberam_sundae.html)"
+    ]
   },
   "sweater": {
     "respell": {
       "pt-PT": "suétèr"
     },
-    "source": "Priberam DLPO, 'sweater': |suétèr| (priberam_sweater.html)"
+    "source": [
+      "Priberam DLPO, 'sweater': |suétèr| (priberam_sweater.html)"
+    ]
+  },
+  "swing": {
+    "respell": {
+      "pt-PT": "suíngue"
+    },
+    "source": [
+      "Priberam DLPO, 'swing': |suíngue| (priberam_swing.html)"
+    ]
+  },
+  "tablet": {
+    "respell": {
+      "pt-PT": "táblèt"
+    },
+    "source": [
+      "Priberam DLPO, 'tablet': |táblèt| (priberam_tablet.html)"
+    ]
+  },
+  "tag": {
+    "respell": {
+      "pt-PT": "tégue"
+    },
+    "source": [
+      "Priberam DLPO, 'tag': |tégue| (priberam_tag.html)"
+    ]
+  },
+  "teaser": {
+    "respell": {
+      "pt-PT": "tízèr"
+    },
+    "source": [
+      "Priberam DLPO, 'teaser': |tízèr| (priberam_teaser.html)"
+    ]
+  },
+  "teenager": {
+    "respell": {
+      "pt-PT": "tinâijèr"
+    },
+    "source": [
+      "Priberam DLPO, 'teenager': |tinâijèr| (priberam_teenager.html)"
+    ]
+  },
+  "telemarketing": {
+    "respell": {
+      "pt-PT": "tèlèmárqueting"
+    },
+    "source": [
+      "Priberam DLPO, 'telemarketing': |tèlèmárqueting| (priberam_telemarketing.html)"
+    ]
+  },
+  "terabyte": {
+    "respell": {
+      "pt-PT": "tèrabáite"
+    },
+    "source": [
+      "Priberam DLPO, 'terabyte': |tèrabáite| (priberam_terabyte.html)"
+    ]
+  },
+  "terrier": {
+    "respell": {
+      "pt-PT": "tèrriê"
+    },
+    "source": [
+      "Priberam DLPO, 'terrier': |tèrriê| (priberam_terrier.html)"
+    ]
+  },
+  "thriller": {
+    "respell": {
+      "pt-PT": "trílèr"
+    },
+    "source": [
+      "Priberam DLPO, 'thriller': |trílèr| (priberam_thriller.html)"
+    ]
+  },
+  "timing": {
+    "respell": {
+      "pt-PT": "táiming"
+    },
+    "source": [
+      "Priberam DLPO, 'timing': |táiming| (priberam_timing.html)"
+    ]
+  },
+  "token": {
+    "respell": {
+      "pt-PT": "tôkèn"
+    },
+    "source": [
+      "Priberam DLPO, 'token': |tôkèn| (priberam_token.html)"
+    ]
+  },
+  "toner": {
+    "respell": {
+      "pt-PT": "tôunèr"
+    },
+    "source": [
+      "Priberam DLPO, 'toner': |tôunèr| (priberam_toner.html)"
+    ]
+  },
+  "top": {
+    "respell": {
+      "pt-PT": "tópe"
+    },
+    "source": [
+      "Priberam DLPO, 'top': |tópe| (priberam_top.html)"
+    ]
+  },
+  "topless": {
+    "respell": {
+      "pt-PT": "topelésse"
+    },
+    "source": [
+      "Priberam DLPO, 'topless': |topelésse| (priberam_topless.html)"
+    ]
+  },
+  "trailer": {
+    "respell": {
+      "pt-PT": "trâilèr"
+    },
+    "source": [
+      "Priberam DLPO, 'trailer': |trâilèr| (priberam_trailer.html)"
+    ]
+  },
+  "troll": {
+    "respell": {
+      "pt-PT": "tról"
+    },
+    "source": [
+      "Priberam DLPO, 'troll': |tról| (priberam_troll.html)"
+    ]
+  },
+  "tuning": {
+    "respell": {
+      "pt-PT": "túning"
+    },
+    "source": [
+      "Priberam DLPO, 'tuning': |túning| (priberam_tuning.html)"
+    ]
+  },
+  "tupperware": {
+    "respell": {
+      "pt-PT": "tâpâruére"
+    },
+    "source": [
+      "Priberam DLPO, 'tupperware': |tâpâruére| (priberam_tupperware.html)"
+    ]
+  },
+  "tweet": {
+    "respell": {
+      "pt-PT": "tuíte"
+    },
+    "source": [
+      "Priberam DLPO, 'tweet': |tuíte| (priberam_tweet.html)"
+    ]
+  },
+  "ukelele": {
+    "respell": {
+      "pt-PT": "uqueléle"
+    },
+    "source": [
+      "Priberam DLPO, 'ukelele': |uqueléle| (priberam_ukelele.html)"
+    ]
+  },
+  "ukulele": {
+    "respell": {
+      "pt-PT": "uculéle"
+    },
+    "source": [
+      "Priberam DLPO, 'ukulele': |uculéle| (priberam_ukulele.html)"
+    ]
+  },
+  "upgrade": {
+    "respell": {
+      "pt-PT": "âpgréide"
+    },
+    "source": [
+      "Priberam DLPO, 'upgrade': |âpgréide| (priberam_upgrade.html)"
+    ]
+  },
+  "upload": {
+    "respell": {
+      "pt-PT": "âpelôude"
+    },
+    "source": [
+      "Priberam DLPO, 'upload': |âpelôude| (priberam_upload.html)"
+    ]
+  },
+  "van": {
+    "respell": {
+      "pt-PT": "vã"
+    },
+    "source": [
+      "Priberam DLPO, 'van': |vã| (priberam_van.html)"
+    ]
+  },
+  "viking": {
+    "respell": {
+      "pt-PT": "víquing"
+    },
+    "source": [
+      "Priberam DLPO, 'viking': |víquing| (priberam_viking.html)"
+    ]
+  },
+  "vlog": {
+    "respell": {
+      "pt-PT": "vlógue"
+    },
+    "source": [
+      "Priberam DLPO, 'vlog': |vlógue| (priberam_vlog.html)"
+    ]
+  },
+  "voucher": {
+    "respell": {
+      "pt-PT": "váuchèr"
+    },
+    "source": [
+      "Priberam DLPO, 'voucher': |váuchèr| (priberam_voucher.html)"
+    ]
+  },
+  "wafer": {
+    "respell": {
+      "pt-PT": "uâifèr"
+    },
+    "source": [
+      "Priberam DLPO, 'wafer': |uâifèr| (priberam_wafer.html)"
+    ]
+  },
+  "waffle": {
+    "respell": {
+      "pt-PT": "uáfel"
+    },
+    "source": [
+      "Priberam DLPO, 'waffle': |uáfel| (priberam_waffle.html)"
+    ]
+  },
+  "walkman": {
+    "respell": {
+      "pt-PT": "uoquemân"
+    },
+    "source": [
+      "Priberam DLPO, 'walkman': |uoquemân| (priberam_walkman.html)"
+    ]
+  },
+  "watt": {
+    "respell": {
+      "pt-PT": "uóte"
+    },
+    "source": [
+      "Priberam DLPO, 'watt': |uóte| (priberam_watt.html)"
+    ]
+  },
+  "web": {
+    "respell": {
+      "pt-PT": "uébe"
+    },
+    "source": [
+      "Priberam DLPO, 'web': |uébe| (priberam_web.html)"
+    ]
+  },
+  "whisky": {
+    "respell": {
+      "pt-PT": "uíssqui"
+    },
+    "source": [
+      "Priberam DLPO, 'whisky': |uíssqui| (priberam_whisky.html)"
+    ]
+  },
+  "wireless": {
+    "respell": {
+      "pt-PT": "uairelésse"
+    },
+    "source": [
+      "Priberam DLPO, 'wireless': |uairelésse| (priberam_wireless.html)"
+    ]
+  },
+  "woke": {
+    "respell": {
+      "pt-PT": "uôque"
+    },
+    "source": [
+      "Priberam DLPO, 'woke': |uôque| (priberam_woke.html)"
+    ]
+  },
+  "workaholic": {
+    "respell": {
+      "pt-PT": "uorcaólique"
+    },
+    "source": [
+      "Priberam DLPO, 'workaholic': |uorcaólique| (priberam_workaholic.html)"
+    ]
+  },
+  "workshop": {
+    "respell": {
+      "pt-PT": "uôrquechòpe"
+    },
+    "source": [
+      "Priberam DLPO, 'workshop': |uôrquechòpe| (priberam_workshop.html)"
+    ]
+  },
+  "workstation": {
+    "respell": {
+      "pt-PT": "uôrquestéichòn"
+    },
+    "source": [
+      "Priberam DLPO, 'workstation': |uôrquestéichòn| (priberam_workstation.html)"
+    ]
+  },
+  "yield": {
+    "respell": {
+      "pt-PT": "iélde"
+    },
+    "source": [
+      "Priberam DLPO, 'yield': |iélde| (priberam_yield.html)"
+    ]
+  },
+  "yottabyte": {
+    "respell": {
+      "pt-PT": "iòtabáite"
+    },
+    "source": [
+      "Priberam DLPO, 'yottabyte': |iòtabáite| (priberam_yottabyte.html)"
+    ]
+  },
+  "yuppie": {
+    "respell": {
+      "pt-PT": "iâpi"
+    },
+    "source": [
+      "Priberam DLPO, 'yuppie': |iâpi| (priberam_yuppie.html)"
+    ]
+  },
+  "zapping": {
+    "respell": {
+      "pt-PT": "záping"
+    },
+    "source": [
+      "Priberam DLPO, 'zapping': |záping| (priberam_zapping.html)"
+    ]
+  },
+  "zettabyte": {
+    "respell": {
+      "pt-PT": "zètabáite"
+    },
+    "source": [
+      "Priberam DLPO, 'zettabyte': |zètabáite| (priberam_zettabyte.html)"
+    ]
+  },
+  "zombie": {
+    "respell": {
+      "pt-PT": "zômbì"
+    },
+    "source": [
+      "Priberam DLPO, 'zombie': |zômbì| (priberam_zombie.html)"
+    ]
+  },
+  "zoom": {
+    "respell": {
+      "pt-PT": "zúme"
+    },
+    "source": [
+      "Priberam DLPO, 'zoom': |zúme| (priberam_zoom.html)"
+    ]
   }
 }
