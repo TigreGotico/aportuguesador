@@ -12,28 +12,51 @@ see: docs/usage.md
 Each file in `aportuguesador/data/` holds the values of one source. The key is the foreign word in lower case:
 
 ```json
-"maillot": {
-  "respell": {"pt-PT": "màiô"},
-  "source": "Priberam DLPO, 'maillot': |màiô| (priberam_maillot.html)"
+"penalty": {
+  "spell": {"pt-PT": ["penálti"]},
+  "equivalent": {"pt-PT": ["grande penalidade"]},
+  "origin": ["inglês"],
+  "domain": ["desporto"],
+  "source": ["ILTEC Portal da Língua Portuguesa, Dicionário de Estrangeirismos, 'penalty' (portal-estrangeirismos-p.html)"]
 }
 ```
 
-The `spell` and `respell` objects are optional. Their keys are `pt-PT` and `pt-BR`. The `source` field names the saved page in the papers library, `~/Vault/TigreGotico/Papers/Languages/Portuguese/Orthography and Dictionaries/`. When two files hold the same word, `entries()` merges their values and keeps both sources.
+The fields are:
+
+- `spell`: the adapted spellings, a list for each of `pt-PT` and `pt-BR`.
+- `equivalent`: Portuguese words to use in place of the foreign word, a list for each lang.
+- `respell`: one pronunciation respelling for each lang.
+- `origin` and `domain`: the language of origin and the subject domain, from the Portal only.
+- `source`: a list. Each item names the saved page in the papers library, `~/Vault/TigreGotico/Papers/Languages/Portuguese/Orthography and Dictionaries/`.
+
+All fields except `source` are optional. `entries()` merges the files in the order of `SOURCES`: `portal`, `adapted`, `aulete`, `priberam`. When two sources give different forms for one word and lang, the list keeps each form, in that order.
 
 ## Sources
 
 | File | Source | Words | Values |
 |---|---|---|---|
-| `priberam.json` | Dicionário Priberam da Língua Portuguesa, the orthoepy between vertical bars | 11 | 11 respellings |
+| `portal.json` | ILTEC, Portal da Língua Portuguesa, «Dicionário de Estrangeirismos» (pt-PT) | 1323 | 338 spellings, 494 equivalents |
+| `adapted.json` | Senado Federal, Manual de Comunicação da Secom, «Estrangeirismo»; Ciberdúvidas da Língua Portuguesa answers | 26 | 40 attested pairs |
 | `aulete.json` | Dicionário Caldas Aulete digital | 1 | 1 spelling |
+| `priberam.json` | Dicionário Priberam da Língua Portuguesa, the orthoepy between vertical bars | 308 | 308 respellings |
 
-Priberam gives no variety label for its orthoepy. Priberam is a dictionary of the European norm, and it labels the Brazilian items. Thus the package files its unlabelled respellings under `pt-PT`. The Priberam page for `maillot` refers to `maiô` («Ver maiô»), but that is a cross-reference: Priberam labels the swimsuit sense of `maiô` as Brasil, and gives «fato de banho» for Portugal. Thus `maillot` has no `pt-PT` spelling. Caldas Aulete is a Brazilian dictionary, and its page for `maillot` says «pal. francesa aportuguesada em maiô». That value is the `pt-BR` spelling.
+### Portal da Língua Portuguesa
+
+The «Dicionário de Estrangeirismos» is a list of foreign words in pt-PT texts. Its ficha técnica says «Organização Sílvia Barbosa Maarten Janssen» and «© ILTEC, 2007-2011». Its terms give «livre acesso» (free access). That is not an open licence. Thus `portal.json` keeps only the facts for each word: the adaptation, the equivalent, the origin language and the domain. It copies no text of the pages. The 1381 rows of the list give 1323 keys, because homographs share one key. The Portal adaptations go under `pt-PT`, and the equivalents also.
+
+### Senado Federal and Ciberdúvidas
+
+Each item of `source` in `adapted.json` names the article and its author, the norm, a quote from the page that attests the pair, and the saved file. A pair that the source gives for both norms goes under `pt-PT` and `pt-BR`. A pt-BR pair goes under `pt-BR` only.
+
+### Priberam and Caldas Aulete
+
+Priberam gives no variety label for its orthoepy. Priberam is a dictionary of the European norm, and it labels the Brazilian items. Thus the package files its unlabelled respellings under `pt-PT`. Caldas Aulete is a Brazilian dictionary, and its page for `maillot` says «pal. francesa aportuguesada em maiô». That value is the `pt-BR` spelling. The Portal gives `maiô` as the adaptation of `maillot`, so `maiô` is also the `pt-PT` spelling.
 
 ## Add an entry
 
 1. Save the source page in the papers library, with an index line.
 2. Find the value in the saved file with `grep -F`.
-3. Add the entry to the data file of that source. Edit the JSON text by hand.
+3. Add the entry to the data file of that source. Edit the JSON text by hand. A new data file also goes in `SOURCES`.
 4. Add a test that asserts the value and names the saved file.
 
 Do not make a value from a rule or from a similar word. No source gives explicit rules for the adaptation of loans, so each value needs its own source.

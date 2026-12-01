@@ -3,16 +3,28 @@
 `aportuguesador` gives two separate adaptations of a foreign word to Portuguese:
 
 - `spell(word, lang)` gives the adapted spelling that a dictionary attests, for example `maillot` → `maiô`.
+- `equivalent(word, lang)` gives a Portuguese word to use in place of the foreign word, for example `airbag` → `almofada de ar`.
 - `respell(word, lang)` gives a pronunciation respelling in Portuguese letters, for G2P input, for example `password` → `passuôrde`. A respelling is not a spelling.
 
-Each value comes from a saved dictionary page. A word without a value gives `None`. The package has no rules and makes no forms.
+Each value comes from a saved source page:
+
+| Source | Words | Values |
+|---|---|---|
+| ILTEC Portal da Língua Portuguesa, «Dicionário de Estrangeirismos» | 1323 | 338 spellings, 494 equivalents |
+| Senado Federal and Ciberdúvidas | 26 | 40 attested pairs |
+| Caldas Aulete | 1 | 1 spelling |
+| Priberam | 308 | 308 respellings |
+
+A word without a value gives `None`. The package has no rules and makes no forms.
 
 ```python
-from aportuguesador import spell, respell, respell_text
+from aportuguesador import spell, equivalent, respell, respell_text
 
 spell("maillot", "pt-BR")       # 'maiô'
 respell("hardware", "pt-PT")    # 'àrduére'
-respell("whisky", "pt-PT")      # None
+spell("whisky", "pt-PT")        # 'uísque'
+equivalent("airbag", "pt-PT")   # 'almofada de ar'
+respell("zzyzx", "pt-PT")       # None
 respell_text("O software é caro.")  # 'O softuére é caro.'
 ```
 

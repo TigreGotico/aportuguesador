@@ -1,8 +1,12 @@
 {
   "maillot": {
     "spell": {
-      "pt-BR": "maiô"
+      "pt-BR": [
+        "maiô"
+      ]
     },
-    "source": "Caldas Aulete digital, 'maillot': pal. francesa aportuguesada em maiô (aulete_maillot.html)"
+    "source": [
+      "Caldas Aulete digital, 'maillot': pal. francesa aportuguesada em maiô (aulete_maillot.html)"
+    ]
   }
 }

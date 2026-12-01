@@ -10,7 +10,9 @@ see: docs/data.md
 
 | Function | Returns |
 |---|---|
-| `spell(word, lang="pt-PT")` | The adapted spelling that a source attests, or `None` |
+| `spell(word, lang="pt-PT")` | The first adapted spelling that a source attests, or `None` |
+| `spellings(word, lang="pt-PT")` | All the attested adapted spellings, in source order, or `[]` |
+| `equivalent(word, lang="pt-PT")` | A Portuguese word or phrase to use in place of the foreign word, or `None` |
 | `respell(word, lang="pt-PT")` | The pronunciation respelling, or `None` |
 | `respell_text(text, lang="pt-PT")` | The text with each known word replaced by its respelling |
 | `entries()` | All entries, merged over the data files |
@@ -25,9 +27,13 @@ The two outputs have different uses:
 - A respelling shows the pronunciation in Portuguese letters, in the style of the Priberam orthoepy. Use it only as input to a G2P engine. Never show it as a spelling.
 
 ```python
->>> from aportuguesador import spell, respell
+>>> from aportuguesador import spell, spellings, equivalent, respell
 >>> spell("maillot", "pt-BR")
 'maiô'
+>>> spellings("penalty", "pt-BR")
+['pênalti']
+>>> equivalent("airbag", "pt-PT")
+'almofada de ar'
 >>> respell("maillot", "pt-PT")
 'màiô'
 >>> spell("password", "pt-PT") is None
@@ -36,6 +42,8 @@ True
 'passuôrde'
 
 ```
+
+An equivalent is a different word, not an adaptation. Thus `spell("airbag", "pt-PT")` is `None`, and `equivalent("airbag", "pt-PT")` is `'almofada de ar'`.
 
 ## No value
 
