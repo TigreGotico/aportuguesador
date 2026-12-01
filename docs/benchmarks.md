@@ -32,24 +32,37 @@ python benchmarks/build_gold.py --loanwords <path to tugaphone/data/loanwords.js
 
 ## Metrics
 
-- PER: the segment edit distance divided by the number of gold segments. Stress marks, syllable dots and spaces are removed. Infopédia writes the tap as `r` and the strong rhotic as `ʀ`, so the score folds `r` into `ɾ` and `ʀ` into `ʁ` in all forms. A segment in parentheses in the gold IPA is optional, and the score uses the form without it.
+Before the score, the script applies these folds to the gold and to each engine output:
+
+- Unicode NFC.
+- `g` becomes `ɡ`.
+- `ˌ` (secondary stress) is removed.
+- Infopédia writes the tap as `r` and the strong rhotic as `ʀ`. `r` becomes `ɾ` and `ʀ` becomes `ʁ`.
+- A segment in parentheses in the gold, for example `(ə)` in `ɛɡzɐˈbajt(ə)`, is optional. The score uses the form without it, so an engine that adds a final [ɨ] pays one insertion.
+- For PER and word exact, `ˈ`, syllable dots and spaces are also removed.
+
+Some gold rows give two variants separated by a comma, for example router `ˈrutɐr,ˈʀawtɐr`. Each engine output is scored against the variant with the fewest edits, for all metrics.
+
+`build_gold.py` excludes the rows in its `EXCLUDE` list, each with its reason. The blitz row of the dataset copies the transcription of blitzkrieg.
+
+- PER: the segment edit distance divided by the number of gold segments.
 - Stressed vowel: the share of rows where the first vowel after the primary stress mark is the same as in the gold. A gold form with one vowel and no mark is stressed on that vowel. An engine with no stress marks scores only on such forms.
 - Word exact: the share of rows where all segments are the same as in the gold.
 
-Arm B exists only for words that have a pt-PT respelling. The table gives arm A on all rows, and arms A and B on the rows with a respelling.
+Arm B exists only for words that have a pt-PT respelling: 8 rows of the gold set. The table gives arm A on all rows, and arms A and B on the rows with a respelling.
 
 ## Results
 
 <!-- results:begin -->
 | Engine | Arm | Rows | PER | Stressed vowel | Word exact |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| orthography2ipa 7.144.1a2 | A, all rows | 209 | 0.352 | 0.372 | 0.187 |
+| orthography2ipa 7.144.1a2 | A, all rows | 208 | 0.348 | 0.369 | 0.188 |
 | orthography2ipa 7.144.1a2 | A, rows with B | 8 | 0.442 | 0.125 | 0.000 |
 | orthography2ipa 7.144.1a2 | B, rows with B | 8 | 0.346 | 0.875 | 0.000 |
-| espeak-ng 1.52.0 pt | A, all rows | 209 | 0.480 | 0.333 | 0.067 |
+| espeak-ng 1.52.0 pt | A, all rows | 208 | 0.476 | 0.330 | 0.067 |
 | espeak-ng 1.52.0 pt | A, rows with B | 8 | 0.404 | 0.250 | 0.000 |
 | espeak-ng 1.52.0 pt | B, rows with B | 8 | 0.577 | 0.750 | 0.000 |
-| epitran 1.35.3 por-Latn | A, all rows | 209 | 0.484 | 0.072 | 0.057 |
+| epitran 1.35.3 por-Latn | A, all rows | 208 | 0.481 | 0.068 | 0.058 |
 | epitran 1.35.3 por-Latn | A, rows with B | 8 | 0.481 | 0.000 | 0.000 |
 | epitran 1.35.3 por-Latn | B, rows with B | 8 | 0.558 | 0.000 | 0.000 |
 <!-- results:end -->

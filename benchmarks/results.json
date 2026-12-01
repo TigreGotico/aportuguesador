@@ -2,7 +2,7 @@
  "lang": "pt-PT",
  "gold": "gold_pt_pt.jsonl",
  "source": "TigreGotico/infopedia-pt-ipa@e8f7acad51983577baa894b589ca564251aa0979",
- "gold_rows": 209,
+ "gold_rows": 208,
  "respelled_rows": [
   "airbag",
   "exabyte",
@@ -16,11 +16,11 @@
  "engines": {
   "orthography2ipa 7.144.1a2": {
    "A_all": {
-    "rows": 209,
-    "per": 0.3525,
-    "stressed_vowel_acc": 0.372,
-    "stressed_vowel_rows": 207,
-    "word_exact": 0.1866
+    "rows": 208,
+    "per": 0.3479,
+    "stressed_vowel_acc": 0.3689,
+    "stressed_vowel_rows": 206,
+    "word_exact": 0.1875
    },
    "A_respelled": {
     "rows": 8,
@@ -39,11 +39,11 @@
   },
   "espeak-ng 1.52.0 pt": {
    "A_all": {
-    "rows": 209,
-    "per": 0.4798,
-    "stressed_vowel_acc": 0.3333,
-    "stressed_vowel_rows": 207,
-    "word_exact": 0.067
+    "rows": 208,
+    "per": 0.4765,
+    "stressed_vowel_acc": 0.3301,
+    "stressed_vowel_rows": 206,
+    "word_exact": 0.0673
    },
    "A_respelled": {
     "rows": 8,
@@ -62,11 +62,11 @@
   },
   "epitran 1.35.3 por-Latn": {
    "A_all": {
-    "rows": 209,
-    "per": 0.4841,
-    "stressed_vowel_acc": 0.0725,
-    "stressed_vowel_rows": 207,
-    "word_exact": 0.0574
+    "rows": 208,
+    "per": 0.4808,
+    "stressed_vowel_acc": 0.068,
+    "stressed_vowel_rows": 206,
+    "word_exact": 0.0577
    },
    "A_respelled": {
     "rows": 8,

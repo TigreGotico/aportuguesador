@@ -95,8 +95,15 @@ def ed(a, b):
     return d[-1]
 
 
+def best(hyp, gold):
+    """The gold variant (comma-separated) with the fewest edits from hyp."""
+    return min(gold.split(","), key=lambda g: ed(segs(hyp), segs(g)))
+
+
 def score(pairs):
-    """pairs: (hypothesis, gold). PER, stressed-vowel accuracy, word exact."""
+    """pairs: (hypothesis, gold). PER, stressed-vowel accuracy, word exact.
+    Each row scores against its best gold variant."""
+    pairs = [(h, best(h, g)) for h, g in pairs]
     e = sum(ed(segs(h), segs(g)) for h, g in pairs)
     n = sum(len(segs(g)) for _, g in pairs)
     sv = [(stressed_vowel(h), stressed_vowel(g)) for h, g in pairs]
