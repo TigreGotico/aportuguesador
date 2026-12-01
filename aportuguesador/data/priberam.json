@@ -1,0 +1,68 @@
+{
+  "airbag": {
+    "respell": {
+      "pt-PT": "erbegue"
+    },
+    "source": "Priberam DLPO, 'airbag': |erbegue| (priberam_airbag.html)"
+  },
+  "exabyte": {
+    "respell": {
+      "pt-PT": "ècsabáite"
+    },
+    "source": "Priberam DLPO, 'exabyte': |ècsabáite| (priberam_exabyte.html)"
+  },
+  "glucagon": {
+    "respell": {
+      "pt-PT": "glucagóne"
+    },
+    "source": "Priberam DLPO, 'glucagon': |glucagóne| (priberam_glucagon.html)"
+  },
+  "hardware": {
+    "respell": {
+      "pt-PT": "àrduére"
+    },
+    "source": "Priberam DLPO, 'hardware': |àrduére| (priberam_hardware.html)"
+  },
+  "kumquat": {
+    "respell": {
+      "pt-PT": "cunquáte"
+    },
+    "source": "Priberam DLPO, 'kumquat': |cunquáte| (priberam_kumquat.html)"
+  },
+  "maillot": {
+    "respell": {
+      "pt-PT": "màiô"
+    },
+    "source": "Priberam DLPO, 'maillot': |màiô| (priberam_maillot.html)"
+  },
+  "marketing": {
+    "respell": {
+      "pt-PT": "márqueting"
+    },
+    "source": "Priberam DLPO, 'marketing': |márqueting| (priberam_marketing.html)"
+  },
+  "password": {
+    "respell": {
+      "pt-PT": "passuôrde"
+    },
+    "source": "Priberam DLPO, 'password': |passuôrde| (priberam_password.html)"
+  },
+  "poster": {
+    "respell": {
+      "pt-PT": "pósstèr"
+    },
+    "source": "Priberam DLPO, 'poster': |pósstèr| (priberam_poster.html)"
+  },
+  "software": {
+    "respell": {
+      "pt-PT": "softuére"
+    },
+    "source": "Priberam DLPO, 'software': |softuére| (priberam_software.html)"
+  },
+  "sweater": {
+    "respell": {
+      "pt-PT": "suétèr"
+    },
+    "source": "Priberam DLPO, 'sweater': |suétèr| (priberam_sweater.html)"
+  }
+}
