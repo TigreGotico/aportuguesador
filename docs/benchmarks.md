@@ -56,7 +56,7 @@ On these 166 rows, the respelling increases the stressed-vowel score of every en
 Word exact decreases in arm B. For orthography2ipa 7.144.1a2, arm B loses 24 exact rows and gains 11. These causes apply:
 
 - Priberam writes a final `-e` that Infopédia does not give: bit is |bíte| → `ˈbitɨ`, and the gold is `ˈbit`. This is the only difference in 19 of the 24 lost rows.
-- orthography2ipa 7.144.1a2 drops a vowel with a grave accent and gives no warning: backup is |bècâp| → `bˈkɐp`. 45 of the 166 respellings have a grave vowel. Of the lost rows, kilobit and mister have one.
+- orthography2ipa 7.144.1a2 drops a vowel with a grave accent, with an `UnmappedGraphemeWarning`: backup is |bècâp| → `bˈkɐp`. 45 of the 166 respellings have a grave vowel. Of the lost rows, kilobit and mister have one.
 - The respelling gives a different vowel: chat |chéte| → `ˈʃɛtɨ` and flat |fléte| → `ˈflɛtɨ`, where the gold has [a]. cockpit |coquepite| → `kukɨˈpitɨ` adds a vowel.
 
 ## Results
