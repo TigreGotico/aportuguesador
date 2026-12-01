@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aportuguesador"
+dynamic = ["version"]
+description = "Attested Portuguese spellings and pronunciation respellings of foreign words"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [
+    {name = "JarbasAi", email = "jarbasai@mailfence.com"},
+]
+keywords = ["portuguese", "loanwords", "g2p", "respelling", "nlp"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Natural Language :: Portuguese",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/TigreGotico/aportuguesador"
+
+[tool.setuptools]
+packages = ["aportuguesador"]
+
+[tool.setuptools.package-data]
+aportuguesador = ["data/*.json"]
+
+[tool.setuptools.dynamic]
+version = {attr = "aportuguesador.version.__version__"}
