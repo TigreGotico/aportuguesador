@@ -7,7 +7,7 @@ verify: python -c "from aportuguesador import spell; assert spell('maillot','pt-
 see: docs/index.md
 -->
 
-`aportuguesador` gives two separate adaptations of a foreign word to Portuguese:
+`aportuguesador` gives three separate adaptations of a foreign word to Portuguese:
 
 - `spell(word, lang)` gives the adapted spelling that a dictionary attests, for example `maillot` → `maiô`.
 - `equivalent(word, lang)` gives a Portuguese word to use in place of the foreign word, for example `airbag` → `almofada de ar`.
@@ -18,7 +18,7 @@ Each value comes from a saved source page:
 | Source | Words | Values |
 |---|---|---|
 | ILTEC Portal da Língua Portuguesa, «Dicionário de Estrangeirismos» | 1323 | 338 spellings, 580 equivalents |
-| Senado Federal and Ciberdúvidas | 26 | 40 attested pairs |
+| Senado Federal and Ciberdúvidas | 26 | 44 values for 26 words |
 | Caldas Aulete | 1 | 1 spelling |
 | Priberam | 308 | 308 respellings |
 
@@ -40,7 +40,10 @@ Every value is cited from a saved source page. No native speaker has checked the
 ## Install
 
 ```bash
-uv pip install --prerelease=allow aportuguesador
+git clone https://github.com/TigreGotico/aportuguesador
+cd aportuguesador
+uv venv
+uv pip install -e .
 ```
 
 ## Documentation

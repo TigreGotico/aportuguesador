@@ -19,7 +19,7 @@ see: docs/data.md
 
 The lookup ignores letter case. The value of `lang` is `pt-PT` or `pt-BR`, in any letter case. A different value raises `ValueError`.
 
-`respell_text` treats a hyphenated word that is a key as one word: it uses its respelling, or keeps it as written when it has none. It respells any other hyphenated word part by part. It leaves a word unchanged when its entry has an `also_native` note: the word is also a native Portuguese or Latin word, as `mister` and `in` are. Pass `ambiguous=True` to respell those words too. `respell` on a single word is not affected.
+`respell_text` treats a hyphenated word that is a key as one word and keeps it as written when it has no respelling. No hyphenated key has a respelling today. It respells any other hyphenated word part by part. It leaves a word unchanged when its entry has an `also_native` note: the word is also a native Portuguese or Latin word, as `mister` and `in` are. Pass `ambiguous=True` to respell those words too. `respell` on a single word is not affected.
 
 ## Spelling and respelling
 

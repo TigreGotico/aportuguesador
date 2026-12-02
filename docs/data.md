@@ -44,7 +44,7 @@ All fields except `source` are optional. `entries()` merges the files in the ord
 | File | Source | Words | Values |
 |---|---|---|---|
 | `portal.json` | ILTEC, Portal da Língua Portuguesa, «Dicionário de Estrangeirismos» (pt-PT) | 1323 | 338 spellings, 580 equivalents for 494 words |
-| `adapted.json` | Senado Federal, Manual de Comunicação da Secom, «Estrangeirismo»; Ciberdúvidas da Língua Portuguesa answers | 26 | 40 attested pairs |
+| `adapted.json` | Senado Federal, Manual de Comunicação da Secom, «Estrangeirismo»; Ciberdúvidas da Língua Portuguesa answers | 26 | 44 values for 26 words |
 | `aulete.json` | Dicionário Caldas Aulete digital | 1 | 1 spelling |
 | `priberam.json` | Dicionário Priberam da Língua Portuguesa, the orthoepy between vertical bars | 308 | 308 respellings |
 

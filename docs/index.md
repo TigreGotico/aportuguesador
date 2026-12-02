@@ -18,7 +18,10 @@ see: README.md, AGENTS.md
 ## Quickstart
 
 ```bash
-uv pip install --prerelease=allow aportuguesador
+git clone https://github.com/TigreGotico/aportuguesador
+cd aportuguesador
+uv venv
+uv pip install -e .
 ```
 
 ```python
