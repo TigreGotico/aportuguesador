@@ -35,6 +35,24 @@ def test_capital_of_a_respelled_word_is_kept():
     assert respell_text("Rock e ROCK") == "Róque e Róque"
 
 
-def test_hyphenated_words_that_are_not_keys_stay_whole():
-    assert respell_text("o post-it e o sit-in") == "o post-it e o sit-in"
+def _r(word):
+    return PRIBERAM[word]["respell"]["pt-PT"]
+
+
+def test_hyphenated_keys_stay_whole():
+    for word in ("post-it", "sit-in", "check-in", "in-octavo"):
+        assert respell_text(f"o {word}") == f"o {word}"
+
+
+def test_hyphenated_non_key_is_respelled_part_by_part():
+    assert respell_text("pop-rock") == f"{_r('pop')}-{_r('rock')}"
+    assert respell_text("Pop-rock") == f"{_r('pop').capitalize()}-{_r('rock')}"
+
+
+def test_guarded_part_of_a_non_key_compound_stays():
+    assert respell_text("Mister-Smith") == "Mister-Smith"
+    assert respell_text("in-rock") == f"in-{_r('rock')}"
+
+
+def test_other_hyphenated_words_unchanged():
     assert respell_text("Wi-Fi e e-mail") == "Wi-Fi e e-mail"

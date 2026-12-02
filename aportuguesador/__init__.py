@@ -85,21 +85,27 @@ def respell_text(text: str, lang: str = "pt-PT", ambiguous: bool = False) -> str
     """Replace each word of *text* that has a respelling; keep the others.
 
     A replacement keeps the case of the first letter of the word. A hyphenated
-    word is looked up whole. A word that is also a native Portuguese or Latin
-    word (``also_native`` in its entry, for example ``mister`` and ``in``) stays
+    word that is a key is one word. Any other hyphenated word is respelled part
+    by part. A word that is also a native Portuguese or Latin word
+    (``also_native`` in its entry, for example ``mister`` and ``in``) stays
     unchanged unless *ambiguous* is true.
     """
     _lang(lang)
     known = entries()
 
-    def sub(m: re.Match) -> str:
-        word = m.group()
+    def one(word: str) -> str:
         if not ambiguous and "also_native" in known.get(word.casefold(), ()):
             return word
         out = respell(word, lang)
         if out is None:
             return word
         return out[0].upper() + out[1:] if word[0].isupper() else out
+
+    def sub(m: re.Match) -> str:
+        word = m.group()
+        if "-" in word and word.casefold() not in known:
+            return "-".join(one(part) for part in word.split("-"))
+        return one(word)
 
     return _WORD.sub(sub, text)
 
