@@ -14,10 +14,12 @@ see: docs/data.md
 | `spellings(word, lang="pt-PT")` | All the attested adapted spellings, in source order, or `[]` |
 | `equivalent(word, lang="pt-PT")` | A Portuguese word or phrase to use in place of the foreign word, or `None` |
 | `respell(word, lang="pt-PT")` | The pronunciation respelling, or `None` |
-| `respell_text(text, lang="pt-PT")` | The text with each known word replaced by its respelling |
+| `respell_text(text, lang="pt-PT", ambiguous=False)` | The text with each known word replaced by its respelling |
 | `entries()` | All entries, merged over the data files |
 
 The lookup ignores letter case. The value of `lang` is `pt-PT` or `pt-BR`, in any letter case. A different value raises `ValueError`.
+
+`respell_text` looks up a hyphenated word as one word. It leaves a word unchanged when its entry has an `also_native` note: the word is also a native Portuguese or Latin word, as `mister` and `in` are. Pass `ambiguous=True` to respell those words too. `respell` on a single word is not affected.
 
 ## Spelling and respelling
 

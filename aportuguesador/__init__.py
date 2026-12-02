@@ -16,7 +16,7 @@ from aportuguesador.version import __version__
 
 LANGS = ("pt-PT", "pt-BR")
 _DATA = Path(__file__).parent / "data"
-_WORD = re.compile(r"[^\W\d_]+")
+_WORD = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
 
 
 # Merge order. When sources give different forms, the first source's form comes first.
@@ -35,6 +35,8 @@ def entries() -> Dict[str, dict]:
         data = json.loads((_DATA / f"{name}.json").read_text(encoding="utf-8"))
         for word, entry in data.items():
             out = merged.setdefault(word, {"spell": {}, "equivalent": {}, "respell": {}, "source": []})
+            if "also_native" in entry:
+                out["also_native"] = entry["also_native"]
             for field in ("spell", "equivalent"):
                 for lang, forms in entry.get(field, {}).items():
                     have = out[field].setdefault(lang, [])
@@ -79,15 +81,21 @@ def respell(word: str, lang: str = "pt-PT") -> Optional[str]:
     return entries().get(word.casefold(), {}).get("respell", {}).get(_lang(lang))
 
 
-def respell_text(text: str, lang: str = "pt-PT") -> str:
+def respell_text(text: str, lang: str = "pt-PT", ambiguous: bool = False) -> str:
     """Replace each word of *text* that has a respelling; keep the others.
 
-    A replacement keeps the case of the first letter of the word.
+    A replacement keeps the case of the first letter of the word. A hyphenated
+    word is looked up whole. A word that is also a native Portuguese or Latin
+    word (``also_native`` in its entry, for example ``mister`` and ``in``) stays
+    unchanged unless *ambiguous* is true.
     """
     _lang(lang)
+    known = entries()
 
     def sub(m: re.Match) -> str:
         word = m.group()
+        if not ambiguous and "also_native" in known.get(word.casefold(), ()):
+            return word
         out = respell(word, lang)
         if out is None:
             return word
