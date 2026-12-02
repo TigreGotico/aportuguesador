@@ -13,6 +13,7 @@ The documentation starts at [docs/index.md](docs/index.md).
 | `tests/` | Tests. Each expected value is quoted from its source page |
 | `benchmarks/run.py` | The A/B G2P harness, raw word against respelling |
 | `docs/` | Documentation |
+| `docs/img/` | `plot_*.py` scripts, and the figure `.json` and `.svg` files |
 
 ## Setup and tests
 

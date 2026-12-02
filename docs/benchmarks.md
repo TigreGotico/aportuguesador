@@ -61,6 +61,13 @@ Word exact decreases in arm B. For orthography2ipa 7.144.1a2, arm B loses 24 exa
 
 ## Results
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/stressed-vowel-ab-dark.svg">
+  <img alt="Stressed-vowel score over 165 rows, of the 166 gold rows that have a respelling, raw word to respelling: orthography2ipa 0.351 to 0.812, espeak-ng 0.333 to 0.697. The epitran score falls, from 0.085 to 0.006." src="img/stressed-vowel-ab.svg">
+</picture>
+
+The 166 gold rows have a pt-PT respelling. The stressed-vowel score covers 165 of them, the rows where the gold form has a stressed vowel. The respelling raises the score of two engines. The epitran score falls from 0.085 to 0.006. `img/plot_ab.py` makes this figure from `benchmarks/results.json`.
+
 <!-- results:begin -->
 | Engine | Arm | Rows | PER | Stressed vowel | Word exact |
 | :--- | :--- | ---: | ---: | ---: | ---: |
@@ -74,3 +81,6 @@ Word exact decreases in arm B. For orthography2ipa 7.144.1a2, arm B loses 24 exa
 | epitran 1.35.3 por-Latn | A, rows with B | 166 | 0.484 | 0.085 | 0.066 |
 | epitran 1.35.3 por-Latn | B, rows with B | 166 | 0.472 | 0.006 | 0.012 |
 <!-- results:end -->
+
+---
+[← Data](data.md) · [Home](index.md)
