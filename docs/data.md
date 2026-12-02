@@ -26,12 +26,20 @@ The fields are:
 - `spell`: the adapted spellings, a list for each of `pt-PT` and `pt-BR`.
 - `equivalent`: Portuguese words to use in place of the foreign word, a list for each lang.
 - `respell`: one pronunciation respelling for each lang.
+- `also_native`: a note that the word is also a native Portuguese or Latin word. Only `in` and `mister` have it. `respell_text` leaves such a word unchanged unless the call passes `ambiguous=True`. `respell` on a single word ignores the note. `entries()` keeps the note.
 - `origin` and `domain`: the language of origin and the subject domain, from the Portal only.
 - `source`: a list. Each item names the saved page in the papers library, `~/Vault/TigreGotico/Papers/Languages/Portuguese/Orthography and Dictionaries/`.
 
 All fields except `source` are optional. `entries()` merges the files in the order of `SOURCES`: `portal`, `adapted`, `aulete`, `priberam`. When two sources give different forms for one word and lang, the list keeps each form, in that order.
 
 ## Sources
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/words-per-source-dark.svg">
+  <img alt="Words per data file: portal.json 1323, priberam.json 308, adapted.json 26, aulete.json 1." src="img/words-per-source.svg">
+</picture>
+
+`img/plot_sources.py` makes this figure from `aportuguesador/data/*.json`. Every value is cited from a saved page. No native speaker has checked the data.
 
 | File | Source | Words | Values |
 |---|---|---|---|
@@ -62,3 +70,6 @@ Priberam gives no variety label for its orthoepy. Priberam is a dictionary of th
 4. Add a test that asserts the value and names the saved file.
 
 Do not make a value from a rule or from a similar word. No source gives explicit rules for the adaptation of loans, so each value needs its own source.
+
+---
+[← Usage](usage.md) · [Home](index.md) · [Benchmarks →](benchmarks.md)

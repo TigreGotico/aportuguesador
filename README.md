@@ -1,4 +1,11 @@
 # aportuguesador
+<!-- agent-hint
+covers: what the library gives, install, one quickstart
+source: aportuguesador/__init__.py
+generated: no
+verify: python -c "from aportuguesador import spell; assert spell('maillot','pt-BR')=='maiô'"
+see: docs/index.md
+-->
 
 `aportuguesador` gives two separate adaptations of a foreign word to Portuguese:
 
@@ -28,7 +35,22 @@ respell("zzyzx", "pt-PT")       # None
 respell_text("O software é caro.")  # 'O softuére é caro.'
 ```
 
-The documentation starts at [docs/index.md](docs/index.md).
+Every value is cited from a saved source page. No native speaker has checked the data.
+
+## Install
+
+```bash
+uv pip install --prerelease=allow aportuguesador
+```
+
+## Documentation
+
+| Page | Contents |
+|---|---|
+| [docs/index.md](docs/index.md) | Reading order and quickstart |
+| [docs/usage.md](docs/usage.md) | The functions, language codes and return values |
+| [docs/data.md](docs/data.md) | Data format, fields, sources and how to add an entry |
+| [docs/benchmarks.md](docs/benchmarks.md) | The A/B G2P harness and its results |
 
 ## Licence
 

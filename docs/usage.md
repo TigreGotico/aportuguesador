@@ -56,3 +56,6 @@ A word without a source gives `None`. The package does not guess. A value for on
 True
 
 ```
+
+---
+[Home](index.md) · [Data →](data.md)

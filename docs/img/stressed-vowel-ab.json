@@ -1,0 +1,14 @@
+{
+ "orthography2ipa 7.144.1a2": {
+  "raw word": 0.3515,
+  "respelling": 0.8121
+ },
+ "espeak-ng 1.52.0 pt": {
+  "raw word": 0.3333,
+  "respelling": 0.697
+ },
+ "epitran 1.35.3 por-Latn": {
+  "raw word": 0.0848,
+  "respelling": 0.0061
+ }
+}
