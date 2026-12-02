@@ -1011,6 +1011,7 @@
     "respell": {
       "pt-PT": "íne"
     },
+    "also_native": "Latin preposition: Priberam entry 'in 2', Origem: palavra latina, example: \"verbete\" in Dicionário Priberam da Língua Portuguesa. Priberam gives |íne| for 'in 1' (English loan, essa roupa agora está in) and for 'in 2'; the guard exists because the Latin preposition occurs in ordinary Portuguese text and Latin phrases (priberam_in.html)",
     "source": [
       "Priberam DLPO, 'in': |íne| (priberam_in.html)"
     ]
@@ -1355,6 +1356,7 @@
     "respell": {
       "pt-PT": "místèr"
     },
+    "also_native": "Native noun 'mister 1' |tér|, 'Cargo ou actividade profissional' (priberam_mister.html)",
     "source": [
       "Priberam DLPO, 'mister': |místèr| (priberam_mister.html)"
     ]
