@@ -17,7 +17,7 @@ see: docs/data.md
 | `respell_text(text, lang="pt-PT", ambiguous=False)` | The text with each known word replaced by its respelling |
 | `entries()` | All entries, merged over the data files |
 
-The lookup ignores letter case. The value of `lang` is `pt-PT` or `pt-BR`, in any letter case. A different value raises `ValueError`.
+The lookup ignores letter case. The value of `lang` is `pt-PT`, `pt-BR`, `pt-US-x-calif` (California Azorean) or `pt-US-x-mineiro` (Brazilians in Framingham), in any letter case. A community tag has its own values: a spelling filed under it is not used for `pt-PT` or `pt-BR`. A different value raises `ValueError`.
 
 `respell_text` treats a hyphenated word that is a key as one word and keeps it as written when it has no respelling. No hyphenated key has a respelling today. It respells any other hyphenated word part by part. It leaves a word unchanged when its entry has an `also_native` note: the word is also a native Portuguese or Latin word, as `mister` and `in` are. Pass `ambiguous=True` to respell those words too. `respell` on a single word is not affected.
 

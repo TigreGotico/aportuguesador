@@ -72,7 +72,7 @@ def test_respell_text_replaces_only_known_words():
 def test_every_entry_names_a_saved_file():
     for word, entry in entries().items():
         for source in entry["source"]:
-            assert re.search(r"\([\w.-]+\.html\)$", source), (word, source)
+            assert re.search(r"\([\w.-]+\.(html|pdf)\)$", source), (word, source)
 
 
 def test_respell_text_keeps_initial_capital():
@@ -89,7 +89,9 @@ def test_every_data_file_is_merged():
 @pytest.mark.parametrize("name,words", [
     # Rows of the collected TSVs: 1381 Portal rows give 1323 headwords (homographs
     # share a key); 40 pairs give 26 words; 11 existing + 297 more Priberam words.
-    ("portal", 1323), ("adapted", 26), ("aulete", 1), ("priberam", 308)])
+    ("portal", 1323), ("adapted", 26), ("aulete", 1), ("priberam", 308),
+    # Printed pp. 128-134 of Parreira's list; Espindola's adapted verbs and nouns.
+    ("parreira1969", 144), ("espindola2014", 11)])
 def test_entry_counts(name, words):
     assert len(json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))) == words
 
@@ -162,3 +164,75 @@ def test_extractor_takes_the_loan_entry():
     assert orthoepy(MISTER_PAGE, "mister") == "místèr"
     assert orthoepy("software software |softuére| nome masculino", "software") == "softuére"
     assert orthoepy("no entry here", "software") is None
+
+
+# Parreira 1969, printed pp. 128-134 of Boletim do Instituto Historico da Ilha
+# Terceira XXIX-XXXIII. Row: loan | English | Portuguese.
+CALIF = "pt-US-x-calif"
+PARREIRA = {
+    "store": ["estôa"],                    # p. 130: estôa | store | loja, armazém
+    "knife": ["naifa"],                    # p. 131
+    "sweater": ["suera"],                  # p. 133
+    "nightgown": ["naigão", "naitegão"],   # p. 131
+    "senator": ["saneta", "seneita"],      # p. 133
+    "bicycle": ["baicicla"],               # p. 128, printed «bycicle»
+    "very well": ["vèruel"],               # p. 134
+}
+
+
+@pytest.mark.parametrize("word,expected", sorted(PARREIRA.items()))
+def test_parreira_calif_spellings(word, expected):
+    assert spellings(word, CALIF) == expected
+    assert spell(word, CALIF) == expected[0]
+
+
+def test_calif_spellings_never_answer_other_varieties():
+    assert spellings("store", CALIF) == ["estôa"]
+    assert spell("store", CALIF) == "estôa"
+    for lang in ("pt-PT", "pt-BR", "pt-US-x-mineiro"):
+        assert spell("store", lang) is None
+        assert spellings("store", lang) == []
+
+
+def test_parreira_gloss_and_place_rows():
+    assert equivalent("store", CALIF) == "loja, armazém"
+    assert spell("hollywood", CALIF) == "Àliude"
+    assert equivalent("hollywood", CALIF) is None
+
+
+# Espindola 2014, MA thesis (UnB); PDF page numbers.
+MINEIRO = "pt-US-x-mineiro"
+ESPINDOLA = {
+    "park": ["parquear"],                  # p. 132 «parquear (estacionar)»
+    "set up": ["serapiar", "serapá"],      # p. 132 «serapá ou serapiar (arrumar)»
+    "vacuum": ["vequiar", "vecar"],        # pp. 132-133, p. 34
+    "mop": ["mapiar"],                     # p. 23
+    "quit": ["coitei"],                    # p. 22
+    "lay off": ["layoffar"],               # p. 89
+    "print": ["printar"],                  # p. 26
+    "apply": ["aplicar"],                  # p. 22
+    "application": ["aplicação"],          # p. 132
+    "busy": ["bisado"],                    # p. 132 «muito ocupado»
+    "department of motor vehicles": ["moura"],   # p. 132
+}
+
+
+@pytest.mark.parametrize("word,expected", sorted(ESPINDOLA.items()))
+def test_espindola_mineiro_spellings(word, expected):
+    assert spellings(word, MINEIRO) == expected
+
+
+@pytest.mark.parametrize("word", sorted(ESPINDOLA))
+def test_mineiro_spellings_never_answer_other_varieties(word):
+    for lang in ("pt-PT", "pt-BR", CALIF):
+        assert not set(spellings(word, lang)) & set(ESPINDOLA[word])
+
+
+def test_espindola_glosses():
+    assert equivalent("park", MINEIRO) == "estacionar"
+    assert equivalent("busy", MINEIRO) == "muito ocupado"
+
+
+def test_unadapted_english_is_not_stored():
+    for word in ("bag", "small", "clorox", "windex", "appointment"):
+        assert spell(word, MINEIRO) is None

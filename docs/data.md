@@ -23,20 +23,20 @@ Each file in `aportuguesador/data/` holds the values of one source. The key is t
 
 The fields are:
 
-- `spell`: the adapted spellings, a list for each of `pt-PT` and `pt-BR`.
+- `spell`: the adapted spellings, a list for each lang. The langs are `pt-PT`, `pt-BR` and the community tags `pt-US-x-calif` and `pt-US-x-mineiro`.
 - `equivalent`: Portuguese words to use in place of the foreign word, a list for each lang.
 - `respell`: one pronunciation respelling for each lang.
 - `also_native`: a note that the word is also a native Portuguese or Latin word. Only `in` and `mister` have it. `respell_text` leaves such a word unchanged unless the call passes `ambiguous=True`. `respell` on a single word ignores the note. `entries()` keeps the note.
 - `origin` and `domain`: the language of origin and the subject domain, from the Portal only.
 - `source`: a list. Each item names the saved page in the papers library, `~/Vault/TigreGotico/Papers/Languages/Portuguese/Orthography and Dictionaries/`.
 
-All fields except `source` are optional. `entries()` merges the files in the order of `SOURCES`: `portal`, `adapted`, `aulete`, `priberam`. When two sources give different forms for one word and lang, the list keeps each form, in that order.
+All fields except `source` are optional. `entries()` merges the files in the order of `SOURCES`: `portal`, `adapted`, `aulete`, `priberam`, `parreira1969`, `espindola2014`. When two sources give different forms for one word and lang, the list keeps each form, in that order.
 
 ## Sources
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/words-per-source-dark.svg">
-  <img alt="Words per data file: portal.json 1323, priberam.json 308, adapted.json 26, aulete.json 1." src="img/words-per-source.svg">
+  <img alt="Words per data file: portal.json 1323, priberam.json 308, parreira1969.json 144, adapted.json 26, espindola2014.json 11, aulete.json 1." src="img/words-per-source.svg">
 </picture>
 
 `img/plot_sources.py` makes this figure from `aportuguesador/data/*.json`. Every value is cited from a saved page. No native speaker has checked the data.
@@ -46,6 +46,8 @@ All fields except `source` are optional. `entries()` merges the files in the ord
 | `portal.json` | ILTEC, Portal da Língua Portuguesa, «Dicionário de Estrangeirismos» (pt-PT) | 1323 | 338 spellings, 580 equivalents for 494 words |
 | `adapted.json` | Senado Federal, Manual de Comunicação da Secom, «Estrangeirismo»; Ciberdúvidas da Língua Portuguesa answers | 26 | 44 values for 26 words |
 | `aulete.json` | Dicionário Caldas Aulete digital | 1 | 1 spelling |
+| `parreira1969.json` | Parreira 1969, list of English loans in the Portuguese of California emigrants (Boletim do Instituto Histórico da Ilha Terceira XXIX-XXXIII, printed pp. 128-134) | 144 | 146 spellings, 137 equivalents, tag `pt-US-x-calif` |
+| `espindola2014.json` | Espíndola 2014, MA thesis, University of Brasília, Brazilian emigrants in Framingham, Massachusetts | 11 | 13 spellings, 8 equivalents, tag `pt-US-x-mineiro` |
 | `priberam.json` | Dicionário Priberam da Língua Portuguesa, the orthoepy between vertical bars | 308 | 308 respellings |
 
 ### Portal da Língua Portuguesa
@@ -61,6 +63,14 @@ Each item of `source` in `adapted.json` names the article and its author, the no
 ### Priberam and Caldas Aulete
 
 Priberam gives no variety label for its orthoepy. Priberam is a dictionary of the European norm, and it labels the Brazilian items. Thus the package files its unlabelled respellings under `pt-PT`. Caldas Aulete is a Brazilian dictionary, and its page for `maillot` says «pal. francesa aportuguesada em maiô». That value is the `pt-BR` spelling. For `pt-PT`, the two sources do not agree. The Portal gives `maiô` as the adaptation of `maillot`, so the package gives `maiô` as the `pt-PT` spelling. Priberam labels the swimsuit sense of `maiô` «[Brasil]», with «Equivalente no português de Portugal: fato de banho».
+
+### Emigrant communities
+
+The two emigrant sources give spellings for one community each. The package files them under a community tag from `linguatag`, never under `pt-PT` or `pt-BR`. A call with `pt-PT` or `pt-BR` never returns a community spelling, and a call with a community tag never returns a spelling of another variety. The key is the English donor word.
+
+`parreira1969.json` loads every row of the list in the Boletim, printed pp. 128-134. The author says that the spelling «foi elaborada, tanto quanto possível, sobre a pronúncia mais frequente» of the expressions on the Pacific coast, and that it is «de modo nenhum única» (pp. 128-129). Thus each loan is a spelling that follows the most frequent pronunciation, not a standard spelling. The author says that no word of the list is in a dictionary. The `equivalent` is the Portuguese column. A row of a place name (Hollywood, New Bedford, Fresno) has no Portuguese column and no `equivalent`. Where the printed English word is wrong (`bycicle`, `very mach`), the key is the correct English word and the `source` item names the printed form. Where a row gives two loans (`naigão, naitegão`), the list keeps both.
+
+`espindola2014.json` keeps the Portuguese forms that adapt an English word and that have a stated meaning or donor. It leaves out unadapted English (`knife`, `bag`, `small`, `vacuum` as a noun, `clorox`, `windex`, `appointment`). The pages in the `source` items are PDF pages. For `quit`, the thesis prints only the preterite `coitei` («eu coitei (do verbo to quit =abandonar)»), thus the list holds `coitei` and the package does not make an infinitive. The key `department of motor vehicles` holds `moura`, the name of the office in the speech of the community («Moura (Veículos)»). The Brazilian speakers of Framingham mostly come from Minas Gerais, thus the tag is `pt-US-x-mineiro`.
 
 ## Add an entry
 

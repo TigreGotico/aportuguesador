@@ -14,14 +14,14 @@ from typing import Dict, List, Optional, Tuple
 
 from aportuguesador.version import __version__
 
-LANGS = ("pt-PT", "pt-BR")
+LANGS = ("pt-PT", "pt-BR", "pt-US-x-calif", "pt-US-x-mineiro")
 _DATA = Path(__file__).parent / "data"
 _WORD = re.compile(r"[^\W\d_]+(?:[-'\u2019][^\W\d_]+)*")
 _VOWEL_END = "aeiouáàâãéêíóôõúü"
 
 
 # Merge order. When sources give different forms, the first source's form comes first.
-SOURCES = ("portal", "adapted", "aulete", "priberam")
+SOURCES = ("portal", "adapted", "aulete", "priberam", "parreira1969", "espindola2014")
 
 
 @functools.lru_cache(maxsize=None)
