@@ -10,13 +10,14 @@ import functools
 import json
 import re
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 from aportuguesador.version import __version__
 
 LANGS = ("pt-PT", "pt-BR")
 _DATA = Path(__file__).parent / "data"
-_WORD = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
+_WORD = re.compile(r"[^\W\d_]+(?:[-'\u2019][^\W\d_]+)*")
+_VOWEL_END = "aeiouáàâãéêíóôõúü"
 
 
 # Merge order. When sources give different forms, the first source's form comes first.
@@ -53,9 +54,29 @@ def _lang(lang: str) -> str:
     raise ValueError(f"unsupported lang {lang!r}; use one of {LANGS}")
 
 
+def _find(word: str) -> Tuple[Optional[dict], bool]:
+    """The entry of *word*, or of its singular when *word* is a regular -s plural."""
+    key = word.casefold()
+    known = entries()
+    if key in known:
+        return known[key], False
+    if key.endswith("s") and key[:-1] in known:
+        return known[key[:-1]], True
+    return None, False
+
+
 def spellings(word: str, lang: str = "pt-PT") -> List[str]:
-    """Every attested adapted spelling of *word* in *lang*, in source order."""
-    return entries().get(word.casefold(), {}).get("spell", {}).get(_lang(lang), [])
+    """Every attested adapted spelling of *word* in *lang*, in source order.
+
+    For a regular -s plural of a key, each singular form that ends in a vowel
+    gets an ``s``. A form that ends in a consonant has an irregular plural
+    and is left out.
+    """
+    entry, plural = _find(word)
+    forms = entry["spell"].get(_lang(lang), []) if entry else []
+    if plural:
+        return [f + "s" for f in forms if f[-1] in _VOWEL_END]
+    return forms
 
 
 def spell(word: str, lang: str = "pt-PT") -> Optional[str]:
@@ -76,34 +97,42 @@ def equivalent(word: str, lang: str = "pt-PT") -> Optional[str]:
 def respell(word: str, lang: str = "pt-PT") -> Optional[str]:
     """The pronunciation respelling of *word* in *lang*, or ``None``.
 
-    A respelling is G2P input. It is not a spelling of the word.
+    A respelling is G2P input. It is not a spelling of the word. The plural
+    of a key gets an ``s``, except after ``s``, ``z`` or ``x``.
     """
-    return entries().get(word.casefold(), {}).get("respell", {}).get(_lang(lang))
+    entry, plural = _find(word)
+    out = entry["respell"].get(_lang(lang)) if entry else None
+    if plural and out:
+        return None if out[-1] in "szx" else out + "s"
+    return out
 
 
 def respell_text(text: str, lang: str = "pt-PT", ambiguous: bool = False) -> str:
     """Replace each word of *text* that has a respelling; keep the others.
 
-    A replacement keeps the case of the first letter of the word. A hyphenated
+    A replacement keeps the case of the word: all capitals stay all capitals,
+    and a capital first letter stays a capital first letter. A word with an
+    apostrophe inside (``rock'n'roll``) is one word. A hyphenated
     word that is a key is one word. Any other hyphenated word is respelled part
     by part. A word that is also a native Portuguese or Latin word
     (``also_native`` in its entry, for example ``mister`` and ``in``) stays
     unchanged unless *ambiguous* is true.
     """
     _lang(lang)
-    known = entries()
-
     def one(word: str) -> str:
-        if not ambiguous and "also_native" in known.get(word.casefold(), ()):
+        entry, _ = _find(word)
+        if not ambiguous and entry and "also_native" in entry:
             return word
         out = respell(word, lang)
         if out is None:
             return word
+        if len(word) > 1 and word.isupper():
+            return out.upper()
         return out[0].upper() + out[1:] if word[0].isupper() else out
 
     def sub(m: re.Match) -> str:
         word = m.group()
-        if "-" in word and word.casefold() not in known:
+        if "-" in word and _find(word)[0] is None:
             return "-".join(one(part) for part in word.split("-"))
         return one(word)
 

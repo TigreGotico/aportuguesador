@@ -21,6 +21,10 @@ The lookup ignores letter case. The value of `lang` is `pt-PT` or `pt-BR`, in an
 
 `respell_text` treats a hyphenated word that is a key as one word and keeps it as written when it has no respelling. No hyphenated key has a respelling today. It respells any other hyphenated word part by part. It leaves a word unchanged when its entry has an `also_native` note: the word is also a native Portuguese or Latin word, as `mister` and `in` are. Pass `ambiguous=True` to respell those words too. `respell` on a single word is not affected.
 
+A word that is not a key, but ends in `s` and has a key as its singular, is a regular plural. `respell` adds `s` to the respelling of the singular, except after `s`, `z` or `x`. `spellings` and `spell` add `s` to each singular form that ends in a vowel and leave out the other forms. `equivalent` gives no value for a plural. The `also_native` note of the singular applies to the plural.
+
+`respell_text` keeps the case of a word. A word in capitals gives a respelling in capitals, and a word with only a capital first letter gives a respelling with a capital first letter. A word with an apostrophe inside, such as `rock'n'roll`, is one word. It is unchanged unless it is a key.
+
 ## Spelling and respelling
 
 The two outputs have different uses:
