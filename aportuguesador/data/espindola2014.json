@@ -1,0 +1,154 @@
+{
+  "park": {
+    "spell": {
+      "pt-US-x-mineiro": [
+        "parquear"
+      ]
+    },
+    "equivalent": {
+      "pt-US-x-mineiro": [
+        "estacionar"
+      ]
+    },
+    "source": [
+      "Espíndola 2014, PDF p. 132 «o verbo parquear (estacionar) foi o vocábulo mais frequente»; PDF p. 16 «A gente fala parquear» (espindola2014_misturas_framingham_unb.pdf)"
+    ]
+  },
+  "set up": {
+    "spell": {
+      "pt-US-x-mineiro": [
+        "serapiar",
+        "serapá"
+      ]
+    },
+    "equivalent": {
+      "pt-US-x-mineiro": [
+        "arrumar"
+      ]
+    },
+    "source": [
+      "Espíndola 2014, PDF p. 132 «serapá ou serapiar (arrumar)»; PDF p. 22 «serapiar um monte de mesas esta noite (da expressão verbal to set up = arrumar)» (espindola2014_misturas_framingham_unb.pdf)"
+    ]
+  },
+  "vacuum": {
+    "spell": {
+      "pt-US-x-mineiro": [
+        "vequiar",
+        "vecar"
+      ]
+    },
+    "equivalent": {
+      "pt-US-x-mineiro": [
+        "passar o aspirador de pó"
+      ]
+    },
+    "source": [
+      "Espíndola 2014, PDF p. 132 «vacuum (aspirador de pó)» … «vequiar»; PDF p. 133 «(passar o aspirador de pó)»; PDF p. 34 «passou o vacuum?» … «Você já vecou?» (espindola2014_misturas_framingham_unb.pdf)"
+    ]
+  },
+  "mop": {
+    "spell": {
+      "pt-US-x-mineiro": [
+        "mapiar"
+      ]
+    },
+    "source": [
+      "Espíndola 2014, PDF p. 23 «mapiar [mapi‘a], do verbo to mop» (espindola2014_misturas_framingham_unb.pdf)"
+    ]
+  },
+  "quit": {
+    "spell": {
+      "pt-US-x-mineiro": [
+        "coitei"
+      ]
+    },
+    "equivalent": {
+      "pt-US-x-mineiro": [
+        "abandonar"
+      ]
+    },
+    "source": [
+      "Espíndola 2014, PDF p. 22 «eu coitei (do verbo to quit =abandonar)»; the source prints only the preterite coitei, not an infinitive (espindola2014_misturas_framingham_unb.pdf)"
+    ]
+  },
+  "lay off": {
+    "spell": {
+      "pt-US-x-mineiro": [
+        "layoffar"
+      ]
+    },
+    "source": [
+      "Espíndola 2014, PDF p. 89 «layoffar... Na companhia então está layoffando muita gente»; PDF p. 125 «layoffar – lay offando» (espindola2014_misturas_framingham_unb.pdf)"
+    ]
+  },
+  "print": {
+    "spell": {
+      "pt-US-x-mineiro": [
+        "printar"
+      ]
+    },
+    "source": [
+      "Espíndola 2014, PDF p. 26 «Print, printar.» (espindola2014_misturas_framingham_unb.pdf)"
+    ]
+  },
+  "apply": {
+    "spell": {
+      "pt-US-x-mineiro": [
+        "aplicar"
+      ]
+    },
+    "equivalent": {
+      "pt-US-x-mineiro": [
+        "inscrever-se, postular"
+      ]
+    },
+    "source": [
+      "Espíndola 2014, PDF p. 22 «Vou aplicar para um trabalho (do verbo to apply que aqui tem sentido de inscrever-se, postular)» (espindola2014_misturas_framingham_unb.pdf)"
+    ]
+  },
+  "application": {
+    "spell": {
+      "pt-US-x-mineiro": [
+        "aplicação"
+      ]
+    },
+    "equivalent": {
+      "pt-US-x-mineiro": [
+        "inscrição, cadastro para trabalho"
+      ]
+    },
+    "source": [
+      "Espíndola 2014, PDF p. 132 «aplicação (inscrição, cadastro para trabalho)» (espindola2014_misturas_framingham_unb.pdf)"
+    ]
+  },
+  "busy": {
+    "spell": {
+      "pt-US-x-mineiro": [
+        "bisado"
+      ]
+    },
+    "equivalent": {
+      "pt-US-x-mineiro": [
+        "muito ocupado"
+      ]
+    },
+    "source": [
+      "Espíndola 2014, PDF p. 132 «Bisado, que significa muito ocupado» (espindola2014_misturas_framingham_unb.pdf)"
+    ]
+  },
+  "department of motor vehicles": {
+    "spell": {
+      "pt-US-x-mineiro": [
+        "moura"
+      ]
+    },
+    "equivalent": {
+      "pt-US-x-mineiro": [
+        "Departamento de trânsito"
+      ]
+    },
+    "source": [
+      "Espíndola 2014, PDF p. 132 «Moura (Veículos), que é como os falantes da mistura se referem ao Department of Motor Vehicles (Departamento de trânsito)» (espindola2014_misturas_framingham_unb.pdf)"
+    ]
+  }
+}

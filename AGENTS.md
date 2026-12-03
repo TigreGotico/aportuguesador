@@ -8,7 +8,7 @@ The documentation starts at [docs/index.md](docs/index.md).
 
 | Path | Holds |
 |---|---|
-| `aportuguesador/__init__.py` | `spell`, `respell`, `respell_text`, `entries` |
+| `aportuguesador/__init__.py` | `spell`, `spellings`, `equivalent`, `respell`, `respell_text`, `entries` |
 | `aportuguesador/data/*.json` | One file for each source, one entry for each word |
 | `tests/` | Tests. Each expected value is quoted from its source page |
 | `benchmarks/run.py` | The A/B G2P harness, raw word against respelling |
