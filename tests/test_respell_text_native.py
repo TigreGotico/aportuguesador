@@ -32,7 +32,7 @@ def test_capital_of_a_kept_word_is_kept():
 
 
 def test_capital_of_a_respelled_word_is_kept():
-    assert respell_text("Rock e ROCK") == "Róque e Róque"
+    assert respell_text("Rock e ROCK") == "Róque e RÓQUE"
 
 
 def _r(word):
