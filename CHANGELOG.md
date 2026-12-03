@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.0a1](https://github.com/TigreGotico/aportuguesador/tree/0.1.0a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.0.1a2...0.1.0a1)
+
+**Merged pull requests:**
+
+- feat: add North American emigrant loan spellings [\#9](https://github.com/TigreGotico/aportuguesador/pull/9) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a2](https://github.com/TigreGotico/aportuguesador/tree/0.0.1a2) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/ba19e77eea96f689b09ed9e9349eedb6e1ca6665...0.0.1a2)
