@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.4a1](https://github.com/TigreGotico/aportuguesador/tree/0.1.4a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.1.3a1...0.1.4a1)
+
+**Merged pull requests:**
+
+- fix: end name runs at marks, keep titles before CRLF, scan titles once [\#16](https://github.com/TigreGotico/aportuguesador/pull/16) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.3a1](https://github.com/TigreGotico/aportuguesador/tree/0.1.3a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.1.2a1...0.1.3a1)
