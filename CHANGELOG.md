@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.4a2](https://github.com/TigreGotico/aportuguesador/tree/0.1.4a2) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.1.4a1...0.1.4a2)
+
+**Merged pull requests:**
+
+- refactor: simplify the code [\#17](https://github.com/TigreGotico/aportuguesador/pull/17) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.4a1](https://github.com/TigreGotico/aportuguesador/tree/0.1.4a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.1.3a1...0.1.4a1)
