@@ -11,7 +11,7 @@ see: docs/data.md
 | Function | Returns |
 |---|---|
 | `spell(word, lang="pt-PT")` | The first form that a source lists as the adaptation, or `None` |
-| `spellings(word, lang="pt-PT")` | All the attested adapted spellings, in source order, or `[]` |
+| `spellings(word, lang="pt-PT")` | Every form that a source lists as the adaptation, in source order, or `[]` |
 | `equivalent(word, lang="pt-PT")` | A Portuguese word or phrase to use in place of the foreign word, or `None` |
 | `respell(word, lang="pt-PT")` | The pronunciation respelling, or `None` |
 | `respell_text(text, lang="pt-PT", ambiguous=False)` | The text with each known word replaced by its respelling |
@@ -25,7 +25,7 @@ A word that is not a key, but ends in `s` and has a key as its singular, is a re
 
 `respell_text` keeps the case of a word. A word in capitals gives a respelling in capitals, and a word with only a capital first letter gives a respelling with a capital first letter. A word with an apostrophe inside, such as `rock'n'roll`, is one word. It is unchanged unless it is a key.
 
-A capitalised word that follows a title (`Mister`, `Mr.`, `Mrs.`, `Miss`, `Sir`, `Lady`, `Dr.`) is a name. `respell_text` keeps it unchanged. Thus `respell_text("O Mister Chips chegou.")` is `'O Mister Chips chegou.'`.
+A title (`Mister`, `Mr.`, `Mrs.`, `Miss`, `Sir`, `Lady`, `Dr.`, also in capitals) is kept when a capitalised word follows it, and that word is kept too. The word must be within 10 characters of the title. Quotes and `«»` between them are skipped. Thus `respell_text("O Mister Chips chegou.")` is `'O Mister Chips chegou.'`, and `respell_text("Sir Gates")` is `'Sir Gates'`.
 
 ## Spelling and respelling
 
