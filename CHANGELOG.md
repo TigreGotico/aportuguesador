@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.3a1](https://github.com/TigreGotico/aportuguesador/tree/0.1.3a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.1.2a1...0.1.3a1)
+
+**Merged pull requests:**
+
+- fix: keep names after titles, end title sentences at a full stop [\#15](https://github.com/TigreGotico/aportuguesador/pull/15) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.2a1](https://github.com/TigreGotico/aportuguesador/tree/0.1.2a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.1.1a1...0.1.2a1)
