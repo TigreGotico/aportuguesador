@@ -285,6 +285,21 @@ def test_quoted_name_after_title_is_kept(text):
     assert respell_text(text) == text
 
 
-@pytest.mark.xfail(strict=True, reason="a gap of more than 10 characters is not in the title window")
+def test_hyphenated_name_after_title_is_kept():
+    assert respell_text("Mr. Chip-Show") == "Mr. Chip-Show"
+
+
+def test_title_in_brackets_keeps_name():
+    assert respell_text("(Mr. Chips)") == "(Mr. Chips)"
+
+
+def test_title_word_before_line_break_is_kept():
+    assert respell_text("Sir\nShow") == "Sir\nChou"
+
+
+def test_full_stop_after_non_abbreviation_title_ends_sentence():
+    assert respell_text("Lady.  Software novo") == "Lady.  Softuére novo"
+
+
 def test_name_after_long_gap_is_kept():
     assert respell_text("Mister Ann Warner Chips") == "Mister Ann Warner Chips"

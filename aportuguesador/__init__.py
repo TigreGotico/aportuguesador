@@ -20,7 +20,7 @@ _WORD = re.compile(r"[^\W\d_]+(?:[-'\u2019][^\W\d_]+)*")
 _VOWEL_END = "aeiouáàâãéêíóôõúü"
 _TITLES = frozenset({"Mister", "Mr.", "Mrs.", "Miss", "Sir", "Lady", "Dr."})
 _TITLE_WORDS = frozenset(w for t in _TITLES for w in (t.rstrip("."), t.rstrip(".").upper()))
-_TITLE_SEP = " .«»“”\"'"
+_TITLE_SEP = " .«»“”\"'("
 
 
 # Merge order. When sources give different forms, the first source's form comes first.
@@ -110,13 +110,35 @@ def respell(word: str, lang: str = "pt-PT") -> Optional[str]:
     return out
 
 
+def _title_head(text: str, m: re.Match) -> bool:
+    """True when the title word of *m* is followed by a capitalised word or a line break."""
+    if text[m.end():m.end() + 1] == "." and m.group() + "." not in _TITLES:
+        return False
+    nxt = text[m.end():m.end() + 10].lstrip(_TITLE_SEP)[:1]
+    return nxt.isupper() or nxt == "\n"
+
+
+def _titled_before(line: str) -> bool:
+    """True when the words of *line* end in a title, after capitalised words."""
+    for tok in reversed(line.split()):
+        core = tok.strip(_TITLE_SEP)
+        if not core:
+            continue
+        if core in _TITLE_WORDS:
+            return "." not in tok or core + "." in _TITLES
+        if not core[0].isupper() or tok.endswith("."):
+            return False
+    return False
+
+
 def _kept_as_name(text: str, m: re.Match) -> bool:
-    """True when the word of *m* is a title before a capitalised word, or follows a title."""
+    """True when the word of *m* is a title before a name, or a word of a name after a title."""
     word = m.group()
     if word in _TITLE_WORDS:
-        return text[m.end():m.end() + 10].lstrip(_TITLE_SEP)[:1].isupper()
-    before = text[max(0, m.start() - 10):m.start()].rstrip(_TITLE_SEP).split()
-    return bool(before) and before[-1] in _TITLE_WORDS
+        return _title_head(text, m)
+    start = m.start()
+    line = text[max(0, start - 200):start]
+    return _titled_before(line[line.rfind("\n") + 1:])
 
 
 def respell_text(text: str, lang: str = "pt-PT", ambiguous: bool = False) -> str:
@@ -144,7 +166,7 @@ def respell_text(text: str, lang: str = "pt-PT", ambiguous: bool = False) -> str
 
     def sub(m: re.Match) -> str:
         word = m.group()
-        if word[0].isupper() and respell(word, lang) is not None and _kept_as_name(text, m):
+        if word[0].isupper() and ("-" in word or respell(word, lang) is not None) and _kept_as_name(text, m):
             return word
         if "-" in word and _find(word)[0] is None:
             return "-".join(one(part) for part in word.split("-"))
