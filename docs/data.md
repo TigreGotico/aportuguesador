@@ -23,7 +23,7 @@ Each file in `aportuguesador/data/` holds the values of one source. The key is t
 
 The fields are:
 
-- `spell`: the adapted spellings, a list for each lang. The langs are `pt-PT`, `pt-BR` and the community tags `pt-US-x-calif` and `pt-US-x-mineiro`.
+- `spell`: the forms that the source lists as the adaptation, a list for each lang. Some of them are another Portuguese word, such as `site` → `sítio` in the Portal «Adaptação» column. The langs are `pt-PT`, `pt-BR` and the community tags `pt-US-x-calif` and `pt-US-x-mineiro`.
 - `equivalent`: Portuguese words to use in place of the foreign word, a list for each lang.
 - `respell`: one pronunciation respelling for each lang.
 - `also_native`: a note that the word is also a native Portuguese or Latin word. Only `in` and `mister` have it. `respell_text` leaves such a word unchanged unless the call passes `ambiguous=True`. `respell` on a single word ignores the note. `entries()` keeps the note.
