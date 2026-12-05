@@ -19,6 +19,8 @@ _DATA = Path(__file__).parent / "data"
 _WORD = re.compile(r"[^\W\d_]+(?:[-'\u2019][^\W\d_]+)*")
 _VOWEL_END = "aeiouáàâãéêíóôõúü"
 _TITLES = frozenset({"Mister", "Mr.", "Mrs.", "Miss", "Sir", "Lady", "Dr."})
+_TITLE_WORDS = frozenset(w for t in _TITLES for w in (t.rstrip("."), t.rstrip(".").upper()))
+_TITLE_SEP = " .«»“”\"'"
 
 
 # Merge order. When sources give different forms, the first source's form comes first.
@@ -108,6 +110,15 @@ def respell(word: str, lang: str = "pt-PT") -> Optional[str]:
     return out
 
 
+def _kept_as_name(text: str, m: re.Match) -> bool:
+    """True when the word of *m* is a title before a capitalised word, or follows a title."""
+    word = m.group()
+    if word in _TITLE_WORDS:
+        return text[m.end():m.end() + 10].lstrip(_TITLE_SEP)[:1].isupper()
+    before = text[max(0, m.start() - 10):m.start()].rstrip(_TITLE_SEP).split()
+    return bool(before) and before[-1] in _TITLE_WORDS
+
+
 def respell_text(text: str, lang: str = "pt-PT", ambiguous: bool = False) -> str:
     """Replace each word of *text* that has a respelling; keep the others.
 
@@ -133,8 +144,7 @@ def respell_text(text: str, lang: str = "pt-PT", ambiguous: bool = False) -> str
 
     def sub(m: re.Match) -> str:
         word = m.group()
-        before = text[max(0, m.start() - 10):m.start()].split()
-        if word[0].isupper() and before and before[-1] in _TITLES:
+        if word[0].isupper() and respell(word, lang) is not None and _kept_as_name(text, m):
             return word
         if "-" in word and _find(word)[0] is None:
             return "-".join(one(part) for part in word.split("-"))

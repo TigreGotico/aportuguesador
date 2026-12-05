@@ -236,3 +236,55 @@ def test_espindola_glosses():
 def test_unadapted_english_is_not_stored():
     for word in ("bag", "small", "clorox", "windex", "appointment"):
         assert spell(word, MINEIRO) is None
+
+
+# Outputs of respell_text on origin/dev; each sentence must stay as dev gives it.
+CONTROLS = [
+    ("O Mister Chips chegou.", "O Mister Chips chegou."),
+    ("o mister da equipa ganhou", "o mister da equipa ganhou"),
+    ("Comprei um software novo.", "Comprei um softuére novo."),
+    ("O site tem um link.", "O saite tem um linque."),
+    ("SOFTWARE", "SOFTUÉRE"),
+    ("Software livre é bom.", "Softuére livre é bom."),
+    ("O hardware do computador falhou.", "O àrduére do computador falhou."),
+    ("Ele usa o email todo dia.", "Ele usa o email todo dia."),
+    ("O sweater é azul.", "O suétèr é azul."),
+    ("Ela comprou um poster para a sala.", "Ela comprou um pósstèr para a sala."),
+    ("O mister da equipa falou com o treinador.", "O mister da equipa falou com o treinador."),
+    ("Ligue para o Dr. Silva hoje.", "Ligue para o Dr. Silva hoje."),
+    ("A Mrs. Smith entrou na sala.", "A Mrs. Smith entrou na sala."),
+    ("O airbag salvou o condutor.", "O erbegue salvou o condutor."),
+    ("Usei o password errado no portátil.", "Usei o passuôrde errado no portátil."),
+    ("Ele trabalha no marketing da empresa.", "Ele trabalha no márqueting da empresa."),
+    ("Eu gosto de fazer scroll no ecrã.", "Eu gosto de fazer scroll no ecrã."),
+    ("O Lady Gaga cantou ontem.", "O Lady Gaga cantou ontem."),
+    ("Miss Ana chegou cedo.", "Miss Ana chegou cedo."),
+]
+
+
+@pytest.mark.parametrize("text,expected", CONTROLS)
+def test_control_sentence_unchanged(text, expected):
+    assert respell_text(text) == expected
+
+
+def test_title_word_before_name_is_kept():
+    assert respell_text("Sir Gates") == "Sir Gates"
+
+
+@pytest.mark.parametrize("title", ["Mister", "Mr.", "Mrs.", "Miss", "Sir", "Lady", "Dr."])
+def test_each_title_before_a_name_is_kept(title):
+    assert respell_text(f"{title} Software") == f"{title} Software"
+
+
+def test_upper_case_title_keeps_name():
+    assert respell_text("MISTER CHIPS") == "MISTER CHIPS"
+
+
+@pytest.mark.parametrize("text", ["Mr. «Chips»", 'Mr. "Chips"', "Mr. “Chips”"])
+def test_quoted_name_after_title_is_kept(text):
+    assert respell_text(text) == text
+
+
+@pytest.mark.xfail(strict=True, reason="a gap of more than 10 characters is not in the title window")
+def test_name_after_long_gap_is_kept():
+    assert respell_text("Mister Ann Warner Chips") == "Mister Ann Warner Chips"
