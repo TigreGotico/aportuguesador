@@ -112,14 +112,6 @@ def respell(word: str, lang: str = "pt-PT") -> Optional[str]:
     return out
 
 
-def _title_head(text: str, m: re.Match) -> bool:
-    """True when the title word of *m* is followed by a capitalised word or a line break."""
-    if text[m.end():m.end() + 1] == "." and m.group() + "." not in _TITLES:
-        return False
-    nxt = text[m.end():m.end() + 10].lstrip(_TITLE_SEP)[:1]
-    return nxt.isupper() or nxt == "\n"
-
-
 def _name_starts(text: str) -> set:
     """Start offsets of the words of *text* that belong to a name.
 
@@ -133,9 +125,12 @@ def _name_starts(text: str) -> set:
     for m in _WORD.finditer(text):
         word = m.group()
         if word in _TITLE_WORDS:
-            if _title_head(text, m):
+            # A title heads a name when a capitalised word or a line break follows it.
+            dot = text[m.end():m.end() + 1] == "."
+            nxt = text[m.end():m.end() + 10].lstrip(_TITLE_SEP)[:1]
+            if (not dot or word + "." in _TITLES) and (nxt.isupper() or nxt == "\n"):
                 starts.add(m.start())
-                run_end = m.end() + (text[m.end():m.end() + 1] == ".")
+                run_end = m.end() + dot
             else:
                 run_end = -1
         elif run_end >= 0 and word[0].isupper() and _RUN_GAP.fullmatch(text, run_end, m.start()):
@@ -173,7 +168,7 @@ def respell_text(text: str, lang: str = "pt-PT", ambiguous: bool = False) -> str
 
     def sub(m: re.Match) -> str:
         word = m.group()
-        if word[0].isupper() and ("-" in word or respell(word, lang) is not None) and m.start() in kept:
+        if m.start() in kept and word[0].isupper() and ("-" in word or respell(word, lang) is not None):
             return word
         if "-" in word and _find(word)[0] is None:
             return "-".join(one(part) for part in word.split("-"))
