@@ -25,7 +25,7 @@ A word that is not a key, but ends in `s` and has a key as its singular, is a re
 
 `respell_text` keeps the case of a word. A word in capitals gives a respelling in capitals, and a word with only a capital first letter gives a respelling with a capital first letter. A word with an apostrophe inside, such as `rock'n'roll`, is one word. It is unchanged unless it is a key.
 
-A title (`Mister`, `Mr.`, `Mrs.`, `Miss`, `Sir`, `Lady`, `Dr.`, also in capitals) is kept when a capitalised word follows it, and that word is kept too. The word must be within 10 characters of the title. Quotes and `«»` between them are skipped. Thus `respell_text("O Mister Chips chegou.")` is `'O Mister Chips chegou.'`, and `respell_text("Sir Gates")` is `'Sir Gates'`.
+A title (`Mister`, `Mr.`, `Mrs.`, `Miss`, `Sir`, `Lady`, `Dr.`, also in capitals) is kept when a capitalised word follows it within 10 characters, or when a line break follows it. Each capitalised word after the title on the same line is kept too, so a name of several words stays whole. Quotes and `«»` between them are skipped. A full stop after a title that is not an abbreviation (`Lady.`) ends the sentence. Thus `respell_text("O Mister Chips chegou.")` is `'O Mister Chips chegou.'`, and `respell_text("Sir Gates")` is `'Sir Gates'`.
 
 ## Spelling and respelling
 
