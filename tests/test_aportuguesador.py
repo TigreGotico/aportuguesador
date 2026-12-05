@@ -303,3 +303,20 @@ def test_full_stop_after_non_abbreviation_title_ends_sentence():
 
 def test_name_after_long_gap_is_kept():
     assert respell_text("Mister Ann Warner Chips") == "Mister Ann Warner Chips"
+
+
+def test_comma_ends_name_run():
+    assert respell_text("Mr. Chips, Software livre") == "Mr. Chips, Softuére livre"
+
+
+@pytest.mark.parametrize("mark", ["!", "?", ":", ";"])
+def test_end_mark_ends_name_run(mark):
+    assert respell_text(f"Mr. Chips{mark} Show hoje.") == f"Mr. Chips{mark} Chou hoje."
+
+
+def test_full_stop_after_title_abbreviation_keeps_name():
+    assert respell_text("Mrs. Show hoje.") == "Mrs. Show hoje."
+
+
+def test_title_before_crlf_is_kept_as_before_lf():
+    assert respell_text("Sir\r\nShow") == "Sir\r\nChou"
