@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2a1](https://github.com/TigreGotico/aportuguesador/tree/0.1.2a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.1.1a1...0.1.2a1)
+
+**Merged pull requests:**
+
+- fix: a title before a name is kept, upper case and quoted names [\#14](https://github.com/TigreGotico/aportuguesador/pull/14) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.1a1](https://github.com/TigreGotico/aportuguesador/tree/0.1.1a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.1.0a1...0.1.1a1)
