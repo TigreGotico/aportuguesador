@@ -15,6 +15,7 @@ from typing import Dict, List, Optional, Tuple
 from aportuguesador.version import __version__
 
 LANGS = ("pt-PT", "pt-BR", "pt-US-x-calif", "pt-US-x-mineiro")
+_LANG_KEYS = {lang.casefold(): lang for lang in LANGS}
 _DATA = Path(__file__).parent / "data"
 _WORD = re.compile(r"[^\W\d_]+(?:[-'\u2019][^\W\d_]+)*")
 _VOWEL_END = "aeiouáàâãéêíóôõúü"
@@ -52,9 +53,9 @@ def entries() -> Dict[str, dict]:
 
 
 def _lang(lang: str) -> str:
-    for known in LANGS:
-        if lang.casefold() == known.casefold():
-            return known
+    known = _LANG_KEYS.get(lang.casefold())
+    if known:
+        return known
     raise ValueError(f"unsupported lang {lang!r}; use one of {LANGS}")
 
 
