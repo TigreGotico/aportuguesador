@@ -20,7 +20,8 @@ _WORD = re.compile(r"[^\W\d_]+(?:[-'\u2019][^\W\d_]+)*")
 _VOWEL_END = "aeiouáàâãéêíóôõúü"
 _TITLES = frozenset({"Mister", "Mr.", "Mrs.", "Miss", "Sir", "Lady", "Dr."})
 _TITLE_WORDS = frozenset(w for t in _TITLES for w in (t.rstrip("."), t.rstrip(".").upper()))
-_TITLE_SEP = " .«»“”\"'("
+_TITLE_SEP = " \t\r.«»“”\"'("
+_RUN_GAP = re.compile(r"[ \t\r«»“”\"'()]*")
 
 
 # Merge order. When sources give different forms, the first source's form comes first.
@@ -118,27 +119,30 @@ def _title_head(text: str, m: re.Match) -> bool:
     return nxt.isupper() or nxt == "\n"
 
 
-def _titled_before(line: str) -> bool:
-    """True when the words of *line* end in a title, after capitalised words."""
-    for tok in reversed(line.split()):
-        core = tok.strip(_TITLE_SEP)
-        if not core:
-            continue
-        if core in _TITLE_WORDS:
-            return "." not in tok or core + "." in _TITLES
-        if not core[0].isupper() or tok.endswith("."):
-            return False
-    return False
+def _name_starts(text: str) -> set:
+    """Start offsets of the words of *text* that belong to a name.
 
-
-def _kept_as_name(text: str, m: re.Match) -> bool:
-    """True when the word of *m* is a title before a name, or a word of a name after a title."""
-    word = m.group()
-    if word in _TITLE_WORDS:
-        return _title_head(text, m)
-    start = m.start()
-    line = text[max(0, start - 200):start]
-    return _titled_before(line[line.rfind("\n") + 1:])
+    A name is a title before a capitalised word, then the capitalised words
+    that follow it. Only spaces, quotes and brackets may stand between its
+    words, so a mark or a line break ends it. The full stop of a title
+    abbreviation does not.
+    """
+    starts = set()
+    run_end = -1
+    for m in _WORD.finditer(text):
+        word = m.group()
+        if word in _TITLE_WORDS:
+            if _title_head(text, m):
+                starts.add(m.start())
+                run_end = m.end() + (text[m.end():m.end() + 1] == ".")
+            else:
+                run_end = -1
+        elif run_end >= 0 and word[0].isupper() and _RUN_GAP.fullmatch(text, run_end, m.start()):
+            starts.add(m.start())
+            run_end = m.end()
+        else:
+            run_end = -1
+    return starts
 
 
 def respell_text(text: str, lang: str = "pt-PT", ambiguous: bool = False) -> str:
@@ -153,6 +157,8 @@ def respell_text(text: str, lang: str = "pt-PT", ambiguous: bool = False) -> str
     unchanged unless *ambiguous* is true.
     """
     _lang(lang)
+    kept = _name_starts(text) if any(w in text for w in _TITLE_WORDS) else set()
+
     def one(word: str) -> str:
         entry, _ = _find(word)
         if not ambiguous and entry and "also_native" in entry:
@@ -166,7 +172,7 @@ def respell_text(text: str, lang: str = "pt-PT", ambiguous: bool = False) -> str
 
     def sub(m: re.Match) -> str:
         word = m.group()
-        if word[0].isupper() and ("-" in word or respell(word, lang) is not None) and _kept_as_name(text, m):
+        if word[0].isupper() and ("-" in word or respell(word, lang) is not None) and m.start() in kept:
             return word
         if "-" in word and _find(word)[0] is None:
             return "-".join(one(part) for part in word.split("-"))
