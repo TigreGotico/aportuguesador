@@ -18,6 +18,7 @@ LANGS = ("pt-PT", "pt-BR", "pt-US-x-calif", "pt-US-x-mineiro")
 _DATA = Path(__file__).parent / "data"
 _WORD = re.compile(r"[^\W\d_]+(?:[-'\u2019][^\W\d_]+)*")
 _VOWEL_END = "aeiouáàâãéêíóôõúü"
+_TITLES = frozenset({"Mister", "Mr.", "Mrs.", "Miss", "Sir", "Lady", "Dr."})
 
 
 # Merge order. When sources give different forms, the first source's form comes first.
@@ -132,6 +133,9 @@ def respell_text(text: str, lang: str = "pt-PT", ambiguous: bool = False) -> str
 
     def sub(m: re.Match) -> str:
         word = m.group()
+        before = text[max(0, m.start() - 10):m.start()].split()
+        if word[0].isupper() and before and before[-1] in _TITLES:
+            return word
         if "-" in word and _find(word)[0] is None:
             return "-".join(one(part) for part in word.split("-"))
         return one(word)

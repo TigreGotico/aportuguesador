@@ -9,7 +9,7 @@ see: docs/index.md
 
 `aportuguesador` gives three separate adaptations of a foreign word to Portuguese:
 
-- `spell(word, lang)` gives the adapted spelling that a dictionary attests, for example `maillot` → `maiô`.
+- `spell(word, lang)` gives the form that a source lists as the adaptation of the word, for example `maillot` → `maiô`. For some words the source lists another Portuguese word as the adaptation: `site` → `sítio` and `raffiné` → `requintado`.
 - `equivalent(word, lang)` gives a Portuguese word to use in place of the foreign word, for example `airbag` → `almofada de ar`.
 - `respell(word, lang)` gives a pronunciation respelling in Portuguese letters, for G2P input, for example `password` → `passuôrde`. A respelling is not a spelling.
 
