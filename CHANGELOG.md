@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1a1](https://github.com/TigreGotico/aportuguesador/tree/0.1.1a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.1.0a1...0.1.1a1)
+
+**Merged pull requests:**
+
+- fix: a name after a title is kept in respell\_text [\#12](https://github.com/TigreGotico/aportuguesador/pull/12) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.0a1](https://github.com/TigreGotico/aportuguesador/tree/0.1.0a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.0.1a2...0.1.0a1)
