@@ -65,7 +65,14 @@ True
 
 ## A respelling from another variety
 
-A respelling states how a foreign word sounds, and most sources state it for one variety only. When no source gives a respelling for `lang`, `respell` gives the respelling of another variety, `pt-PT` first. The G2P engine of `lang` then reads it with the rules of `lang`. When a source of `lang` gives a different sound, the word has its own respelling for `lang`:
+A respelling states how a foreign word sounds, and most sources state it for one variety only. When the data has no respelling for `lang`, `respell` gives the respelling of another variety, `pt-PT` first. The G2P engine of `lang` then reads it with the rules of `lang`.
+
+A stand-in is an assumption, not a cited value. No source of `lang` confirms it. The data replaces the assumption only for the words that a source of `lang` contradicts:
+
+- When a source of `lang` gives a different sound, the word has its own respelling for `lang`.
+- When a source of `lang` gives a different sound and no respelling states it, the data has `null` for `lang`. `respell` then gives `None`, and the G2P engine reads the plain spelling.
+
+[Data and sources](data.md) lists the sources and the check.
 
 ```python
 >>> respell("byte", "pt-BR")       # Priberam, a pt-PT source
@@ -74,6 +81,14 @@ A respelling states how a foreign word sounds, and most sources state it for one
 'óbi'
 >>> respell("hobby", "pt-BR")      # en.wiktionary, Brazil /ˈʁɔ.bi/
 'róbi'
+>>> respell("jazz", "pt-PT")       # Priberam
+'jáze'
+>>> respell("jazz", "pt-BR") is None   # WikiPron, Brazil d͡ʒ ɛ s
+True
+>>> respell("Google", "pt-BR")     # en.wiktionary, Brazil /ˈɡu.ɡow/
+'gúgou'
+>>> respell("Google", "pt-PT") is None   # en.wiktionary, Portugal /ˈɡu.ɡɐl/
+True
 
 ```
 

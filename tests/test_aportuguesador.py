@@ -31,32 +31,46 @@ def test_priberam_respell_pt_pt(word, expected):
     assert respell(word, "pt-PT") == expected
 
 
-@pytest.mark.parametrize("word,expected", sorted(PRIBERAM.items()))
-def test_a_respelling_stands_in_for_a_variety_with_none(word, expected):
-    # No source gives a Brazilian respelling of these words.
-    assert "pt-BR" not in entries()[word]["respell"]
-    assert respell(word, "pt-BR") == expected
-
-
-# en.wiktionary, the first phonemic reading of each line; the file of each
-# word is enwiktionary_<word>_<revision>.html.
-WIKTIONARY_BR = {
-    "bacon": "bêicon",        # Brazil /ˈbej.kõ/
-    "boot": "bute",           # Brazil /ˈbu.t͡ʃi/
-    "browser": "bráuzer",     # Brazil /ˈbɾaw.zeʁ/
-    "desktop": "dèsquitópi",  # Brazil /ˌdɛs.kiˈtɔ.pi/
-    "driver": "dráiver",      # Brazil /ˈdɾaj.veʁ/
-    "hertz": "rérts",         # Brazil /ˈʁɛʁts/
-    "hobby": "róbi",          # Brazil /ˈʁɔ.bi/
-    "jeans": "dins",          # Brazil /ˈd͡ʒĩs/
-    "led": "lédi",            # Brazil /ˈlɛ.d͡ʒi/
-    "megabit": "mègabíte",    # Brazil /ˌmɛ.ɡaˈbi.t͡ʃi/
-    "offline": "òfiláine",    # Brazil /ˌɔ.fiˈlaj.ni/
-    "quilobyte": "quilobáite",  # Brazil /ˌki.loˈbaj.t͡ʃi/
-    "spa": "spá",             # Brazil /ˈspa/
-    "volt": "vôlti",          # Brazil /ˈvow.t͡ʃi/
+# Priberam orthoepy of words with no pt-BR value in the data.
+STAND_IN = {
+    "airbag": "erbegue", "byte": "báite", "cheesecake": "chisequêique", "kumquat": "cunquáte", "maillot": "màiô",
+    "password": "passuôrde", "poster": "pósstèr", "software": "softuére", "sweater": "suétèr",
 }
-# The six words with no Priberam orthoepy; the others keep the Priberam value.
+
+
+@pytest.mark.parametrize("word,expected", sorted(STAND_IN.items()))
+def test_a_respelling_stands_in_for_a_variety_with_none(word, expected):
+    assert "pt-BR" not in entries()[word]["respell"]
+    assert respell(word, "pt-BR") == respell(word, "pt-PT") == expected
+
+
+# en.wiktionary, a phonemic reading of the Brazil line of each entry; the file
+# of each word is enwiktionary_<word>_<revision>.html.
+WIKTIONARY_BR = {
+    "bacon": "bêicon",        # /ˈbej.kõ/
+    "bluetooth": "blutufe",   # /ˌbluˈtu.fi/
+    "boot": "bute",           # /ˈbu.t͡ʃi/
+    "browser": "bráuzer",     # /ˈbɾaw.zeʁ/
+    "desktop": "dèsquitópi",  # /ˌdɛs.kiˈtɔ.pi/
+    "driver": "dráiver",      # /ˈdɾaj.veʁ/
+    "google": "gúgou",        # /ˈɡu.ɡow/
+    "hall": "ról",            # /ˈʁɔw/
+    "hertz": "rérts",         # /ˈʁɛʁts/
+    "hobby": "róbi",          # /ˈʁɔ.bi/
+    "jeans": "dins",          # /ˈd͡ʒĩs/
+    "laser": "lêizer",        # /ˈlej.zeʁ/
+    "led": "lédi",            # /ˈlɛ.d͡ʒi/
+    "megabit": "mègabíte",    # /ˌmɛ.ɡaˈbi.t͡ʃi/
+    "offline": "òfiláine",    # /ˌɔ.fiˈlaj.ni/
+    "quilobyte": "quilobáite",  # /ˌki.loˈbaj.t͡ʃi/
+    "upgrade": "apigrêide",   # /a.piˈɡɾej.d͡ʒi/
+    "volt": "vôlti",          # /ˈvow.t͡ʃi/
+    "wi-fi": "waifái",        # /ˌwajˈfaj/
+    "windows": "uíndous",     # /uˈĩ.dows/
+    "youtube": "iutube",      # /iwˈtu.bi/
+}
+# The pt-PT value of words in wiktionary.json: Priberam where it has an orthoepy,
+# else the reading that the entry prints for Portugal, else none.
 WIKTIONARY_PT = {
     "boot": "bute",            # Portugal /ˈbu.tɨ/
     "hertz": "érts",           # Portugal /ˈɛɾt͡ʃ/
@@ -64,8 +78,10 @@ WIKTIONARY_PT = {
     "offline": "òfláine",      # Portugal /ˌɔfˈlaj.nɨ/
     "quilobyte": "quilòbáite",  # Portugal /ˌki.lɔˈbaj.tɨ/
     "volt": "vólt",            # Portugal /ˈvɔlt/
+    "youtube": "iutube",       # Portugal /iwˈtu.bɨ/
     "bacon": "béicòn", "browser": "bráuzèr", "desktop": "dèsquetóp", "driver": "dráivèr",
-    "hobby": "óbi", "jeans": "djínes", "megabit": "megabite", "spa": "sepá",
+    "hobby": "óbi", "jeans": "djínes", "megabit": "megabite", "laser": "lâizèr", "hall": "óle",
+    "bluetooth": "blutúte",
 }
 
 
@@ -79,21 +95,71 @@ def test_a_brazilian_respelling_leaves_the_pt_pt_value(word, expected):
     assert respell(word, "pt-PT") == expected
 
 
+# WikiPron Portuguese (Brazil), wikipron_por_latn_bz_broad.tsv: the reading beside each word.
+WIKIPRON_BR = {
+    "boom": "búm",        # b ũ
+    "hit": "ríte",        # ʁ i t͡ʃ i
+    "hype": "ráipe",      # ʁ a j p i
+    "ranking": "rânquim",  # ʁ ɐ̃ k ĩ
+    "thriller": "tríler",  # t ɾ i l e ʁ
+    "zoom": "zúm",        # z ũ
+}
+
+
+@pytest.mark.parametrize("word,expected", sorted(WIKIPRON_BR.items()))
+def test_wikipron_respell_pt_br(word, expected):
+    assert respell(word, "pt-BR") == expected
+    assert respell(word, "pt-PT") == entries()[word]["respell"]["pt-PT"] != expected
+
+
+def test_each_priberam_word_has_one_pt_br_state():
+    priberam = json.loads((DATA / "priberam.json").read_text(encoding="utf-8"))
+    states = [entries()[word]["respell"] for word in priberam]
+    assert sum(1 for r in states if r.get("pt-BR")) == 82
+    assert sum(1 for r in states if "pt-BR" in r and r["pt-BR"] is None) == 20
+    assert sum(1 for r in states if "pt-BR" not in r) == 206
+
+
+def test_a_null_stops_the_stand_in():
+    # jazz: WikiPron Brazil d͡ʒ ɛ s; Priberam |jáze|. Google: the entry prints Portugal /ˈɡu.ɡɐl/.
+    assert entries()["jazz"]["respell"] == {"pt-PT": "jáze", "pt-BR": None}
+    assert respell("jazz", "pt-BR") is None and respell("jazz", "pt-PT") == "jáze"
+    assert entries()["google"]["respell"] == {"pt-BR": "gúgou", "pt-PT": None}
+    assert respell("google", "pt-PT") is None
+    assert respell_text("O Google toca jazz.", "pt-BR") == "O Gúgou toca jazz."
+    assert respell_text("O Google toca jazz.", "pt-PT") == "O Google toca jáze."
+
+
 def test_each_wiktionary_source_quotes_the_reading_of_each_variety_it_fills():
     data = json.loads((DATA / "wiktionary.json").read_text(encoding="utf-8"))
-    assert sorted(data) == sorted(WIKTIONARY_BR)
+    assert set(WIKTIONARY_BR) <= set(data)
     for word, entry in data.items():
         source, = entry["source"]
         assert re.fullmatch(
-            rf"en\.wiktionary, '{word}', revision (\d+): Brazil /[^/]+/(, Portugal /[^/]+/)? "
-            rf"\(enwiktionary_{word}_\1\.html\)", source), source
+            rf"en\.wiktionary, '[^']+', revision (\d+): Brazil /[^/]+/(, Portugal /[^/]+/)? "
+            rf"\(enwiktionary_{re.escape(word)}_\1\.html\)", source), source
+        assert re.search(r"'([^']+)'", source).group(1).casefold() == word
+        assert entry["respell"]["pt-BR"]
         assert ("Portugal" in source) == ("pt-PT" in entry["respell"]), word
+
+
+def test_each_wikipron_source_quotes_a_reading_and_fills_only_pt_br():
+    data = json.loads((DATA / "wikipron.json").read_text(encoding="utf-8"))
+    priberam = json.loads((DATA / "priberam.json").read_text(encoding="utf-8"))
+    for word, entry in data.items():
+        source, = entry["source"]
+        assert re.fullmatch(
+            rf"WikiPron, Portuguese \(Brazil\) broad list, '{re.escape(word)}': \S+( \S+)* "
+            rf"\(wikipron_por_latn_bz_broad\.tsv\)", source), source
+        assert list(entry["respell"]) == ["pt-BR"] and word in priberam
+        assert entry["respell"]["pt-BR"] != priberam[word]["respell"]["pt-PT"]
 
 
 def test_the_plural_of_a_stand_in_respelling_and_the_text_function():
     assert respell("bytes", "pt-BR") == "báites"
     assert respell("volts", "pt-BR") == "vôltis"
     assert respell_text("Um disco de 2 terabytes e 60 hertz.", "pt-BR") == "Um disco de 2 tèrabáites e 60 rérts."
+    assert respell_text("O Wi-Fi e o Bluetooth do Windows.", "pt-BR") == "O Waifái e o Blutufe do Uíndous."
     assert respell("zzyzx", "pt-BR") is None
 
 
@@ -133,7 +199,7 @@ def test_respell_text_replaces_only_known_words():
 def test_every_entry_names_a_saved_file():
     for word, entry in entries().items():
         for source in entry["source"]:
-            assert re.search(r"\([\w.-]+\.(html|pdf)\)$", source), (word, source)
+            assert re.search(r"\([\w.-]+\.(html|pdf|tsv)\)$", source), (word, source)
 
 
 def test_respell_text_keeps_initial_capital():
@@ -150,7 +216,7 @@ def test_every_data_file_is_merged():
 @pytest.mark.parametrize("name,words", [
     # Rows of the collected TSVs: 1381 Portal rows give 1323 headwords (homographs
     # share a key); 40 pairs give 26 words; 11 existing + 297 more Priberam words.
-    ("portal", 1323), ("adapted", 26), ("aulete", 1), ("priberam", 308), ("wiktionary", 14),
+    ("portal", 1323), ("adapted", 26), ("aulete", 1), ("priberam", 308), ("wikipron", 80), ("wiktionary", 40),
     # Printed pp. 128-134 of Parreira's list; Espindola's adapted verbs and nouns.
     ("parreira1969", 144), ("espindola2014", 11)])
 def test_entry_counts(name, words):

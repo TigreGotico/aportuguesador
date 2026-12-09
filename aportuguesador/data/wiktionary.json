@@ -7,6 +7,22 @@
       "en.wiktionary, 'bacon', revision 95864611: Brazil /ˈbej.kõ/ (enwiktionary_bacon_95864611.html)"
     ]
   },
+  "blitz": {
+    "respell": {
+      "pt-BR": "blits"
+    },
+    "source": [
+      "en.wiktionary, 'blitz', revision 96015671: Brazil /ˈblits/ (enwiktionary_blitz_96015671.html)"
+    ]
+  },
+  "bluetooth": {
+    "respell": {
+      "pt-BR": "blutufe"
+    },
+    "source": [
+      "en.wiktionary, 'Bluetooth', revision 96088482: Brazil /ˌbluˈtu.fi/ (enwiktionary_bluetooth_96088482.html)"
+    ]
+  },
   "boot": {
     "respell": {
       "pt-BR": "bute",
@@ -24,6 +40,14 @@
       "en.wiktionary, 'browser', revision 93541163: Brazil /ˈbɾaw.zeʁ/ (enwiktionary_browser_93541163.html)"
     ]
   },
+  "close": {
+    "respell": {
+      "pt-BR": "clôze"
+    },
+    "source": [
+      "en.wiktionary, 'close', revision 96188300: Brazil /ˈklo.zi/ (enwiktionary_close_96188300.html)"
+    ]
+  },
   "desktop": {
     "respell": {
       "pt-BR": "dèsquitópi"
@@ -38,6 +62,41 @@
     },
     "source": [
       "en.wiktionary, 'driver', revision 94553557: Brazil /ˈdɾaj.veʁ/ (enwiktionary_driver_94553557.html)"
+    ]
+  },
+  "e-mail": {
+    "respell": {
+      "pt-BR": "imeio",
+      "pt-PT": null
+    },
+    "source": [
+      "en.wiktionary, 'e-mail', revision 96183445: Brazil /iˈmej.u/, Portugal /ˌiˈmɐj.lɨ/ (enwiktionary_e-mail_96183445.html)"
+    ]
+  },
+  "facebook": {
+    "respell": {
+      "pt-BR": "feicibúqui",
+      "pt-PT": null
+    },
+    "source": [
+      "en.wiktionary, 'Facebook', revision 95512217: Brazil /ˌfej.siˈbu.ki/, Portugal /ˌfɐj.sɨˈbu.kɨ/ (enwiktionary_facebook_95512217.html)"
+    ]
+  },
+  "google": {
+    "respell": {
+      "pt-BR": "gúgou",
+      "pt-PT": null
+    },
+    "source": [
+      "en.wiktionary, 'Google', revision 95825047: Brazil /ˈɡu.ɡow/, Portugal /ˈɡu.ɡɐl/ (enwiktionary_google_95825047.html)"
+    ]
+  },
+  "hall": {
+    "respell": {
+      "pt-BR": "ról"
+    },
+    "source": [
+      "en.wiktionary, 'hall', revision 96126735: Brazil /ˈʁɔw/ (enwiktionary_hall_96126735.html)"
     ]
   },
   "hertz": {
@@ -57,12 +116,45 @@
       "en.wiktionary, 'hobby', revision 96174273: Brazil /ˈʁɔ.bi/ (enwiktionary_hobby_96174273.html)"
     ]
   },
+  "influencer": {
+    "respell": {
+      "pt-BR": "influêncer"
+    },
+    "source": [
+      "en.wiktionary, 'influencer', revision 95851464: Brazil /ĩ.fluˈẽ.seʁ/ (enwiktionary_influencer_95851464.html)"
+    ]
+  },
+  "instagram": {
+    "respell": {
+      "pt-BR": "instagrã",
+      "pt-PT": null
+    },
+    "source": [
+      "en.wiktionary, 'Instagram', revision 95829817: Brazil /ĩs.taˈɡɾɐ̃/, Portugal /ĩʃ.tɐˈɡɾɐ.mɨ/ (enwiktionary_instagram_95829817.html)"
+    ]
+  },
   "jeans": {
     "respell": {
       "pt-BR": "dins"
     },
     "source": [
       "en.wiktionary, 'jeans', revision 95667905: Brazil /ˈd͡ʒĩs/ (enwiktionary_jeans_95667905.html)"
+    ]
+  },
+  "jingle": {
+    "respell": {
+      "pt-BR": "díngol"
+    },
+    "source": [
+      "en.wiktionary, 'jingle', revision 96205547: Brazil /ˈd͡ʒĩ.ɡow/ (enwiktionary_jingle_96205547.html)"
+    ]
+  },
+  "laser": {
+    "respell": {
+      "pt-BR": "lêizer"
+    },
+    "source": [
+      "en.wiktionary, 'laser', revision 95818350: Brazil /ˈlej.zeʁ/ (enwiktionary_laser_95818350.html)"
     ]
   },
   "led": {
@@ -74,12 +166,37 @@
       "en.wiktionary, 'led', revision 93469688: Brazil /ˈlɛ.d͡ʒi/, Portugal /ˈlɛd/ (enwiktionary_led_93469688.html)"
     ]
   },
+  "linux": {
+    "respell": {
+      "pt-BR": "línucs",
+      "pt-PT": null
+    },
+    "source": [
+      "en.wiktionary, 'Linux', revision 92416355: Brazil /ˈlĩ.nuks/, Portugal /ˈli.nuks/ (enwiktionary_linux_92416355.html)"
+    ]
+  },
   "megabit": {
     "respell": {
       "pt-BR": "mègabíte"
     },
     "source": [
       "en.wiktionary, 'megabit', revision 95586985: Brazil /ˌmɛ.ɡaˈbi.t͡ʃi/ (enwiktionary_megabit_95586985.html)"
+    ]
+  },
+  "microchip": {
+    "respell": {
+      "pt-BR": "microchípi"
+    },
+    "source": [
+      "en.wiktionary, 'microchip', revision 94562321: Brazil /mi.kɾoˈʃi.pi/ (enwiktionary_microchip_94562321.html)"
+    ]
+  },
+  "modem": {
+    "respell": {
+      "pt-BR": "môdem"
+    },
+    "source": [
+      "en.wiktionary, 'modem', revision 95868815: Brazil /ˈmo.dẽj̃/ (enwiktionary_modem_95868815.html)"
     ]
   },
   "offline": {
@@ -91,6 +208,14 @@
       "en.wiktionary, 'offline', revision 95553349: Brazil /ˌɔ.fiˈlaj.ni/, Portugal /ˌɔfˈlaj.nɨ/ (enwiktionary_offline_95553349.html)"
     ]
   },
+  "paper": {
+    "respell": {
+      "pt-BR": "pêiper"
+    },
+    "source": [
+      "en.wiktionary, 'paper', revision 96209119: Brazil /ˈpej.peʁ/ (enwiktionary_paper_96209119.html)"
+    ]
+  },
   "quilobyte": {
     "respell": {
       "pt-BR": "quilobáite",
@@ -100,12 +225,60 @@
       "en.wiktionary, 'quilobyte', revision 91232374: Brazil /ˌki.loˈbaj.t͡ʃi/, Portugal /ˌki.lɔˈbaj.tɨ/ (enwiktionary_quilobyte_91232374.html)"
     ]
   },
-  "spa": {
+  "quiz": {
     "respell": {
-      "pt-BR": "spá"
+      "pt-BR": "qüis"
     },
     "source": [
-      "en.wiktionary, 'spa', revision 95980710: Brazil /ˈspa/ (enwiktionary_spa_95980710.html)"
+      "en.wiktionary, 'quiz', revision 95643970: Brazil /ˈkwis/ (enwiktionary_quiz_95643970.html)"
+    ]
+  },
+  "reset": {
+    "respell": {
+      "pt-BR": "rezéte"
+    },
+    "source": [
+      "en.wiktionary, 'reset', revision 95720977: Brazil /ʁeˈzɛ.t(ʃ)(i)/ (enwiktionary_reset_95720977.html)"
+    ]
+  },
+  "skin": {
+    "respell": {
+      "pt-BR": "isquim"
+    },
+    "source": [
+      "en.wiktionary, 'skin', revision 96174742: Brazil /isˈkĩ/ (enwiktionary_skin_96174742.html)"
+    ]
+  },
+  "toner": {
+    "respell": {
+      "pt-BR": "tôner"
+    },
+    "source": [
+      "en.wiktionary, 'toner', revision 95572722: Brazil /ˈtõ.neʁ/ (enwiktionary_toner_95572722.html)"
+    ]
+  },
+  "touch": {
+    "respell": {
+      "pt-BR": "tâti"
+    },
+    "source": [
+      "en.wiktionary, 'touch', revision 95937508: Brazil /ˈtɐ.t͡ʃi/ (enwiktionary_touch_95937508.html)"
+    ]
+  },
+  "trailer": {
+    "respell": {
+      "pt-BR": "trêiler"
+    },
+    "source": [
+      "en.wiktionary, 'trailer', revision 95856266: Brazil /ˈtɾej.leʁ/ (enwiktionary_trailer_95856266.html)"
+    ]
+  },
+  "upgrade": {
+    "respell": {
+      "pt-BR": "apigrêide"
+    },
+    "source": [
+      "en.wiktionary, 'upgrade', revision 95574454: Brazil /a.piˈɡɾej.d͡ʒi/ (enwiktionary_upgrade_95574454.html)"
     ]
   },
   "volt": {
@@ -115,6 +288,50 @@
     },
     "source": [
       "en.wiktionary, 'volt', revision 95964438: Brazil /ˈvow.t͡ʃi/, Portugal /ˈvɔlt/ (enwiktionary_volt_95964438.html)"
+    ]
+  },
+  "webcam": {
+    "respell": {
+      "pt-BR": "webicã"
+    },
+    "source": [
+      "en.wiktionary, 'webcam', revision 94577727: Brazil /we.biˈkɐ̃/ (enwiktionary_webcam_94577727.html)"
+    ]
+  },
+  "whatsapp": {
+    "respell": {
+      "pt-BR": "uatizápi",
+      "pt-PT": null
+    },
+    "source": [
+      "en.wiktionary, 'WhatsApp', revision 95854070: Brazil /u.a.t͡ʃiˈza.pi/, Portugal /wɐtˈsap/ (enwiktionary_whatsapp_95854070.html)"
+    ]
+  },
+  "wi-fi": {
+    "respell": {
+      "pt-BR": "waifái",
+      "pt-PT": "waifái"
+    },
+    "source": [
+      "en.wiktionary, 'wi-fi', revision 91229115: Brazil /ˌwajˈfaj/, Portugal /ˌwajˈfaj/ (enwiktionary_wi-fi_91229115.html)"
+    ]
+  },
+  "windows": {
+    "respell": {
+      "pt-BR": "uíndous",
+      "pt-PT": null
+    },
+    "source": [
+      "en.wiktionary, 'Windows', revision 95919905: Brazil /uˈĩ.dows/, Portugal /ˈwĩ.do(w)ʃ/ (enwiktionary_windows_95919905.html)"
+    ]
+  },
+  "youtube": {
+    "respell": {
+      "pt-BR": "iutube",
+      "pt-PT": "iutube"
+    },
+    "source": [
+      "en.wiktionary, 'YouTube', revision 96200407: Brazil /iwˈtu.bi/, Portugal /iwˈtu.bɨ/ (enwiktionary_youtube_96200407.html)"
     ]
   }
 }

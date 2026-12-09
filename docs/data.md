@@ -30,13 +30,13 @@ The fields are:
 - `origin` and `domain`: the language of origin and the subject domain, from the Portal only.
 - `source`: a list. Each item names the saved page in the papers library, `~/Vault/TigreGotico/Papers/Languages/Portuguese/Orthography and Dictionaries/`.
 
-All fields except `source` are optional. `entries()` merges the files in the order of `SOURCES`: `portal`, `adapted`, `aulete`, `priberam`, `wiktionary`, `parreira1969`, `espindola2014`. When two sources give different forms for one word and lang, the list keeps each form, in that order.
+All fields except `source` are optional. `entries()` merges the files in the order of `SOURCES`: `portal`, `adapted`, `aulete`, `priberam`, `wikipron`, `wiktionary`, `parreira1969`, `espindola2014`. When two sources give different forms for one word and lang, the list keeps each form, in that order.
 
 ## Sources
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/words-per-source-dark.svg">
-  <img alt="Words per data file: portal.json 1323, priberam.json 308, parreira1969.json 144, adapted.json 26, wiktionary.json 14, espindola2014.json 11, aulete.json 1." src="img/words-per-source.svg">
+  <img alt="Words per data file: portal.json 1323, priberam.json 308, parreira1969.json 144, wikipron.json 80, wiktionary.json 40, adapted.json 26, espindola2014.json 11, aulete.json 1." src="img/words-per-source.svg">
 </picture>
 
 `img/plot_sources.py` makes this figure from `aportuguesador/data/*.json`. Every value is cited from a saved page. No native speaker has checked the data.
@@ -49,7 +49,8 @@ All fields except `source` are optional. `entries()` merges the files in the ord
 | `parreira1969.json` | Parreira 1969, list of English loans in the Portuguese of California emigrants (Boletim do Instituto Histórico da Ilha Terceira XXIX-XXXIII, printed pp. 128-134) | 144 | 146 spellings, 137 equivalents, tag `pt-US-x-calif` |
 | `espindola2014.json` | Espíndola 2014, MA thesis, University of Brasília, Brazilian emigrants in Framingham, Massachusetts | 11 | 13 spellings, 8 equivalents, tag `pt-US-x-mineiro` |
 | `priberam.json` | Dicionário Priberam da Língua Portuguesa, the orthoepy between vertical bars | 308 | 308 respellings |
-| `wiktionary.json` | English Wiktionary, the Portuguese pronunciation section of the entry | 14 | 20 respellings: 14 `pt-BR`, 6 `pt-PT` |
+| `wikipron.json` | WikiPron, the list of Portuguese (Brazil) broad transcriptions | 80 | 60 `pt-BR` respellings, 20 `pt-BR` `null` |
+| `wiktionary.json` | English Wiktionary, the Portuguese pronunciation section of the entry | 40 | 48 respellings: 40 `pt-BR`, 8 `pt-PT`; 7 `pt-PT` `null` |
 
 ### Portal da Língua Portuguesa
 
@@ -67,9 +68,29 @@ Priberam gives no variety label for its orthoepy. Priberam is a dictionary of th
 
 ### English Wiktionary
 
-A Wiktionary entry prints IPA for each variety, not a respelling. The package writes a respelling in Portuguese letters for the first phonemic reading that the entry prints for Brazil. The `pt-BR` rules of `orthography2ipa` read that respelling as the printed reading, without the syllable dots and the secondary stress, and with [ɾ] for a final /ʁ/. The `source` item quotes the reading and names the revision of the entry.
+A Wiktionary entry prints IPA for each variety, not a respelling. The package writes a respelling in Portuguese letters for a phonemic reading that the entry prints for Brazil. The `pt-BR` rules of `orthography2ipa` read that respelling as the printed reading, without the syllable dots and the secondary stress, and with [ɾ] for a /ʁ/ that ends a syllable. The `source` item quotes the reading and names the revision of the entry.
 
-A word gets a `pt-BR` respelling from this source when Priberam gives none, or when the `pt-BR` rules read the Priberam respelling in a way that is not the reading the entry prints for Brazil. For example, Priberam gives |óbi| for `hobby`, and the entry prints Brazil /ˈʁɔ.bi/, so the `pt-BR` respelling is `róbi`. A word with no Priberam orthoepy also gets a `pt-PT` respelling, from the reading that the entry prints for Portugal.
+A word is in this file only when a person typed the reading of the entry. An entry with a bare `{{pt-IPA}}` template makes its reading from the letters of the word, and that reading is no evidence.
+
+A word gets a `pt-BR` respelling from this source when Priberam gives none, or when the `pt-BR` rules read the Priberam respelling in a way that is not the reading the entry prints for Brazil. For example, Priberam gives |óbi| for `hobby`, and the entry prints Brazil /ˈʁɔ.bi/, so the `pt-BR` respelling is `róbi`.
+
+A word with no Priberam orthoepy also gets a `pt-PT` value, from the reading that the entry prints for Portugal. The value is the `pt-BR` respelling or another respelling when the `pt-PT` rules read it as the printed reading. If not, the value is `null`, so the `pt-BR` respelling does not stand in. For example, the entry for `Google` prints Portugal /ˈɡu.ɡɐl/, and the `pt-BR` respelling `gúgou` does not give that sound.
+
+### WikiPron
+
+WikiPron is a list of the readings in Wiktionary entries. `wikipron_por_latn_bz_broad.tsv` is its list for Brazil. `scripts/wikipron_respell.py` uses it to check each Priberam respelling as a `pt-BR` stand-in. The `pt-BR` rules read the respelling, and the script compares the segments with each reading that the list gives the word. Stress marks and syllable dots are not part of the comparison.
+
+| Result of the check | Words | `pt-BR` value |
+|---|---|---|
+| The list has no reading of the word | 64 | none: the Priberam respelling stands in, with no Brazilian source |
+| The rules read the Priberam respelling as a reading of the list | 87 | none: the Priberam respelling stands in |
+| Another respelling gives a reading of the list | 60 | that respelling |
+| No respelling gives a reading of the list, and the rules read the plain spelling at least as near to it | 20 | `null` |
+| No respelling gives a reading of the list, and the Priberam respelling is nearer to it than the plain spelling | 49 | none: the Priberam respelling stands in |
+
+The script makes a respelling from the Priberam one with a fixed list of edits. Examples: `èr` to `er` (`blóguèr` to `blóguer`), a final `ing` to `im` (`rânquing` to `rânquim`), `is` before an initial `s` and a consonant (`slôgan` to `islôgan`), and `r` for an initial `h` that Brazil pronounces (`íte` to `ríte` for `hit`). The distance is the edit distance between the segment strings. The `source` item quotes the reading of the list.
+
+The script does not check a word of `wiktionary.json`, a word with `also_native`, or a word whose Wiktionary entry has no typed reading. The 280 words of the table are the remaining Priberam respellings. For 113 words (64 and 49), the stand-in has no confirmation from a Brazilian source.
 
 ### Emigrant communities
 

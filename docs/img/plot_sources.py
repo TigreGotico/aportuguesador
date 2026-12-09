@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from plot_style import save
 
 DATA = Path(__file__).parents[2] / "aportuguesador" / "data"
-ORDER = ("portal", "priberam", "parreira1969", "adapted", "wiktionary", "espindola2014", "aulete")
+ORDER = ("portal", "priberam", "parreira1969", "wikipron", "wiktionary", "adapted", "espindola2014", "aulete")
 
 
 def read():
