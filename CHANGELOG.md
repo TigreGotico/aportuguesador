@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0a1](https://github.com/TigreGotico/aportuguesador/tree/0.3.0a1) (2026-12-09)
+
+[Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.2.0a1...0.3.0a1)
+
+**Merged pull requests:**
+
+- feat: pt-BR respellings for 16 product loanwords [\#20](https://github.com/TigreGotico/aportuguesador/pull/20) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.2.0a1](https://github.com/TigreGotico/aportuguesador/tree/0.2.0a1) (2026-12-09)
 
 [Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.1.4a2...0.2.0a1)
