@@ -126,12 +126,15 @@ def test_a_null_stops_the_stand_in():
     assert respell("jazz", "pt-BR") is None and respell("jazz", "pt-PT") == "jáze"
     assert entries()["google"]["respell"] == {"pt-BR": "gúgou", "pt-PT": None}
     assert respell("google", "pt-PT") is None
+    # webcam: the entry prints a reading for Brazil only, and Priberam has no orthoepy
+    assert entries()["webcam"]["respell"] == {"pt-BR": "webicã", "pt-PT": None}
     assert respell_text("O Google toca jazz.", "pt-BR") == "O Gúgou toca jazz."
     assert respell_text("O Google toca jazz.", "pt-PT") == "O Google toca jáze."
 
 
 def test_each_wiktionary_source_quotes_the_reading_of_each_variety_it_fills():
     data = json.loads((DATA / "wiktionary.json").read_text(encoding="utf-8"))
+    priberam = json.loads((DATA / "priberam.json").read_text(encoding="utf-8"))
     assert set(WIKTIONARY_BR) <= set(data)
     for word, entry in data.items():
         source, = entry["source"]
@@ -140,7 +143,12 @@ def test_each_wiktionary_source_quotes_the_reading_of_each_variety_it_fills():
             rf"\(enwiktionary_{re.escape(word)}_\1\.html\)", source), source
         assert re.search(r"'([^']+)'", source).group(1).casefold() == word
         assert entry["respell"]["pt-BR"]
-        assert ("Portugal" in source) == ("pt-PT" in entry["respell"]), word
+        if "Portugal" in source:
+            assert "pt-PT" in entry["respell"], word
+        else:
+            # no reading for Portugal: Priberam decides, or the pt-BR respelling does not stand in
+            assert entry["respell"].get("pt-PT", "priberam") in ("priberam", None), word
+            assert ("pt-PT" in entry["respell"]) != (word in priberam), word
 
 
 def test_each_wikipron_source_quotes_a_reading_and_fills_only_pt_br():

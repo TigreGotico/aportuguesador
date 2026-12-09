@@ -50,7 +50,7 @@ All fields except `source` are optional. `entries()` merges the files in the ord
 | `espindola2014.json` | Espíndola 2014, MA thesis, University of Brasília, Brazilian emigrants in Framingham, Massachusetts | 11 | 13 spellings, 8 equivalents, tag `pt-US-x-mineiro` |
 | `priberam.json` | Dicionário Priberam da Língua Portuguesa, the orthoepy between vertical bars | 308 | 308 respellings |
 | `wikipron.json` | WikiPron, the list of Portuguese (Brazil) broad transcriptions | 80 | 60 `pt-BR` respellings, 20 `pt-BR` `null` |
-| `wiktionary.json` | English Wiktionary, the Portuguese pronunciation section of the entry | 40 | 48 respellings: 40 `pt-BR`, 8 `pt-PT`; 7 `pt-PT` `null` |
+| `wiktionary.json` | English Wiktionary, the Portuguese pronunciation section of the entry | 40 | 48 respellings: 40 `pt-BR`, 8 `pt-PT`; 10 `pt-PT` `null` |
 
 ### Portal da Língua Portuguesa
 
@@ -74,7 +74,7 @@ A word is in this file only when a person typed the reading of the entry. An ent
 
 A word gets a `pt-BR` respelling from this source when Priberam gives none, or when the `pt-BR` rules read the Priberam respelling in a way that is not the reading the entry prints for Brazil. For example, Priberam gives |óbi| for `hobby`, and the entry prints Brazil /ˈʁɔ.bi/, so the `pt-BR` respelling is `róbi`.
 
-A word with no Priberam orthoepy also gets a `pt-PT` value, from the reading that the entry prints for Portugal. The value is the `pt-BR` respelling or another respelling when the `pt-PT` rules read it as the printed reading. If not, the value is `null`, so the `pt-BR` respelling does not stand in. For example, the entry for `Google` prints Portugal /ˈɡu.ɡɐl/, and the `pt-BR` respelling `gúgou` does not give that sound.
+A word with no Priberam orthoepy also gets a `pt-PT` value. The value is the `pt-BR` respelling or another respelling when the `pt-PT` rules read it as the reading that the entry prints for Portugal. If they do not, or the entry prints no reading for Portugal, the value is `null`, so the `pt-BR` respelling does not stand in. For example, the entry for `Google` prints Portugal /ˈɡu.ɡɐl/, and the `pt-BR` respelling `gúgou` does not give that sound.
 
 ### WikiPron
 

@@ -235,7 +235,8 @@
   },
   "reset": {
     "respell": {
-      "pt-BR": "rezéte"
+      "pt-BR": "rezéte",
+      "pt-PT": null
     },
     "source": [
       "en.wiktionary, 'reset', revision 95720977: Brazil /ʁeˈzɛ.t(ʃ)(i)/ (enwiktionary_reset_95720977.html)"
@@ -259,7 +260,8 @@
   },
   "touch": {
     "respell": {
-      "pt-BR": "tâti"
+      "pt-BR": "tâti",
+      "pt-PT": null
     },
     "source": [
       "en.wiktionary, 'touch', revision 95937508: Brazil /ˈtɐ.t͡ʃi/ (enwiktionary_touch_95937508.html)"
@@ -292,7 +294,8 @@
   },
   "webcam": {
     "respell": {
-      "pt-BR": "webicã"
+      "pt-BR": "webicã",
+      "pt-PT": null
     },
     "source": [
       "en.wiktionary, 'webcam', revision 94577727: Brazil /we.biˈkɐ̃/ (enwiktionary_webcam_94577727.html)"
