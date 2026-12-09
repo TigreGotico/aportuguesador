@@ -31,9 +31,70 @@ def test_priberam_respell_pt_pt(word, expected):
     assert respell(word, "pt-PT") == expected
 
 
-@pytest.mark.parametrize("word", sorted(PRIBERAM))
-def test_priberam_gives_no_pt_br_respelling(word):
-    assert respell(word, "pt-BR") is None
+@pytest.mark.parametrize("word,expected", sorted(PRIBERAM.items()))
+def test_a_respelling_stands_in_for_a_variety_with_none(word, expected):
+    # No source gives a Brazilian respelling of these words.
+    assert "pt-BR" not in entries()[word]["respell"]
+    assert respell(word, "pt-BR") == expected
+
+
+# en.wiktionary, the first phonemic reading of each line; the file of each
+# word is enwiktionary_<word>_<revision>.html.
+WIKTIONARY_BR = {
+    "bacon": "bêicon",        # Brazil /ˈbej.kõ/
+    "boot": "bute",           # Brazil /ˈbu.t͡ʃi/
+    "browser": "bráuzer",     # Brazil /ˈbɾaw.zeʁ/
+    "desktop": "dèsquitópi",  # Brazil /ˌdɛs.kiˈtɔ.pi/
+    "driver": "dráiver",      # Brazil /ˈdɾaj.veʁ/
+    "hertz": "rérts",         # Brazil /ˈʁɛʁts/
+    "hobby": "róbi",          # Brazil /ˈʁɔ.bi/
+    "jeans": "dins",          # Brazil /ˈd͡ʒĩs/
+    "led": "lédi",            # Brazil /ˈlɛ.d͡ʒi/
+    "megabit": "mègabíte",    # Brazil /ˌmɛ.ɡaˈbi.t͡ʃi/
+    "offline": "òfiláine",    # Brazil /ˌɔ.fiˈlaj.ni/
+    "quilobyte": "quilobáite",  # Brazil /ˌki.loˈbaj.t͡ʃi/
+    "spa": "spá",             # Brazil /ˈspa/
+    "volt": "vôlti",          # Brazil /ˈvow.t͡ʃi/
+}
+# The six words with no Priberam orthoepy; the others keep the Priberam value.
+WIKTIONARY_PT = {
+    "boot": "bute",            # Portugal /ˈbu.tɨ/
+    "hertz": "érts",           # Portugal /ˈɛɾt͡ʃ/
+    "led": "léd",              # Portugal /ˈlɛd/
+    "offline": "òfláine",      # Portugal /ˌɔfˈlaj.nɨ/
+    "quilobyte": "quilòbáite",  # Portugal /ˌki.lɔˈbaj.tɨ/
+    "volt": "vólt",            # Portugal /ˈvɔlt/
+    "bacon": "béicòn", "browser": "bráuzèr", "desktop": "dèsquetóp", "driver": "dráivèr",
+    "hobby": "óbi", "jeans": "djínes", "megabit": "megabite", "spa": "sepá",
+}
+
+
+@pytest.mark.parametrize("word,expected", sorted(WIKTIONARY_BR.items()))
+def test_wiktionary_respell_pt_br(word, expected):
+    assert respell(word, "pt-BR") == expected
+
+
+@pytest.mark.parametrize("word,expected", sorted(WIKTIONARY_PT.items()))
+def test_a_brazilian_respelling_leaves_the_pt_pt_value(word, expected):
+    assert respell(word, "pt-PT") == expected
+
+
+def test_each_wiktionary_source_quotes_the_reading_of_each_variety_it_fills():
+    data = json.loads((DATA / "wiktionary.json").read_text(encoding="utf-8"))
+    assert sorted(data) == sorted(WIKTIONARY_BR)
+    for word, entry in data.items():
+        source, = entry["source"]
+        assert re.fullmatch(
+            rf"en\.wiktionary, '{word}', revision (\d+): Brazil /[^/]+/(, Portugal /[^/]+/)? "
+            rf"\(enwiktionary_{word}_\1\.html\)", source), source
+        assert ("Portugal" in source) == ("pt-PT" in entry["respell"]), word
+
+
+def test_the_plural_of_a_stand_in_respelling_and_the_text_function():
+    assert respell("bytes", "pt-BR") == "báites"
+    assert respell("volts", "pt-BR") == "vôltis"
+    assert respell_text("Um disco de 2 terabytes e 60 hertz.", "pt-BR") == "Um disco de 2 tèrabáites e 60 rérts."
+    assert respell("zzyzx", "pt-BR") is None
 
 
 def test_maillot_spell():
@@ -89,7 +150,7 @@ def test_every_data_file_is_merged():
 @pytest.mark.parametrize("name,words", [
     # Rows of the collected TSVs: 1381 Portal rows give 1323 headwords (homographs
     # share a key); 40 pairs give 26 words; 11 existing + 297 more Priberam words.
-    ("portal", 1323), ("adapted", 26), ("aulete", 1), ("priberam", 308),
+    ("portal", 1323), ("adapted", 26), ("aulete", 1), ("priberam", 308), ("wiktionary", 14),
     # Printed pp. 128-134 of Parreira's list; Espindola's adapted verbs and nouns.
     ("parreira1969", 144), ("espindola2014", 11)])
 def test_entry_counts(name, words):

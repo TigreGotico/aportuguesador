@@ -55,11 +55,25 @@ An equivalent is a different word, not an adaptation. Thus `spell("airbag", "pt-
 
 ## No value
 
-A word without a source gives `None`. The package does not guess. A value for one variety is not used for the other variety:
+A word without a source gives `None`. The package does not guess. A spelling or an equivalent for one variety is not used for the other variety:
 
 ```python
->>> respell("password", "pt-BR") is None
+>>> spell("password", "pt-BR") is None
 True
+
+```
+
+## A respelling from another variety
+
+A respelling states how a foreign word sounds, and most sources state it for one variety only. When no source gives a respelling for `lang`, `respell` gives the respelling of another variety, `pt-PT` first. The G2P engine of `lang` then reads it with the rules of `lang`. When a source of `lang` gives a different sound, the word has its own respelling for `lang`:
+
+```python
+>>> respell("byte", "pt-BR")       # Priberam, a pt-PT source
+'báite'
+>>> respell("hobby", "pt-PT")      # Priberam
+'óbi'
+>>> respell("hobby", "pt-BR")      # en.wiktionary, Brazil /ˈʁɔ.bi/
+'róbi'
 
 ```
 

@@ -30,13 +30,13 @@ The fields are:
 - `origin` and `domain`: the language of origin and the subject domain, from the Portal only.
 - `source`: a list. Each item names the saved page in the papers library, `~/Vault/TigreGotico/Papers/Languages/Portuguese/Orthography and Dictionaries/`.
 
-All fields except `source` are optional. `entries()` merges the files in the order of `SOURCES`: `portal`, `adapted`, `aulete`, `priberam`, `parreira1969`, `espindola2014`. When two sources give different forms for one word and lang, the list keeps each form, in that order.
+All fields except `source` are optional. `entries()` merges the files in the order of `SOURCES`: `portal`, `adapted`, `aulete`, `priberam`, `wiktionary`, `parreira1969`, `espindola2014`. When two sources give different forms for one word and lang, the list keeps each form, in that order.
 
 ## Sources
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/words-per-source-dark.svg">
-  <img alt="Words per data file: portal.json 1323, priberam.json 308, parreira1969.json 144, adapted.json 26, espindola2014.json 11, aulete.json 1." src="img/words-per-source.svg">
+  <img alt="Words per data file: portal.json 1323, priberam.json 308, parreira1969.json 144, adapted.json 26, wiktionary.json 14, espindola2014.json 11, aulete.json 1." src="img/words-per-source.svg">
 </picture>
 
 `img/plot_sources.py` makes this figure from `aportuguesador/data/*.json`. Every value is cited from a saved page. No native speaker has checked the data.
@@ -49,6 +49,7 @@ All fields except `source` are optional. `entries()` merges the files in the ord
 | `parreira1969.json` | Parreira 1969, list of English loans in the Portuguese of California emigrants (Boletim do Instituto Histórico da Ilha Terceira XXIX-XXXIII, printed pp. 128-134) | 144 | 146 spellings, 137 equivalents, tag `pt-US-x-calif` |
 | `espindola2014.json` | Espíndola 2014, MA thesis, University of Brasília, Brazilian emigrants in Framingham, Massachusetts | 11 | 13 spellings, 8 equivalents, tag `pt-US-x-mineiro` |
 | `priberam.json` | Dicionário Priberam da Língua Portuguesa, the orthoepy between vertical bars | 308 | 308 respellings |
+| `wiktionary.json` | English Wiktionary, the Portuguese pronunciation section of the entry | 14 | 20 respellings: 14 `pt-BR`, 6 `pt-PT` |
 
 ### Portal da Língua Portuguesa
 
@@ -63,6 +64,12 @@ Each item of `source` in `adapted.json` names the article and its author, the no
 ### Priberam and Caldas Aulete
 
 Priberam gives no variety label for its orthoepy. Priberam is a dictionary of the European norm, and it labels the Brazilian items. Thus the package files its unlabelled respellings under `pt-PT`. Caldas Aulete is a Brazilian dictionary, and its page for `maillot` says «pal. francesa aportuguesada em maiô». That value is the `pt-BR` spelling. For `pt-PT`, the two sources do not agree. The Portal gives `maiô` as the adaptation of `maillot`, so the package gives `maiô` as the `pt-PT` spelling. Priberam labels the swimsuit sense of `maiô` «[Brasil]», with «Equivalente no português de Portugal: fato de banho».
+
+### English Wiktionary
+
+A Wiktionary entry prints IPA for each variety, not a respelling. The package writes a respelling in Portuguese letters for the first phonemic reading that the entry prints for Brazil. The `pt-BR` rules of `orthography2ipa` read that respelling as the printed reading, without the syllable dots and the secondary stress, and with [ɾ] for a final /ʁ/. The `source` item quotes the reading and names the revision of the entry.
+
+A word gets a `pt-BR` respelling from this source when Priberam gives none, or when the `pt-BR` rules read the Priberam respelling in a way that is not the reading the entry prints for Brazil. For example, Priberam gives |óbi| for `hobby`, and the entry prints Brazil /ˈʁɔ.bi/, so the `pt-BR` respelling is `róbi`. A word with no Priberam orthoepy also gets a `pt-PT` respelling, from the reading that the entry prints for Portugal.
 
 ### Emigrant communities
 
