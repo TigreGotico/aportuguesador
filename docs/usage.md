@@ -67,10 +67,12 @@ True
 
 A respelling states how a foreign word sounds, and most sources state it for one variety only. When the data has no respelling for `lang`, `respell` gives the respelling of another variety, `pt-PT` first. The G2P engine of `lang` then reads it with the rules of `lang`.
 
-A stand-in is an assumption, not a cited value. No source of `lang` confirms it. The data replaces the assumption only for the words that a source of `lang` contradicts:
+A stand-in is an assumption, not a cited value. The data replaces the assumption for these words only:
 
-- When a source of `lang` gives a different sound, the word has its own respelling for `lang`.
-- When a source of `lang` gives a different sound and no respelling states it, the data has `null` for `lang`. `respell` then gives `None`, and the G2P engine reads the plain spelling.
+- When a source of `lang` gives a different sound and a respelling in the data states that sound, the word has its own respelling for `lang`.
+- When a source of `lang` gives a different sound, the data has no respelling for it, and the plain spelling reads at least as near to that sound as the stand-in, the data has `null` for `lang`. `respell` then gives `None`, and the G2P engine reads the plain spelling.
+
+A word keeps the stand-in when no source of `lang` has the word, and also when a source of `lang` gives a different sound but the stand-in reads nearer to that sound than the plain spelling.
 
 [Data and sources](data.md) lists the sources and the check.
 

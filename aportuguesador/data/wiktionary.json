@@ -1,4 +1,12 @@
 {
+  "antidumping": {
+    "respell": {
+      "pt-BR": "antidãpim"
+    },
+    "source": [
+      "en.wiktionary, 'antidumping', revision 94546126: Brazil /ˌɐ̃.t͡ʃiˈdɐ̃.pĩ/ (enwiktionary_antidumping_94546126.html)"
+    ]
+  },
   "bacon": {
     "respell": {
       "pt-BR": "bêicon"
@@ -99,6 +107,22 @@
       "en.wiktionary, 'hall', revision 96126735: Brazil /ˈʁɔw/ (enwiktionary_hall_96126735.html)"
     ]
   },
+  "halloween": {
+    "respell": {
+      "pt-BR": "ralouím"
+    },
+    "source": [
+      "en.wiktionary, 'Halloween', revision 95806410: Brazil /ˌʁa.lo(w)ˈĩ/ (enwiktionary_halloween_95806410.html)"
+    ]
+  },
+  "hardware": {
+    "respell": {
+      "pt-BR": "rárdwér"
+    },
+    "source": [
+      "en.wiktionary, 'hardware', revision 95539357: Brazil /ˈʁaʁ.dwɛʁ/ (enwiktionary_hardware_95539357.html)"
+    ]
+  },
   "hertz": {
     "respell": {
       "pt-BR": "rérts",
@@ -106,6 +130,14 @@
     },
     "source": [
       "en.wiktionary, 'hertz', revision 93382298: Brazil /ˈʁɛʁts/, Portugal /ˈɛɾt͡ʃ/ (enwiktionary_hertz_93382298.html)"
+    ]
+  },
+  "highlander": {
+    "respell": {
+      "pt-BR": "railânder"
+    },
+    "source": [
+      "en.wiktionary, 'highlander', revision 95814482: Brazil /ʁajˈlɐ̃.deʁ/ (enwiktionary_highlander_95814482.html)"
     ]
   },
   "hobby": {
@@ -214,6 +246,14 @@
     },
     "source": [
       "en.wiktionary, 'paper', revision 96209119: Brazil /ˈpej.peʁ/ (enwiktionary_paper_96209119.html)"
+    ]
+  },
+  "pickup": {
+    "respell": {
+      "pt-BR": "picape"
+    },
+    "source": [
+      "en.wiktionary, 'pick-up', revision 95556091: Brazil /piˈka.pi/ (enwiktionary_pickup_95556091.html)"
     ]
   },
   "quilobyte": {

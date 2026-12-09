@@ -4,7 +4,8 @@ Usage: python scripts/wikipron_respell.py wikipron_por_latn_bz_broad.tsv
 
 Needs orthography2ipa. For each Priberam respelling, the pt-BR rules read
 the respelling, and the script compares the segments with each reading
-that the WikiPron list for Brazil gives the word. A word whose segments
+that the WikiPron list for Brazil gives the word. The list has no stress
+marks, so the script does not compare the stress. A word whose segments
 differ gets a pt-BR value:
 
 - a respelling, made from the Priberam one by the edits of EDITS, that the
@@ -28,9 +29,9 @@ DATA = Path(__file__).resolve().parent.parent / "aportuguesador" / "data"
 SOURCE = "wikipron_por_latn_bz_broad.tsv"
 
 # The en.wiktionary entry, the origin of the WikiPron row, has no reading that a person typed:
-# its template has no respelling, so the page makes the reading from the letters, or the entry
-# has no Portuguese section.
-NO_EVIDENCE = {"bridge", "full", "halloween", "socialite", "spa"}
+# its template has no respelling, so the page makes the reading from the letters. For
+# "exabyte" a person typed the first part only ("eksabyte").
+NO_EVIDENCE = {"bridge", "exabyte", "full", "socialite", "spa"}
 
 VOWELS = "aeiouɐɛɔ"
 EDITS = [

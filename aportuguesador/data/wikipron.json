@@ -1,12 +1,4 @@
 {
-  "antidumping": {
-    "respell": {
-      "pt-BR": "ãtidãpim"
-    },
-    "source": [
-      "WikiPron, Portuguese (Brazil) broad list, 'antidumping': ɐ̃ t͡ʃ i d ɐ̃ p ĩ (wikipron_por_latn_bz_broad.tsv)"
-    ]
-  },
   "backup": {
     "respell": {
       "pt-BR": null
@@ -175,14 +167,6 @@
       "WikiPron, Portuguese (Brazil) broad list, 'emoticon': e m o t͡ʃ i k õ (wikipron_por_latn_bz_broad.tsv)"
     ]
   },
-  "exabyte": {
-    "respell": {
-      "pt-BR": null
-    },
-    "source": [
-      "WikiPron, Portuguese (Brazil) broad list, 'exabyte': e k s a b i t͡ʃ i (wikipron_por_latn_bz_broad.tsv)"
-    ]
-  },
   "fashion": {
     "respell": {
       "pt-BR": null
@@ -237,22 +221,6 @@
     },
     "source": [
       "WikiPron, Portuguese (Brazil) broad list, 'hacker': ʁ a k e ʁ (wikipron_por_latn_bz_broad.tsv)"
-    ]
-  },
-  "hardware": {
-    "respell": {
-      "pt-BR": "ràrduér"
-    },
-    "source": [
-      "WikiPron, Portuguese (Brazil) broad list, 'hardware': ʁ a ʁ d w ɛ ʁ (wikipron_por_latn_bz_broad.tsv)"
-    ]
-  },
-  "highlander": {
-    "respell": {
-      "pt-BR": "ráilânder"
-    },
-    "source": [
-      "WikiPron, Portuguese (Brazil) broad list, 'highlander': ʁ a j l ɐ̃ d e ʁ (wikipron_por_latn_bz_broad.tsv)"
     ]
   },
   "hippie": {
