@@ -10,7 +10,7 @@ see: README.md, AGENTS.md
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/words-per-source-dark.svg">
-  <img alt="Words per data file: portal.json 1323, priberam.json 308, parreira1969.json 144, wikipron.json 76, wiktionary.json 45, adapted.json 26, espindola2014.json 11, aulete.json 1." src="img/words-per-source.svg">
+  <img alt="Words per data file: portal.json 1323, priberam.json 308, parreira1969.json 144, wikipron.json 69, wiktionary.json 61, adapted.json 26, espindola2014.json 11, aulete.json 1." src="img/words-per-source.svg">
 </picture>
 
 `img/plot_sources.py` makes this figure from `aportuguesador/data/*.json`.

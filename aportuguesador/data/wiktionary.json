@@ -15,6 +15,23 @@
       "en.wiktionary, 'bacon', revision 95864611: Brazil /ˈbej.kõ/ (enwiktionary_bacon_95864611.html)"
     ]
   },
+  "barman": {
+    "respell": {
+      "pt-BR": "barmém"
+    },
+    "source": [
+      "en.wiktionary, 'barman', revision 95527954: Brazil /baʁˈmẽj̃/ (enwiktionary_barman_95527954.html)"
+    ]
+  },
+  "black": {
+    "respell": {
+      "pt-BR": "bléqui",
+      "pt-PT": null
+    },
+    "source": [
+      "en.wiktionary, 'Black Friday', revision 95498802: Brazil /ˈblɛ.ki ˈfɾaj.dej/ (enwiktionary_black_95498802.html)"
+    ]
+  },
   "blitz": {
     "respell": {
       "pt-BR": "blits"
@@ -48,12 +65,45 @@
       "en.wiktionary, 'browser', revision 93541163: Brazil /ˈbɾaw.zeʁ/ (enwiktionary_browser_93541163.html)"
     ]
   },
+  "cashback": {
+    "respell": {
+      "pt-BR": "quèchibéqui",
+      "pt-PT": null
+    },
+    "source": [
+      "en.wiktionary, 'cashback', revision 91222364: Brazil /kɛʃ.(i)ˈbɛ.ki/ (enwiktionary_cashback_91222364.html)"
+    ]
+  },
+  "chatbot": {
+    "respell": {
+      "pt-BR": "chatibóte"
+    },
+    "source": [
+      "en.wiktionary, 'chatbot', revision 95645030: Brazil /ʃa.t͡ʃiˈbɔ.t͡ʃi/ (enwiktionary_chatbot_95645030.html)"
+    ]
+  },
   "close": {
     "respell": {
       "pt-BR": "clôze"
     },
     "source": [
       "en.wiktionary, 'close', revision 96188300: Brazil /ˈklo.zi/ (enwiktionary_close_96188300.html)"
+    ]
+  },
+  "closet": {
+    "respell": {
+      "pt-BR": "clôzete"
+    },
+    "source": [
+      "en.wiktionary, 'closet', revision 95937950: Brazil /ˈklo.ze.t͡ʃi/ (enwiktionary_closet_95937950.html)"
+    ]
+  },
+  "crash": {
+    "respell": {
+      "pt-BR": "créche"
+    },
+    "source": [
+      "en.wiktionary, 'crash', revision 93753471: Brazil /ˈkɾɛ.ʃi/ (enwiktionary_crash_93753471.html)"
     ]
   },
   "desktop": {
@@ -81,6 +131,14 @@
       "en.wiktionary, 'e-mail', revision 96183445: Brazil /iˈmej.u/, Portugal /ˌiˈmɐj.lɨ/ (enwiktionary_e-mail_96183445.html)"
     ]
   },
+  "emoticon": {
+    "respell": {
+      "pt-BR": "emoticom"
+    },
+    "source": [
+      "en.wiktionary, 'emoticon', revision 94554106: Brazil /e.mo.t͡ʃiˈkõ/ (enwiktionary_emoticon_94554106.html)"
+    ]
+  },
   "facebook": {
     "respell": {
       "pt-BR": "feicibúqui",
@@ -88,6 +146,23 @@
     },
     "source": [
       "en.wiktionary, 'Facebook', revision 95512217: Brazil /ˌfej.siˈbu.ki/, Portugal /ˌfɐj.sɨˈbu.kɨ/ (enwiktionary_facebook_95512217.html)"
+    ]
+  },
+  "friday": {
+    "respell": {
+      "pt-BR": "fráidei",
+      "pt-PT": null
+    },
+    "source": [
+      "en.wiktionary, 'Black Friday', revision 95498802: Brazil /ˈblɛ.ki ˈfɾaj.dej/ (enwiktionary_friday_95498802.html)"
+    ]
+  },
+  "glamour": {
+    "respell": {
+      "pt-BR": "glamur"
+    },
+    "source": [
+      "en.wiktionary, 'glamour', revision 95371394: Brazil /ɡlaˈmuʁ/ (enwiktionary_glamour_95371394.html)"
     ]
   },
   "google": {
@@ -146,6 +221,15 @@
     },
     "source": [
       "en.wiktionary, 'hobby', revision 96174273: Brazil /ˈʁɔ.bi/ (enwiktionary_hobby_96174273.html)"
+    ]
+  },
+  "home": {
+    "respell": {
+      "pt-BR": "roume",
+      "pt-PT": null
+    },
+    "source": [
+      "en.wiktionary, 'home office', revision 95493163: Brazil /ˈʁo(w).mi ˈɔ.fi.si/ (enwiktionary_home_95493163.html)"
     ]
   },
   "influencer": {
@@ -231,6 +315,15 @@
       "en.wiktionary, 'modem', revision 95868815: Brazil /ˈmo.dẽj̃/ (enwiktionary_modem_95868815.html)"
     ]
   },
+  "office": {
+    "respell": {
+      "pt-BR": "ófici",
+      "pt-PT": null
+    },
+    "source": [
+      "en.wiktionary, 'home office', revision 95493163: Brazil /ˈʁo(w).mi ˈɔ.fi.si/ (enwiktionary_office_95493163.html)"
+    ]
+  },
   "offline": {
     "respell": {
       "pt-BR": "òfiláine",
@@ -254,6 +347,15 @@
     },
     "source": [
       "en.wiktionary, 'pick-up', revision 95556091: Brazil /piˈka.pi/ (enwiktionary_pickup_95556091.html)"
+    ]
+  },
+  "powerpoint": {
+    "respell": {
+      "pt-BR": "pauerpôínti",
+      "pt-PT": null
+    },
+    "source": [
+      "en.wiktionary, 'PowerPoint', revision 95841158: Brazil /ˌpaw.eʁˈpo.ĩ.t͡ʃi/, Portugal /ˌpaw.ɨɾˈpo.ĩt/ (enwiktionary_powerpoint_95841158.html)"
     ]
   },
   "quilobyte": {
@@ -290,6 +392,22 @@
       "en.wiktionary, 'skin', revision 96174742: Brazil /isˈkĩ/ (enwiktionary_skin_96174742.html)"
     ]
   },
+  "smartwatch": {
+    "respell": {
+      "pt-BR": "ismartiuóti"
+    },
+    "source": [
+      "en.wiktionary, 'smartwatch', revision 96129734: Brazil /iz.maʁ.t͡ʃiˈwɔ.t͡ʃi/ (enwiktionary_smartwatch_96129734.html)"
+    ]
+  },
+  "telemarketing": {
+    "respell": {
+      "pt-BR": "tèlemárquetim"
+    },
+    "source": [
+      "en.wiktionary, 'telemarketing', revision 95572436: Brazil /ˌtɛ.leˈmaʁ.ke.t͡ʃĩ/ (enwiktionary_telemarketing_95572436.html)"
+    ]
+  },
   "toner": {
     "respell": {
       "pt-BR": "tôner"
@@ -305,6 +423,15 @@
     },
     "source": [
       "en.wiktionary, 'touch', revision 95937508: Brazil /ˈtɐ.t͡ʃi/ (enwiktionary_touch_95937508.html)"
+    ]
+  },
+  "touchpad": {
+    "respell": {
+      "pt-BR": "tatchpédi",
+      "pt-PT": null
+    },
+    "source": [
+      "en.wiktionary, 'touchpad', revision 95987241: Brazil /tat͡ʃˈpɛ.d͡ʒi/ (enwiktionary_touchpad_95987241.html)"
     ]
   },
   "trailer": {
@@ -366,6 +493,14 @@
     },
     "source": [
       "en.wiktionary, 'Windows', revision 95919905: Brazil /uˈĩ.dows/, Portugal /ˈwĩ.do(w)ʃ/ (enwiktionary_windows_95919905.html)"
+    ]
+  },
+  "wireless": {
+    "respell": {
+      "pt-BR": "wairilés"
+    },
+    "source": [
+      "en.wiktionary, 'wireless', revision 95867776: Brazil /ˌwaj.ɾiˈlɛs/ (enwiktionary_wireless_95867776.html)"
     ]
   },
   "youtube": {

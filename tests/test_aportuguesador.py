@@ -74,6 +74,22 @@ WIKTIONARY_BR = {
     "highlander": "railânder",  # /ʁajˈlɐ̃.deʁ/
     "halloween": "ralouím",   # 'Halloween', /ˌʁa.lo(w)ˈĩ/
     "pickup": "picape",       # 'pick-up', /piˈka.pi/
+    "barman": "barmém",               # /baʁˈmẽj̃/
+    "black": "bléqui",                # /ˈblɛ.ki ˈfɾaj.dej/ of 'Black Friday'
+    "cashback": "quèchibéqui",        # /kɛʃ.(i)ˈbɛ.ki/
+    "chatbot": "chatibóte",           # /ʃa.t͡ʃiˈbɔ.t͡ʃi/
+    "closet": "clôzete",              # /ˈklo.ze.t͡ʃi/
+    "crash": "créche",                # /ˈkɾɛ.ʃi/
+    "emoticon": "emoticom",           # /e.mo.t͡ʃiˈkõ/
+    "friday": "fráidei",              # /ˈblɛ.ki ˈfɾaj.dej/ of 'Black Friday'
+    "glamour": "glamur",              # /ɡlaˈmuʁ/
+    "home": "roume",                  # /ˈʁo(w).mi ˈɔ.fi.si/ of 'home office'
+    "office": "ófici",                # /ˈʁo(w).mi ˈɔ.fi.si/ of 'home office'
+    "powerpoint": "pauerpôínti",      # /ˌpaw.eʁˈpo.ĩ.t͡ʃi/
+    "smartwatch": "ismartiuóti",      # /iz.maʁ.t͡ʃiˈwɔ.t͡ʃi/
+    "telemarketing": "tèlemárquetim", # /ˌtɛ.leˈmaʁ.ke.t͡ʃĩ/
+    "touchpad": "tatchpédi",          # /tat͡ʃˈpɛ.d͡ʒi/
+    "wireless": "wairilés",           # /ˌwaj.ɾiˈlɛs/
 }
 # The pt-PT value of words in wiktionary.json: Priberam where it has an orthoepy,
 # else the reading that the entry prints for Portugal, else none.
@@ -121,9 +137,9 @@ def test_wikipron_respell_pt_br(word, expected):
 def test_each_priberam_word_has_one_pt_br_state():
     priberam = json.loads((DATA / "priberam.json").read_text(encoding="utf-8"))
     states = [entries()[word]["respell"] for word in priberam]
-    assert sum(1 for r in states if r.get("pt-BR")) == 84
-    assert sum(1 for r in states if "pt-BR" in r and r["pt-BR"] is None) == 19
-    assert sum(1 for r in states if "pt-BR" not in r) == 205
+    assert sum(1 for r in states if r.get("pt-BR")) == 92
+    assert sum(1 for r in states if "pt-BR" in r and r["pt-BR"] is None) == 13
+    assert sum(1 for r in states if "pt-BR" not in r) == 203
 
 
 def test_a_null_stops_the_stand_in():
@@ -147,8 +163,9 @@ def test_each_wiktionary_source_quotes_the_reading_of_each_variety_it_fills():
         assert re.fullmatch(
             rf"en\.wiktionary, '[^']+', revision (\d+): Brazil /[^/]+/(, Portugal /[^/]+/)? "
             rf"\(enwiktionary_{re.escape(word)}_\1\.html\)", source), source
-        # The entry is the word, or its spelling with a hyphen ('pick-up' for pickup).
-        assert re.search(r"'([^']+)'", source).group(1).casefold().replace("-", "") == word.replace("-", "")
+        # The entry is the word, its spelling with a hyphen ('pick-up' for pickup),
+        # or an entry of two words that has the word ('home office' for home).
+        assert word.replace("-", "") in re.search(r"'([^']+)'", source).group(1).casefold().replace("-", "").split()
         assert entry["respell"]["pt-BR"]
         if "Portugal" in source:
             assert "pt-PT" in entry["respell"], word
@@ -231,7 +248,7 @@ def test_every_data_file_is_merged():
 @pytest.mark.parametrize("name,words", [
     # Rows of the collected TSVs: 1381 Portal rows give 1323 headwords (homographs
     # share a key); 40 pairs give 26 words; 11 existing + 297 more Priberam words.
-    ("portal", 1323), ("adapted", 26), ("aulete", 1), ("priberam", 308), ("wikipron", 76), ("wiktionary", 45),
+    ("portal", 1323), ("adapted", 26), ("aulete", 1), ("priberam", 308), ("wikipron", 69), ("wiktionary", 61),
     # Printed pp. 128-134 of Parreira's list; Espindola's adapted verbs and nouns.
     ("parreira1969", 144), ("espindola2014", 11)])
 def test_entry_counts(name, words):

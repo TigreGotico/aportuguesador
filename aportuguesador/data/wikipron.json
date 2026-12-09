@@ -15,14 +15,6 @@
       "WikiPron, Portuguese (Brazil) broad list, 'badminton': b e d͡ʒ i m ĩ t õ (wikipron_por_latn_bz_broad.tsv)"
     ]
   },
-  "barman": {
-    "respell": {
-      "pt-BR": null
-    },
-    "source": [
-      "WikiPron, Portuguese (Brazil) broad list, 'barman': b a ʁ m ẽ j̃ (wikipron_por_latn_bz_broad.tsv)"
-    ]
-  },
   "bitcoin": {
     "respell": {
       "pt-BR": null
@@ -103,22 +95,6 @@
       "WikiPron, Portuguese (Brazil) broad list, 'cartoon': k a ʁ t ũ (wikipron_por_latn_bz_broad.tsv)"
     ]
   },
-  "chatbot": {
-    "respell": {
-      "pt-BR": null
-    },
-    "source": [
-      "WikiPron, Portuguese (Brazil) broad list, 'chatbot': ʃ a t͡ʃ b ɔ t͡ʃ (wikipron_por_latn_bz_broad.tsv)"
-    ]
-  },
-  "closet": {
-    "respell": {
-      "pt-BR": null
-    },
-    "source": [
-      "WikiPron, Portuguese (Brazil) broad list, 'closet': k l o z e t e (wikipron_por_latn_bz_broad.tsv)"
-    ]
-  },
   "cluster": {
     "respell": {
       "pt-BR": "clâster"
@@ -159,14 +135,6 @@
       "WikiPron, Portuguese (Brazil) broad list, 'dumping': d ɐ̃ p ĩ (wikipron_por_latn_bz_broad.tsv)"
     ]
   },
-  "emoticon": {
-    "respell": {
-      "pt-BR": null
-    },
-    "source": [
-      "WikiPron, Portuguese (Brazil) broad list, 'emoticon': e m o t͡ʃ i k õ (wikipron_por_latn_bz_broad.tsv)"
-    ]
-  },
   "fashion": {
     "respell": {
       "pt-BR": null
@@ -197,14 +165,6 @@
     },
     "source": [
       "WikiPron, Portuguese (Brazil) broad list, 'gamer': ɡ e j m e ʁ (wikipron_por_latn_bz_broad.tsv)"
-    ]
-  },
-  "glamour": {
-    "respell": {
-      "pt-BR": null
-    },
-    "source": [
-      "WikiPron, Portuguese (Brazil) broad list, 'glamour': ɡ l a m u ʁ (wikipron_por_latn_bz_broad.tsv)"
     ]
   },
   "glucagon": {
@@ -511,14 +471,6 @@
       "WikiPron, Portuguese (Brazil) broad list, 'teaser': t͡ʃ i z e ʁ (wikipron_por_latn_bz_broad.tsv)"
     ]
   },
-  "telemarketing": {
-    "respell": {
-      "pt-BR": null
-    },
-    "source": [
-      "WikiPron, Portuguese (Brazil) broad list, 'telemarketing': t ɛ l e m a ʁ k e t͡ʃ ĩ (wikipron_por_latn_bz_broad.tsv)"
-    ]
-  },
   "terrier": {
     "respell": {
       "pt-BR": "terriê"
@@ -581,14 +533,6 @@
     },
     "source": [
       "WikiPron, Portuguese (Brazil) broad list, 'walkman': w ɔ w k m ɐ̃ (wikipron_por_latn_bz_broad.tsv)"
-    ]
-  },
-  "wireless": {
-    "respell": {
-      "pt-BR": "uaireléss"
-    },
-    "source": [
-      "WikiPron, Portuguese (Brazil) broad list, 'wireless': w a j ɾ e l ɛ s (wikipron_por_latn_bz_broad.tsv)"
     ]
   },
   "zapping": {
