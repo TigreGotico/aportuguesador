@@ -26,7 +26,7 @@ _RUN_GAP = re.compile(r"[ \t\r«»“”\"'()]*")
 
 
 # Merge order. When sources give different forms, the first source's form comes first.
-SOURCES = ("portal", "adapted", "aulete", "priberam", "parreira1969", "espindola2014")
+SOURCES = ("portal", "adapted", "aulete", "priberam", "wikipron", "wiktionary", "parreira1969", "espindola2014")
 
 
 @functools.lru_cache(maxsize=None)
@@ -102,11 +102,17 @@ def equivalent(word: str, lang: str = "pt-PT") -> Optional[str]:
 def respell(word: str, lang: str = "pt-PT") -> Optional[str]:
     """The pronunciation respelling of *word* in *lang*, or ``None``.
 
-    A respelling is G2P input. It is not a spelling of the word. The plural
-    of a key gets an ``s``, except after ``s``, ``z`` or ``x``.
+    A respelling is G2P input. It is not a spelling of the word. When the
+    data has no respelling for *lang*, the respelling of another variety
+    stands in, in :data:`LANGS` order. A ``null`` for *lang* in the data
+    stops that: a source of *lang* gives another sound, and no respelling
+    states it. The plural of a key gets an ``s``, except after ``s``, ``z``
+    or ``x``.
     """
     entry, plural = _find(word)
-    out = entry["respell"].get(_lang(lang)) if entry else None
+    lang = _lang(lang)
+    values = entry["respell"] if entry else {}
+    out = values[lang] if lang in values else next((values[o] for o in LANGS if values.get(o)), None)
     if plural and out:
         return None if out[-1] in "szx" else out + "s"
     return out
