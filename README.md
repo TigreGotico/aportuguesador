@@ -21,8 +21,8 @@ Each value comes from a saved source page:
 | Senado Federal and Ciberdúvidas | 26 | 44 values for 26 words |
 | Caldas Aulete | 1 | 1 spelling |
 | Priberam | 308 | 308 respellings |
-| English Wiktionary | 45 | 53 respellings |
-| WikiPron | 76 | 57 respellings |
+| English Wiktionary | 61 | 69 respellings |
+| WikiPron | 69 | 56 respellings |
 
 A word without a value gives `None`. The package has no rules and makes no forms. A respelling of one variety stands in for a variety that has none, unless a source of that variety gives the word another sound.
 
