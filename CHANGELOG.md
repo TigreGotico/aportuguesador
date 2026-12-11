@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1a1](https://github.com/TigreGotico/aportuguesador/tree/0.3.1a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.3.0a1...0.3.1a1)
+
+**Merged pull requests:**
+
+- fix: plural respelling for an entry that has none [\#21](https://github.com/TigreGotico/aportuguesador/pull/21) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.0a1](https://github.com/TigreGotico/aportuguesador/tree/0.3.0a1) (2026-12-09)
 
 [Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.2.0a1...0.3.0a1)
