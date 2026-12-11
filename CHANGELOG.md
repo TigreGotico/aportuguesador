@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0a1](https://github.com/TigreGotico/aportuguesador/tree/0.4.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.3.1a1...0.4.0a1)
+
+**Merged pull requests:**
+
+- feat: pt-BR respellings with the initial vowel for loans in s + consonant [\#22](https://github.com/TigreGotico/aportuguesador/pull/22) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.1a1](https://github.com/TigreGotico/aportuguesador/tree/0.3.1a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.3.0a1...0.3.1a1)
