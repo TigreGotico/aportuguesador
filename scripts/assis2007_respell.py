@@ -23,14 +23,18 @@ DATA = Path(__file__).resolve().parent.parent / "aportuguesador" / "data"
 SOURCES = ("portal", "adapted", "aulete", "priberam", "wikipron", "wiktionary", "parreira1969", "espindola2014")
 SOURCE = "assis2007_adaptacoes_fonologicas_estrangeirismos_ingles_pb_unesp.pdf"
 START = re.compile(r"s[^\W\d_aeiouhy]")
-MUTE = re.compile(r"se(?=[^\W\d_aeiouáàâãéèêíóôõúü])")
+CONSONANT = r"[^\W\d_aeiouáàâãéèêíóôõúüy]"
+MUTE = re.compile(rf"s[ei](?={CONSONANT})")
+CLUSTER = re.compile(rf"s{CONSONANT}")
 NOTE = ("Assis 2007, 4.2.1.1, p. 152: «a estratégia geral utilizada por falantes brasileiros para adaptar tais "
         "grupos consonânticos consiste na inserção da vogal anterior alta [i]». The pt-BR respelling is an inference "
         f"from this rule, not a form that the source prints ({SOURCE})")
 
 
-def respell_pt_br(word: str, pt_pt: str) -> str:
-    return "is" + pt_pt[2:] if MUTE.match(pt_pt) else "i" + pt_pt
+def respell_pt_br(pt_pt: str) -> str | None:
+    """The pt-PT respelling with the initial vowel, or None when it has no s + consonant."""
+    base = "s" + pt_pt[2:] if MUTE.match(pt_pt) else pt_pt
+    return "i" + base if CLUSTER.match(base) else None
 
 
 def main() -> None:
@@ -50,8 +54,10 @@ def main() -> None:
             count["has a pt-BR respelling"] += 1
         elif any(data.get(word, {}).get("spell", {}).get("pt-BR") for data in files.values()):
             count["has an adapted pt-BR spelling"] += 1
+        elif respell_pt_br(pt_pt) is None:
+            count["has a pt-PT respelling that starts with s and a vowel"] += 1
         else:
-            out[word] = {"respell": {"pt-BR": respell_pt_br(word, pt_pt)}, "source": [NOTE]}
+            out[word] = {"respell": {"pt-BR": respell_pt_br(pt_pt)}, "source": [NOTE]}
     (DATA / "assis2007.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for name, n in count.items():
         print(f"{n}\t{name}")
