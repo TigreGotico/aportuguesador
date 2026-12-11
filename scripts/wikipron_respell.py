@@ -31,7 +31,7 @@ SOURCE = "wikipron_por_latn_bz_broad.tsv"
 # The en.wiktionary entry, the origin of the WikiPron row, has no reading that a person typed:
 # its template has no respelling, so the page makes the reading from the letters. For
 # "exabyte" a person typed the first part only ("eksabyte").
-NO_EVIDENCE = {"bridge", "exabyte", "full", "socialite", "spa"}
+NO_EVIDENCE = {"bridge", "exabyte", "full", "socialite"}
 
 VOWELS = "aeiouɐɛɔ"
 EDITS = [
@@ -42,6 +42,7 @@ EDITS = [
     (r"tch(?=[ei])", "t"), (r"tche$", "ti"), (r"dj(?=[ei])", "d"), (r"dje$", "di"),
     (r"se$", "s"), (r"te$", "t"), (r"que$", "c"), (r"gue$", "g"), (r"e$", ""), (r"e$", "i"),
     (r"^s(?=[ptckqmnl])", "is"), (r"^es(?=[ptckqmnl])", "is"),
+    (r"^s[ei](?=[ptckqmnl])", "s"),  # the mute vowel of European Portuguese
     (r"^(?=[aeiouáéíóúâêôàèò])", "r"),  # an h that Brazil pronounces
     (r"â", "a"), (r"â", "ã"), (r"é", "ê"), (r"ê", "é"), (r"ó", "ô"), (r"ô", "ó"), (r"cs", "x"), (r"x", "cs"),
 ]

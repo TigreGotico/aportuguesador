@@ -74,6 +74,8 @@ A stand-in is an assumption, not a cited value. The data replaces the assumption
 
 A word keeps the stand-in when no source of `lang` has the word, and also when a source of `lang` gives a different sound but the stand-in reads nearer to that sound than the plain spelling.
 
+A key that ends in `s` can have no respelling in any variety, for example `shorts`, which the data lists only as a word with an equivalent. When the word without its final `s` is a key with a respelling, `respell` gives the plural of that respelling, with the same rule for the `s`. A key with a respelling of its own, or with a `null` for `lang`, keeps its own value.
+
 [Data and sources](data.md) lists the sources and the check.
 
 ```python

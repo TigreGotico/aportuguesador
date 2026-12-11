@@ -36,7 +36,7 @@ All fields except `source` are optional. `entries()` merges the files in the ord
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/words-per-source-dark.svg">
-  <img alt="Words per data file: portal.json 1323, priberam.json 308, parreira1969.json 144, wikipron.json 69, wiktionary.json 61, adapted.json 26, espindola2014.json 11, aulete.json 1." src="img/words-per-source.svg">
+  <img alt="Words per data file: portal.json 1323, priberam.json 308, parreira1969.json 144, wikipron.json 70, wiktionary.json 61, adapted.json 26, espindola2014.json 11, aulete.json 1." src="img/words-per-source.svg">
 </picture>
 
 `img/plot_sources.py` makes this figure from `aportuguesador/data/*.json`. Every value is cited from a saved page. No native speaker has checked the data.
@@ -49,7 +49,7 @@ All fields except `source` are optional. `entries()` merges the files in the ord
 | `parreira1969.json` | Parreira 1969, list of English loans in the Portuguese of California emigrants (Boletim do Instituto Histórico da Ilha Terceira XXIX-XXXIII, printed pp. 128-134) | 144 | 146 spellings, 137 equivalents, tag `pt-US-x-calif` |
 | `espindola2014.json` | Espíndola 2014, MA thesis, University of Brasília, Brazilian emigrants in Framingham, Massachusetts | 11 | 13 spellings, 8 equivalents, tag `pt-US-x-mineiro` |
 | `priberam.json` | Dicionário Priberam da Língua Portuguesa, the orthoepy between vertical bars | 308 | 308 respellings |
-| `wikipron.json` | WikiPron, the list of Portuguese (Brazil) broad transcriptions | 69 | 56 `pt-BR` respellings, 13 `pt-BR` `null` |
+| `wikipron.json` | WikiPron, the list of Portuguese (Brazil) broad transcriptions | 70 | 57 `pt-BR` respellings, 13 `pt-BR` `null` |
 | `wiktionary.json` | English Wiktionary, the Portuguese pronunciation section of the entry | 61 | 69 respellings: 61 `pt-BR`, 8 `pt-PT`; 17 `pt-PT` `null` |
 
 ### Portal da Língua Portuguesa
@@ -86,13 +86,13 @@ WikiPron is a list of the readings in Wiktionary entries. `wikipron_por_latn_bz_
 |---|---|---|
 | The list has no reading of the word | 63 | none: the Priberam respelling stands in, with no Brazilian source |
 | The rules read the Priberam respelling as a reading of the list | 87 | none: the Priberam respelling stands in |
-| Another respelling gives a reading of the list | 56 | that respelling |
+| Another respelling gives a reading of the list | 57 | that respelling |
 | No respelling gives a reading of the list, and the rules read the plain spelling at least as near to it | 13 | `null` |
 | No respelling gives a reading of the list, and the Priberam respelling is nearer to it than the plain spelling | 47 | none: the Priberam respelling stands in |
 
-The script makes a respelling from the Priberam one with a fixed list of edits. Examples: `èr` to `er` (`blóguèr` to `blóguer`), a final `ing` to `im` (`rânquing` to `rânquim`), `is` before an initial `s` and a consonant (`slôgan` to `islôgan`), and `r` for an initial `h` that Brazil pronounces (`íte` to `ríte` for `hit`). The distance is the edit distance between the segment strings. The `source` item quotes the reading of the list.
+The script makes a respelling from the Priberam one with a fixed list of edits. Examples: `èr` to `er` (`blóguèr` to `blóguer`), a final `ing` to `im` (`rânquing` to `rânquim`), `is` before an initial `s` and a consonant (`slôgan` to `islôgan`), and `r` for an initial `h` that Brazil pronounces (`íte` to `ríte` for `hit`), and the loss of the `e` or `i` after an initial `s` before a consonant, the mute vowel of European Portuguese (`sepá` to `spá` for `spa`). The distance is the edit distance between the segment strings. The `source` item quotes the reading of the list.
 
-The script does not check a word of `wiktionary.json`, a word with `also_native` (`in`, `mister`), or a word whose Wiktionary entry makes the reading from the letters (`bridge`, `exabyte`, `socialite`, `spa`): the entry has no respelling that a person typed, or, for `exabyte`, a typed respelling for the first part only. The 266 words of the table are the remaining Priberam respellings. A Priberam respelling stands in for 203 words. For 116 of them (the 63, the 47 and the 6 words that the script does not check), the stand-in has no confirmation from a Brazilian source.
+The script does not check a word of `wiktionary.json`, a word with `also_native` (`in`, `mister`), or a word whose Wiktionary entry makes the reading from the letters (`bridge`, `exabyte`, `socialite`): the entry has no respelling that a person typed, or, for `exabyte`, a typed respelling for the first part only. The 267 words of the table are the remaining Priberam respellings. A Priberam respelling stands in for 202 words. For 115 of them (the 63, the 47 and the 5 words that the script does not check), the stand-in has no confirmation from a Brazilian source.
 
 ### Emigrant communities
 

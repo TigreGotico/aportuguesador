@@ -107,11 +107,17 @@ def respell(word: str, lang: str = "pt-PT") -> Optional[str]:
     stands in, in :data:`LANGS` order. A ``null`` for *lang* in the data
     stops that: a source of *lang* gives another sound, and no respelling
     states it. The plural of a key gets an ``s``, except after ``s``, ``z``
-    or ``x``.
+    or ``x``. A key that ends in ``s`` and has no respelling for *lang* in any
+    variety takes the respelling of its singular the same way.
     """
     entry, plural = _find(word)
     lang = _lang(lang)
     values = entry["respell"] if entry else {}
+    if entry and not plural and not any(v for v in values.values()) and lang not in values:
+        key = word.casefold()
+        if key.endswith("s") and key[:-1] in entries():
+            entry, plural = entries()[key[:-1]], True
+            values = entry["respell"]
     out = values[lang] if lang in values else next((values[o] for o in LANGS if values.get(o)), None)
     if plural and out:
         return None if out[-1] in "szx" else out + "s"

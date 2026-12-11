@@ -121,6 +121,7 @@ def test_a_brazilian_respelling_leaves_the_pt_pt_value(word, expected):
 WIKIPRON_BR = {
     "boom": "búm",        # b ũ
     "hit": "ríte",        # ʁ i t͡ʃ i
+    "spa": "spá",         # s p a
     "hype": "ráipe",      # ʁ a j p i
     "ranking": "rânquim",  # ʁ ɐ̃ k ĩ
     "thriller": "tríler",  # t ɾ i l e ʁ
@@ -137,9 +138,9 @@ def test_wikipron_respell_pt_br(word, expected):
 def test_each_priberam_word_has_one_pt_br_state():
     priberam = json.loads((DATA / "priberam.json").read_text(encoding="utf-8"))
     states = [entries()[word]["respell"] for word in priberam]
-    assert sum(1 for r in states if r.get("pt-BR")) == 92
+    assert sum(1 for r in states if r.get("pt-BR")) == 93
     assert sum(1 for r in states if "pt-BR" in r and r["pt-BR"] is None) == 13
-    assert sum(1 for r in states if "pt-BR" not in r) == 203
+    assert sum(1 for r in states if "pt-BR" not in r) == 202
 
 
 def test_a_null_stops_the_stand_in():
@@ -248,7 +249,7 @@ def test_every_data_file_is_merged():
 @pytest.mark.parametrize("name,words", [
     # Rows of the collected TSVs: 1381 Portal rows give 1323 headwords (homographs
     # share a key); 40 pairs give 26 words; 11 existing + 297 more Priberam words.
-    ("portal", 1323), ("adapted", 26), ("aulete", 1), ("priberam", 308), ("wikipron", 69), ("wiktionary", 61),
+    ("portal", 1323), ("adapted", 26), ("aulete", 1), ("priberam", 308), ("wikipron", 70), ("wiktionary", 61),
     # Printed pp. 128-134 of Parreira's list; Espindola's adapted verbs and nouns.
     ("parreira1969", 144), ("espindola2014", 11)])
 def test_entry_counts(name, words):
@@ -479,3 +480,39 @@ def test_full_stop_after_title_abbreviation_keeps_name():
 
 def test_title_before_crlf_is_kept_as_before_lf():
     assert respell_text("Sir\r\nShow") == "Sir\r\nChou"
+
+
+# aportuguesador/data/portal.json lists `shorts` with an equivalent and no respelling;
+# priberam.json gives |chórte| for `short`. WikiPron pt-BR prints `shorts ʃ ɔ ɾ t͡ʃ i s`.
+@pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
+def test_an_entry_with_no_respelling_takes_the_plural_of_its_singular(lang):
+    assert entries()["shorts"]["respell"] == {}
+    assert respell("shorts", lang) == "chórtes"
+    assert respell("Shorts", lang) == "chórtes"
+
+
+def test_an_entry_with_a_respelling_keeps_it_over_the_singular(monkeypatch):
+    table = {k: dict(v) for k, v in entries().items()}
+    table["shorts"] = {**table["shorts"], "respell": {"pt-BR": "xórtis"}}
+    monkeypatch.setattr("aportuguesador.entries", lambda: table)
+    assert respell("shorts", "pt-BR") == "xórtis"
+    assert respell("shorts", "pt-PT") == "xórtis"
+
+
+def test_a_null_for_the_lang_stops_the_plural_derivation(monkeypatch):
+    table = {k: dict(v) for k, v in entries().items()}
+    table["shorts"] = {**table["shorts"], "respell": {"pt-BR": None}}
+    monkeypatch.setattr("aportuguesador.entries", lambda: table)
+    assert respell("shorts", "pt-BR") is None
+
+
+def test_a_word_with_no_entry_and_no_singular_has_no_respelling():
+    assert respell("zzyzxs", "pt-BR") is None
+    assert respell("zzyzx", "pt-PT") is None
+
+
+# priberam.json: |sepá| (pt-PT, European mute vowel). WikiPron pt-BR prints `spa s p a`.
+def test_spa_has_its_own_pt_br_respelling_and_keeps_the_pt_pt_one():
+    assert respell("spa", "pt-PT") == "sepá"
+    assert respell("spa", "pt-BR") == "spá"
+    assert entries()["spa"]["respell"]["pt-BR"] == "spá"
