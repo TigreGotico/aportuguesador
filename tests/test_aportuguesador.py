@@ -479,3 +479,40 @@ def test_full_stop_after_title_abbreviation_keeps_name():
 
 def test_title_before_crlf_is_kept_as_before_lf():
     assert respell_text("Sir\r\nShow") == "Sir\r\nChou"
+
+
+# aportuguesador/data/portal.json lists `shorts` with an equivalent and no respelling;
+# priberam.json gives |chórte| for `short`. WikiPron pt-BR prints `shorts ʃ ɔ ɾ t͡ʃ i s`.
+@pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
+def test_an_entry_with_no_respelling_takes_the_plural_of_its_singular(lang):
+    assert entries()["shorts"]["respell"] == {}
+    assert respell("shorts", lang) == "chórtes"
+    assert respell("Shorts", lang) == "chórtes"
+
+
+def test_an_entry_with_a_respelling_keeps_it_over_the_singular(monkeypatch):
+    table = {k: dict(v) for k, v in entries().items()}
+    table["shorts"] = {**table["shorts"], "respell": {"pt-BR": "xórtis"}}
+    monkeypatch.setattr("aportuguesador.entries", lambda: table)
+    assert respell("shorts", "pt-BR") == "xórtis"
+    assert respell("shorts", "pt-PT") == "xórtis"
+
+
+def test_a_null_for_the_lang_stops_the_plural_derivation(monkeypatch):
+    table = {k: dict(v) for k, v in entries().items()}
+    table["shorts"] = {**table["shorts"], "respell": {"pt-BR": None}}
+    monkeypatch.setattr("aportuguesador.entries", lambda: table)
+    assert respell("shorts", "pt-BR") is None
+
+
+def test_a_word_with_no_entry_and_no_singular_has_no_respelling():
+    assert respell("zzyzxs", "pt-BR") is None
+    assert respell("zzyzx", "pt-PT") is None
+
+
+# priberam.json gives |sepá| for `spa`, with the mute vowel of European Portuguese. pt-BR
+# reads it as [seˈpa]. The en.wiktionary entry builds [ˈspa] from the letters, and the
+# WikiPron row copies it, so no Brazilian source states the reading of the word.
+@pytest.mark.xfail(strict=True, reason="no Brazilian source for the reading of spa: the pt-BR respelling is the European stand-in")
+def test_spa_has_a_brazilian_respelling_with_an_initial_vowel():
+    assert respell("spa", "pt-BR") != "sepá"
