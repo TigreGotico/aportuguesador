@@ -30,13 +30,13 @@ The fields are:
 - `origin` and `domain`: the language of origin and the subject domain, from the Portal only.
 - `source`: a list. Each item names the saved page in the papers library, `~/Vault/TigreGotico/Papers/Languages/Portuguese/Orthography and Dictionaries/`.
 
-All fields except `source` are optional. `entries()` merges the files in the order of `SOURCES`: `portal`, `adapted`, `aulete`, `priberam`, `wikipron`, `wiktionary`, `parreira1969`, `espindola2014`. When two sources give different forms for one word and lang, the list keeps each form, in that order.
+All fields except `source` are optional. `entries()` merges the files in the order of `SOURCES`: `portal`, `adapted`, `aulete`, `priberam`, `assis2007`, `wikipron`, `wiktionary`, `parreira1969`, `espindola2014`. When two sources give different forms for one word and lang, the list keeps each form, in that order.
 
 ## Sources
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/words-per-source-dark.svg">
-  <img alt="Words per data file: portal.json 1323, priberam.json 308, parreira1969.json 144, wikipron.json 69, wiktionary.json 61, adapted.json 26, espindola2014.json 11, aulete.json 1." src="img/words-per-source.svg">
+  <img alt="Words per data file: portal.json 1323, priberam.json 308, parreira1969.json 144, wikipron.json 69, wiktionary.json 61, adapted.json 26, assis2007.json 17, espindola2014.json 11, aulete.json 1." src="img/words-per-source.svg">
 </picture>
 
 `img/plot_sources.py` makes this figure from `aportuguesador/data/*.json`. Every value is cited from a saved page. No native speaker has checked the data.
@@ -49,6 +49,7 @@ All fields except `source` are optional. `entries()` merges the files in the ord
 | `parreira1969.json` | Parreira 1969, list of English loans in the Portuguese of California emigrants (Boletim do Instituto Histórico da Ilha Terceira XXIX-XXXIII, printed pp. 128-134) | 144 | 146 spellings, 137 equivalents, tag `pt-US-x-calif` |
 | `espindola2014.json` | Espíndola 2014, MA thesis, University of Brasília, Brazilian emigrants in Framingham, Massachusetts | 11 | 13 spellings, 8 equivalents, tag `pt-US-x-mineiro` |
 | `priberam.json` | Dicionário Priberam da Língua Portuguesa, the orthoepy between vertical bars | 308 | 308 respellings |
+| `assis2007.json` | Assis 2007, MA thesis, UNESP, adaptation of English loans in Brazilian Portuguese (rule of section 4.2.1.1, p. 152) | 17 | 17 `pt-BR` respellings, each an inference from the rule |
 | `wikipron.json` | WikiPron, the list of Portuguese (Brazil) broad transcriptions | 69 | 56 `pt-BR` respellings, 13 `pt-BR` `null` |
 | `wiktionary.json` | English Wiktionary, the Portuguese pronunciation section of the entry | 61 | 69 respellings: 61 `pt-BR`, 8 `pt-PT`; 17 `pt-PT` `null` |
 
@@ -78,6 +79,20 @@ A word gets a `pt-BR` respelling from this source when Priberam gives none, or w
 
 A word with no Priberam orthoepy also gets a `pt-PT` value. The value is the `pt-BR` respelling or another respelling when the `pt-PT` rules read it as the reading that the entry prints for Portugal. If they do not, or the entry prints no reading for Portugal, the value is `null`, so the `pt-BR` respelling does not stand in. For example, the entry for `Google` prints Portugal /ˈɡu.ɡɐl/, and the `pt-BR` respelling `gúgou` does not give that sound.
 
+### Assis 2007
+
+Assis 2007 describes the adaptation of English loans in Brazilian Portuguese. Section 4.2.1.1, p. 152, says: «quando em inglês há a ocorrência de consoantes não licenciadas em posição de onset silábico no PB, como a fricativa [s] seguida de uma ou duas consoantes pré-vocálicas, a estratégia geral utilizada por falantes brasileiros para adaptar tais grupos consonânticos consiste na inserção da vogal anterior alta [i].» On p. 154 the thesis gives `spam`: «ocorre a inserção de [i] no início da palavra».
+
+`scripts/assis2007_respell.py` applies this rule and writes `assis2007.json`. A word gets a row when all of these are true:
+
+- It starts with `s` and a consonant letter. `sh` is one sound, and `sc` before `e` or `i` is not a cluster, so both stay out.
+- It has a `pt-PT` respelling that starts with `s` and a consonant letter, after the mute vowel (see below) goes. A respelling that starts with `s` and a vowel (`suétèr` for `sweater`, `suíngue` for `swing`) has a legal onset in Brazilian Portuguese, and the word gets no row.
+- No source gives it a `pt-BR` respelling, a `null` included, or an adapted `pt-BR` spelling. `stress` and `stand` keep their adapted spellings.
+
+The `pt-BR` respelling is the `pt-PT` one with an `i` before the initial `s`: `sprei` gives `isprei`, `squeite` gives `isqueite`, `stáfe` gives `istáfe`. The `pt-PT` respelling `sepá` writes the mute vowel of European Portuguese, and the vowel goes: `ispá`. The script reads an initial `se` or `si` as a mute vowel only when a consonant letter follows it. The word itself starts with `s` and a consonant, so the vowel is no syllable of the word. The source does not print these forms. Each `source` item says that the respelling is an inference from the general rule. A WikiPron or Wiktionary `pt-BR` value has precedence, because `assis2007` is before both in `SOURCES`.
+
+The rows change the onset only. The rest of the European respelling stays as Priberam gives it, also where a Brazilian speaker says it in another way. The vowel quality of `-er` and the final `-e` are two examples.
+
 ### WikiPron
 
 WikiPron is a list of the readings in Wiktionary entries. `wikipron_por_latn_bz_broad.tsv` is its list for Brazil. `scripts/wikipron_respell.py` uses it to check each Priberam respelling as a `pt-BR` stand-in. The `pt-BR` rules read the respelling, and the script compares the segments with each reading that the list gives the word. The list has no stress marks, so the stress is not part of the comparison. Thus a value of `wikipron.json`, and a stand-in that the check confirms, can have the stress on another syllable than the Brazilian reading. A word whose entry in `wiktionary.json` quotes the stress has it there.
@@ -92,7 +107,7 @@ WikiPron is a list of the readings in Wiktionary entries. `wikipron_por_latn_bz_
 
 The script makes a respelling from the Priberam one with a fixed list of edits. Examples: `èr` to `er` (`blóguèr` to `blóguer`), a final `ing` to `im` (`rânquing` to `rânquim`), `is` before an initial `s` and a consonant (`slôgan` to `islôgan`), and `r` for an initial `h` that Brazil pronounces (`íte` to `ríte` for `hit`). The distance is the edit distance between the segment strings. The `source` item quotes the reading of the list.
 
-The script does not check a word of `wiktionary.json`, a word with `also_native` (`in`, `mister`), or a word whose Wiktionary entry makes the reading from the letters (`bridge`, `exabyte`, `socialite`, `spa`): the entry has no respelling that a person typed, or, for `exabyte`, a typed respelling for the first part only. The 266 words of the table are the remaining Priberam respellings. A Priberam respelling stands in for 203 words. For 116 of them (the 63, the 47 and the 6 words that the script does not check), the stand-in has no confirmation from a Brazilian source.
+The script does not check a word of `wiktionary.json`, a word with `also_native` (`in`, `mister`), or a word whose Wiktionary entry makes the reading from the letters (`bridge`, `exabyte`, `socialite`, `spa`): the entry has no respelling that a person typed, or, for `exabyte`, a typed respelling for the first part only. The 266 words of the table are the remaining Priberam respellings. In the run that made `wikipron.json`, a Priberam respelling stood in for 203 words. The 17 rows of `assis2007.json` replace the stand-in, so the merged data has 186 stand-ins. The test `test_each_priberam_word_has_one_pt_br_state` computes this count. For 116 of those 203 (the 63, the 47 and the 6 words that the script does not check), the stand-in had no confirmation from a Brazilian source. The counts of the table are the output of that run: the script needs the WikiPron list and `orthography2ipa`, and the repo tests do not run it.
 
 ### Emigrant communities
 
@@ -109,7 +124,7 @@ The two emigrant sources give spellings for one community each. The package file
 3. Add the entry to the data file of that source. Edit the JSON text by hand. A new data file also goes in `SOURCES`.
 4. Add a test that asserts the value and names the saved file.
 
-Do not make a value from a rule or from a similar word. No source gives explicit rules for the adaptation of loans, so each value needs its own source.
+Do not make a value from a rule or from a similar word. The only rows that come from a rule are those of `assis2007.json`. A row comes from a general rule that a cited source prints, a script applies the rule, the `source` item marks the row as an inference, and a `pt-BR` value that another source prints has precedence. Every other value needs its own source.
 
 ---
 [← Usage](usage.md) · [Home](index.md) · [Benchmarks →](benchmarks.md)
