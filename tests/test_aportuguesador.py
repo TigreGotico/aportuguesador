@@ -35,7 +35,7 @@ def test_priberam_respell_pt_pt(word, expected):
 STAND_IN = {
     "airbag": "erbegue", "byte": "báite", "cheesecake": "chisequêique", "exabyte": "ècsabáite", "kumquat": "cunquáte",
     "maillot": "màiô",
-    "password": "passuôrde", "poster": "pósstèr", "software": "softuére", "sweater": "suétèr",
+    "password": "passuôrde", "poster": "pósstèr", "software": "softuére",
 }
 
 
@@ -137,9 +137,9 @@ def test_wikipron_respell_pt_br(word, expected):
 def test_each_priberam_word_has_one_pt_br_state():
     priberam = json.loads((DATA / "priberam.json").read_text(encoding="utf-8"))
     states = [entries()[word]["respell"] for word in priberam]
-    assert sum(1 for r in states if r.get("pt-BR")) == 92
+    assert sum(1 for r in states if r.get("pt-BR")) == 111
     assert sum(1 for r in states if "pt-BR" in r and r["pt-BR"] is None) == 13
-    assert sum(1 for r in states if "pt-BR" not in r) == 203
+    assert sum(1 for r in states if "pt-BR" not in r) == 184
 
 
 def test_a_null_stops_the_stand_in():
@@ -248,7 +248,7 @@ def test_every_data_file_is_merged():
 @pytest.mark.parametrize("name,words", [
     # Rows of the collected TSVs: 1381 Portal rows give 1323 headwords (homographs
     # share a key); 40 pairs give 26 words; 11 existing + 297 more Priberam words.
-    ("portal", 1323), ("adapted", 26), ("aulete", 1), ("priberam", 308), ("wikipron", 69), ("wiktionary", 61),
+    ("portal", 1323), ("adapted", 26), ("aulete", 1), ("priberam", 308), ("assis2007", 19), ("wikipron", 69), ("wiktionary", 61),
     # Printed pp. 128-134 of Parreira's list; Espindola's adapted verbs and nouns.
     ("parreira1969", 144), ("espindola2014", 11)])
 def test_entry_counts(name, words):
@@ -510,9 +510,54 @@ def test_a_word_with_no_entry_and_no_singular_has_no_respelling():
     assert respell("zzyzx", "pt-PT") is None
 
 
-# priberam.json gives |sepá| for `spa`, with the mute vowel of European Portuguese. pt-BR
-# reads it as [seˈpa]. The en.wiktionary entry builds [ˈspa] from the letters, and the
-# WikiPron row copies it, so no Brazilian source states the reading of the word.
-@pytest.mark.xfail(strict=True, reason="no Brazilian source for the reading of spa: the pt-BR respelling is the European stand-in")
-def test_spa_has_a_brazilian_respelling_with_an_initial_vowel():
-    assert respell("spa", "pt-BR") != "sepá"
+# Assis 2007, 4.2.1.1, p. 152: Brazilian speakers insert [i] before an s that starts a
+# consonant cluster. assis2007.json applies that rule to the Priberam respelling, as an inference.
+ASSIS = {
+    "spa": "ispá", "spray": "isprei", "skate": "isqueite", "staff": "istáfe", "squash": "isquáche",
+    "smiley": "ismáili", "sweater": "isuétèr", "strip": "istrípe",
+}
+
+
+@pytest.mark.parametrize("word,expected", sorted(ASSIS.items()))
+def test_assis2007_respell_pt_br(word, expected):
+    assert respell(word, "pt-BR") == expected
+    row = entries()[word]
+    assert any(s.startswith("Assis 2007, 4.2.1.1, p. 152") and "inference" in s and s.endswith(".pdf)")
+               for s in row["source"])
+    assert respell(word, "pt-PT") == PT_PT_BEFORE.get(word, respell(word, "pt-PT"))
+
+
+PT_PT_BEFORE = {"spa": "sepá", "spray": "sprei", "skate": "squeite", "staff": "stáfe"}
+
+
+def test_the_mute_vowel_of_the_european_respelling_goes():
+    assert respell("spa", "pt-PT") == "sepá"
+    assert respell("spa", "pt-BR") == "ispá"
+
+
+@pytest.mark.parametrize("word", ["short", "show", "shorts", "stress", "stand", "slide", "spam"])
+def test_a_word_outside_the_class_or_with_its_own_pt_br_value_is_unchanged(word):
+    own = [json.loads((DATA / f"{n}.json").read_text(encoding="utf-8")).get(word, {}) for n in SOURCES if n != "assis2007"]
+    assert not any(word in json.loads((DATA / "assis2007.json").read_text(encoding="utf-8")) for _ in own)
+    assert respell(word, "pt-BR") == {"short": "chórte", "show": "chou", "shorts": "chórtes", "stress": None,
+                                      "stand": "stânde", "slide": "isláide", "spam": "ispãm"}[word]
+
+
+def test_the_assis_rows_change_no_pt_pt_respelling():
+    merged = {}
+    for name in SOURCES:
+        if name == "assis2007":
+            continue
+        for word, entry in json.loads((DATA / f"{name}.json").read_text(encoding="utf-8")).items():
+            merged.setdefault(word, {}).update(entry.get("respell", {}))
+    for word, entry in entries().items():
+        assert entry["respell"].get("pt-PT") == merged.get(word, {}).get("pt-PT"), word
+
+
+def test_each_assis_row_is_the_pt_pt_respelling_with_an_initial_vowel():
+    rows = json.loads((DATA / "assis2007.json").read_text(encoding="utf-8"))
+    assert len(rows) == 19
+    for word, row in rows.items():
+        pt_pt = entries()[word]["respell"]["pt-PT"]
+        assert word[0] == "s" and not word.startswith("sh") and pt_pt
+        assert row["respell"] == {"pt-BR": "is" + pt_pt[2:] if pt_pt.startswith("se") else "i" + pt_pt}, word

@@ -26,7 +26,7 @@ _RUN_GAP = re.compile(r"[ \t\r«»“”\"'()]*")
 
 
 # Merge order. When sources give different forms, the first source's form comes first.
-SOURCES = ("portal", "adapted", "aulete", "priberam", "wikipron", "wiktionary", "parreira1969", "espindola2014")
+SOURCES = ("portal", "adapted", "aulete", "priberam", "assis2007", "wikipron", "wiktionary", "parreira1969", "espindola2014")
 
 
 @functools.lru_cache(maxsize=None)

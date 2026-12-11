@@ -28,6 +28,6 @@ uv pip install --python .venv/bin/python -e . pytest
 
 - Add a value only when a saved page in the papers library gives it. Check the value with `grep -F` against the saved file.
 - Write the file name of the saved page in the `source` field of the entry.
-- Never derive a value from a rule or from a similar word.
+- Never derive a value from a rule or from a similar word. The one exception is `data/assis2007.json`, which `scripts/assis2007_respell.py` writes and whose rows say that they are an inference.
 - Keep a respelling out of `spell`. A respelling is G2P input only.
 - Edit the JSON text by hand. Do not load and dump a data file.
