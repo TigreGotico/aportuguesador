@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0a2](https://github.com/TigreGotico/aportuguesador/tree/0.4.0a2) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.4.0a1...0.4.0a2)
+
+**Merged pull requests:**
+
+- docs: plots as one white PNG each [\#18](https://github.com/TigreGotico/aportuguesador/pull/18) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.4.0a1](https://github.com/TigreGotico/aportuguesador/tree/0.4.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.3.1a1...0.4.0a1)
