@@ -137,6 +137,7 @@
   "script",
   "set",
   "short",
+  "shorts",
   "shot",
   "show",
   "single",
@@ -164,6 +165,7 @@
   "top",
   "topless",
   "trailer",
+  "volt",
   "woke",
   "workshop",
   "yield",
@@ -181,18 +183,18 @@
     "word_exact": 0.1875
    },
    "A_respelled": {
-    "rows": 166,
-    "per": 0.349,
-    "stressed_vowel_acc": 0.3515,
-    "stressed_vowel_rows": 165,
-    "word_exact": 0.1867
+    "rows": 168,
+    "per": 0.3463,
+    "stressed_vowel_acc": 0.3593,
+    "stressed_vowel_rows": 167,
+    "word_exact": 0.1905
    },
    "B_respelled": {
-    "rows": 166,
-    "per": 0.3108,
-    "stressed_vowel_acc": 0.8121,
-    "stressed_vowel_rows": 165,
-    "word_exact": 0.1084
+    "rows": 168,
+    "per": 0.3085,
+    "stressed_vowel_acc": 0.8144,
+    "stressed_vowel_rows": 167,
+    "word_exact": 0.1131
    }
   },
   "espeak-ng 1.52.0 pt": {
@@ -204,18 +206,18 @@
     "word_exact": 0.0673
    },
    "A_respelled": {
-    "rows": 166,
-    "per": 0.4749,
-    "stressed_vowel_acc": 0.3333,
-    "stressed_vowel_rows": 165,
-    "word_exact": 0.0783
+    "rows": 168,
+    "per": 0.4752,
+    "stressed_vowel_acc": 0.3293,
+    "stressed_vowel_rows": 167,
+    "word_exact": 0.0774
    },
    "B_respelled": {
-    "rows": 166,
-    "per": 0.4787,
-    "stressed_vowel_acc": 0.697,
-    "stressed_vowel_rows": 165,
-    "word_exact": 0.0361
+    "rows": 168,
+    "per": 0.4768,
+    "stressed_vowel_acc": 0.7006,
+    "stressed_vowel_rows": 167,
+    "word_exact": 0.0357
    }
   },
   "epitran 1.35.3 por-Latn": {
@@ -227,18 +229,18 @@
     "word_exact": 0.0577
    },
    "A_respelled": {
-    "rows": 166,
-    "per": 0.4837,
-    "stressed_vowel_acc": 0.0848,
-    "stressed_vowel_rows": 165,
-    "word_exact": 0.0663
+    "rows": 168,
+    "per": 0.4838,
+    "stressed_vowel_acc": 0.0838,
+    "stressed_vowel_rows": 167,
+    "word_exact": 0.0655
    },
    "B_respelled": {
-    "rows": 166,
-    "per": 0.4722,
-    "stressed_vowel_acc": 0.0061,
-    "stressed_vowel_rows": 165,
-    "word_exact": 0.012
+    "rows": 168,
+    "per": 0.4703,
+    "stressed_vowel_acc": 0.012,
+    "stressed_vowel_rows": 167,
+    "word_exact": 0.0119
    }
   }
  }

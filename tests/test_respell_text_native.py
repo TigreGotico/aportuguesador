@@ -55,4 +55,4 @@ def test_guarded_part_of_a_non_key_compound_stays():
 
 
 def test_other_hyphenated_words_unchanged():
-    assert respell_text("Wi-Fi e e-mail") == "Wi-Fi e e-mail"
+    assert respell_text("Hi-Fi e e-mail") == "Hi-Fi e e-mail"

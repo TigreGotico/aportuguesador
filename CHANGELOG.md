@@ -1,5 +1,37 @@
 # Changelog
 
+## [0.4.0a1](https://github.com/TigreGotico/aportuguesador/tree/0.4.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.3.1a1...0.4.0a1)
+
+**Merged pull requests:**
+
+- feat: pt-BR respellings with the initial vowel for loans in s + consonant [\#22](https://github.com/TigreGotico/aportuguesador/pull/22) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.1a1](https://github.com/TigreGotico/aportuguesador/tree/0.3.1a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.3.0a1...0.3.1a1)
+
+**Merged pull requests:**
+
+- fix: plural respelling for an entry that has none [\#21](https://github.com/TigreGotico/aportuguesador/pull/21) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.0a1](https://github.com/TigreGotico/aportuguesador/tree/0.3.0a1) (2026-12-09)
+
+[Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.2.0a1...0.3.0a1)
+
+**Merged pull requests:**
+
+- feat: pt-BR respellings for 16 product loanwords [\#20](https://github.com/TigreGotico/aportuguesador/pull/20) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.2.0a1](https://github.com/TigreGotico/aportuguesador/tree/0.2.0a1) (2026-12-09)
+
+[Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.1.4a2...0.2.0a1)
+
+**Merged pull requests:**
+
+- feat: respell gives the respelling of another variety when the variety has none [\#19](https://github.com/TigreGotico/aportuguesador/pull/19) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.4a2](https://github.com/TigreGotico/aportuguesador/tree/0.1.4a2) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/aportuguesador/compare/0.1.4a1...0.1.4a2)

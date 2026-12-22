@@ -55,10 +55,43 @@ An equivalent is a different word, not an adaptation. Thus `spell("airbag", "pt-
 
 ## No value
 
-A word without a source gives `None`. The package does not guess. A value for one variety is not used for the other variety:
+A word without a source gives `None`. The package does not guess. A spelling or an equivalent for one variety is not used for the other variety:
 
 ```python
->>> respell("password", "pt-BR") is None
+>>> spell("password", "pt-BR") is None
+True
+
+```
+
+## A respelling from another variety
+
+A respelling states how a foreign word sounds, and most sources state it for one variety only. When the data has no respelling for `lang`, `respell` gives the respelling of another variety, `pt-PT` first. The G2P engine of `lang` then reads it with the rules of `lang`.
+
+A stand-in is an assumption, not a cited value. The data replaces the assumption for these words only:
+
+- When a source of `lang` gives a different sound and a respelling in the data states that sound, the word has its own respelling for `lang`.
+- When a source of `lang` gives a different sound, the data has no respelling for it, and the plain spelling reads at least as near to that sound as the stand-in, the data has `null` for `lang`. `respell` then gives `None`, and the G2P engine reads the plain spelling.
+
+A word keeps the stand-in when no source of `lang` has the word, and also when a source of `lang` gives a different sound but the stand-in reads nearer to that sound than the plain spelling.
+
+A key that ends in `s` can have no respelling in any variety, for example `shorts`, which the data lists only as a word with an equivalent. When the word without its final `s` is a key with a respelling, `respell` gives the plural of that respelling, with the same rule for the `s`. A key with a respelling of its own, or with a `null` for `lang`, keeps its own value.
+
+[Data and sources](data.md) lists the sources and the check.
+
+```python
+>>> respell("byte", "pt-BR")       # Priberam, a pt-PT source
+'báite'
+>>> respell("hobby", "pt-PT")      # Priberam
+'óbi'
+>>> respell("hobby", "pt-BR")      # en.wiktionary, Brazil /ˈʁɔ.bi/
+'róbi'
+>>> respell("jazz", "pt-PT")       # Priberam
+'jáze'
+>>> respell("jazz", "pt-BR") is None   # WikiPron, Brazil d͡ʒ ɛ s
+True
+>>> respell("Google", "pt-BR")     # en.wiktionary, Brazil /ˈɡu.ɡow/
+'gúgou'
+>>> respell("Google", "pt-PT") is None   # en.wiktionary, Portugal /ˈɡu.ɡɐl/
 True
 
 ```

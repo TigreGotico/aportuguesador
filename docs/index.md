@@ -8,7 +8,7 @@ see: README.md, AGENTS.md
 
 `aportuguesador` gives attested Portuguese spellings and pronunciation respellings of foreign words. Every value comes from a saved source page. No native speaker has checked the data.
 
-![Words per data file: portal.json 1323, priberam.json 308, parreira1969.json 144, adapted.json 26, espindola2014.json 11, aulete.json 1.](img/words-per-source.png)
+![Words per data file: portal.json 1323, priberam.json 308, parreira1969.json 144, wikipron.json 69, wiktionary.json 61, adapted.json 26, assis2007.json 17, espindola2014.json 11, aulete.json 1.](img/words-per-source.png)
 
 `img/plot_sources.py` makes this figure from `aportuguesador/data/*.json`.
 
